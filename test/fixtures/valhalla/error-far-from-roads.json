@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/route",
+    "body": {
+      "locations": [
+        {
+          "lat": 55.7539,
+          "lon": 37.6208,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 58.45,
+          "lon": 38.35,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "costing": "auto"
+    }
+  },
+  "recordedAt": "2026-11-17T22:13:01.150Z",
+  "status": 400,
+  "body": {
+    "error_code": 171,
+    "error": "No suitable edges near location",
+    "status_code": 400,
+    "status": "Bad Request"
+  }
+}

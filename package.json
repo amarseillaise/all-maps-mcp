@@ -8,7 +8,8 @@
     "start": "bun --no-env-file src/index.ts",
     "check": "bun --no-env-file src/index.ts --check",
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "fixtures": "bun scripts/record-fixtures.ts"
   },
   "engines": {
     "bun": ">=1.4"

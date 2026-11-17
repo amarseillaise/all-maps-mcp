@@ -1,0 +1,113 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://nominatim.openstreetmap.org/search?q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F+7&format=jsonv2&addressdetails=1&limit=3&accept-language=ru"
+  },
+  "recordedAt": "2026-11-17T22:12:46.816Z",
+  "status": 200,
+  "body": [
+    {
+      "place_id": 195495335,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "way",
+      "osm_id": 31891548,
+      "lat": "55.7716705",
+      "lon": "37.5926351",
+      "category": "building",
+      "type": "apartments",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "building",
+      "name": "",
+      "display_name": "7, 1-я Тверская-Ямская улица, 49, Тверской район, Москва, Центральный федеральный округ, 125047, Россия",
+      "address": {
+        "house_number": "7",
+        "road": "1-я Тверская-Ямская улица",
+        "quarter": "49",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125047",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "boundingbox": [
+        "55.7712078",
+        "55.7720498",
+        "37.5919776",
+        "37.5934284"
+      ]
+    },
+    {
+      "place_id": 195216275,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 2600662682,
+      "lat": "55.7715511",
+      "lon": "37.5929598",
+      "category": "amenity",
+      "type": "restaurant",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Чайхона №1",
+      "display_name": "Чайхона №1, 7, 1-я Тверская-Ямская улица, Тверской район, Москва, Центральный федеральный округ, 125047, Россия",
+      "address": {
+        "amenity": "Чайхона №1",
+        "house_number": "7",
+        "road": "1-я Тверская-Ямская улица",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125047",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "boundingbox": [
+        "55.7715011",
+        "55.7716011",
+        "37.5929098",
+        "37.5930098"
+      ]
+    },
+    {
+      "place_id": 431055309,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 14306357886,
+      "lat": "55.7585665",
+      "lon": "37.6117170",
+      "category": "amenity",
+      "type": "university",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Центральный университет",
+      "display_name": "Центральный университет, 7, Тверская улица, 58, Тверской район, Москва, Центральный федеральный округ, 435678, Россия",
+      "address": {
+        "amenity": "Центральный университет",
+        "house_number": "7",
+        "road": "Тверская улица",
+        "quarter": "58",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "435678",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "boundingbox": [
+        "55.7585165",
+        "55.7586165",
+        "37.6116670",
+        "37.6117670"
+      ]
+    }
+  ]
+}

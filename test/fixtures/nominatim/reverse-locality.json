@@ -1,0 +1,37 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://nominatim.openstreetmap.org/reverse?lat=55.7585&lon=37.6117&zoom=10&format=jsonv2&addressdetails=1&accept-language=ru"
+  },
+  "recordedAt": "2026-11-17T22:12:50.109Z",
+  "status": 200,
+  "body": {
+    "place_id": 195754624,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "relation",
+    "osm_id": 2555133,
+    "lat": "55.7505412",
+    "lon": "37.6174782",
+    "category": "place",
+    "type": "city",
+    "place_rank": 15,
+    "importance": 0.871311709597481,
+    "addresstype": "city",
+    "name": "Москва",
+    "display_name": "Москва, Центральный федеральный округ, Россия",
+    "address": {
+      "city": "Москва",
+      "state": "Москва",
+      "ISO3166-2-lvl4": "RU-MOW",
+      "region": "Центральный федеральный округ",
+      "country": "Россия",
+      "country_code": "ru"
+    },
+    "boundingbox": [
+      "55.5166840",
+      "55.9577717",
+      "37.2905020",
+      "37.9674277"
+    ]
+  }
+}

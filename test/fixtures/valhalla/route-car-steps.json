@@ -1,0 +1,420 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/route",
+    "body": {
+      "locations": [
+        {
+          "lat": 55.7539,
+          "lon": 37.6208,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 55.8263,
+          "lon": 37.6377,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "costing": "auto",
+      "units": "kilometers",
+      "directions_options": {
+        "language": "ru-RU"
+      }
+    }
+  },
+  "recordedAt": "2026-11-17T22:12:55.720Z",
+  "status": 200,
+  "body": {
+    "trip": {
+      "locations": [
+        {
+          "type": "break",
+          "lat": 55.7539,
+          "lon": 37.6208,
+          "side_of_street": "left",
+          "original_index": 0
+        },
+        {
+          "type": "break",
+          "lat": 55.8263,
+          "lon": 37.6377,
+          "side_of_street": "left",
+          "original_index": 1
+        }
+      ],
+      "legs": [
+        {
+          "maneuvers": [
+            {
+              "type": 3,
+              "instruction": "Двигайтесь на юго-восток по Трубецкая улица.",
+              "verbal_succinct_transition_instruction": "Двигайтесь на юго-восток.",
+              "verbal_pre_transition_instruction": "Двигайтесь на юго-восток по Трубецкая улица.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 100 метров.",
+              "street_names": [
+                "Трубецкая улица"
+              ],
+              "bearing_after": 133,
+              "time": 52.79,
+              "length": 0.131,
+              "cost": 69.907,
+              "begin_shape_index": 0,
+              "end_shape_index": 3,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 10,
+              "instruction": "Поверните направо на Спасская улица.",
+              "verbal_transition_alert_instruction": "Поверните направо на Спасская улица.",
+              "verbal_succinct_transition_instruction": "Поверните направо.",
+              "verbal_pre_transition_instruction": "Поверните направо на Спасская улица.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 200 метров.",
+              "street_names": [
+                "Спасская улица"
+              ],
+              "bearing_before": 138,
+              "bearing_after": 185,
+              "time": 103.447,
+              "length": 0.246,
+              "cost": 157.17,
+              "begin_shape_index": 3,
+              "end_shape_index": 12,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 15,
+              "instruction": "Поверните налево на Боровицкая улица.",
+              "verbal_transition_alert_instruction": "Поверните налево на Боровицкая улица.",
+              "verbal_succinct_transition_instruction": "Поверните налево.",
+              "verbal_pre_transition_instruction": "Поверните налево на Боровицкая улица.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 600 метров.",
+              "street_names": [
+                "Боровицкая улица"
+              ],
+              "bearing_before": 238,
+              "bearing_after": 190,
+              "time": 309.491,
+              "length": 0.637,
+              "cost": 833.657,
+              "begin_shape_index": 12,
+              "end_shape_index": 50,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 9,
+              "instruction": "Поверните направо на Боровицкая площадь.",
+              "verbal_transition_alert_instruction": "Поверните направо на Боровицкая площадь.",
+              "verbal_succinct_transition_instruction": "Поверните направо.",
+              "verbal_pre_transition_instruction": "Поверните направо на Боровицкая площадь.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 300 метров.",
+              "street_names": [
+                "Боровицкая площадь"
+              ],
+              "bearing_before": 275,
+              "bearing_after": 296,
+              "time": 46.028,
+              "length": 0.344,
+              "cost": 95.061,
+              "begin_shape_index": 50,
+              "end_shape_index": 67,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 23,
+              "instruction": "Держитесь правее, чтобы свернуть на Моховая улица.",
+              "verbal_transition_alert_instruction": "Держитесь правой стороны, чтобы свернуть на Моховая улица.",
+              "verbal_pre_transition_instruction": "Держитесь правой стороны, чтобы свернуть на Моховая улица.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 600 метров.",
+              "street_names": [
+                "Моховая улица"
+              ],
+              "bearing_before": 18,
+              "bearing_after": 24,
+              "time": 82.278,
+              "length": 0.571,
+              "cost": 100.263,
+              "begin_shape_index": 67,
+              "end_shape_index": 92,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 23,
+              "instruction": "Держитесь правее, чтобы остаться на Моховая улица.",
+              "verbal_transition_alert_instruction": "Держитесь правее, чтобы остаться на Моховая улица.",
+              "verbal_pre_transition_instruction": "Держитесь правее, чтобы остаться на Моховая улица.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 800 метров.",
+              "street_names": [
+                "Моховая улица"
+              ],
+              "bearing_before": 37,
+              "bearing_after": 48,
+              "time": 100.348,
+              "length": 0.751,
+              "cost": 144.913,
+              "begin_shape_index": 92,
+              "end_shape_index": 128,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 16,
+              "instruction": "Поверните налево на Лубянская площадь.",
+              "verbal_transition_alert_instruction": "Поверните налево на Лубянская площадь.",
+              "verbal_succinct_transition_instruction": "Поверните налево.",
+              "verbal_pre_transition_instruction": "Поверните налево на Лубянская площадь.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 6 километров.",
+              "street_names": [
+                "Лубянская площадь"
+              ],
+              "bearing_before": 76,
+              "bearing_after": 67,
+              "time": 908.339,
+              "length": 6.448,
+              "cost": 1348.957,
+              "begin_shape_index": 128,
+              "end_shape_index": 311,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 23,
+              "instruction": "Держитесь правее, чтобы свернуть на проспект Мира (дублёр).",
+              "verbal_transition_alert_instruction": "Держитесь правой стороны, чтобы свернуть на проспект Мира (дублёр).",
+              "verbal_pre_transition_instruction": "Держитесь правой стороны, чтобы свернуть на проспект Мира (дублёр).",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 300 метров.",
+              "street_names": [
+                "проспект Мира (дублёр)"
+              ],
+              "bearing_before": 6,
+              "bearing_after": 17,
+              "time": 49.597,
+              "length": 0.33,
+              "cost": 81.387,
+              "begin_shape_index": 311,
+              "end_shape_index": 326,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 15,
+              "instruction": "Поверните налево на Останкинский проезд.",
+              "verbal_transition_alert_instruction": "Поверните налево на Останкинский проезд.",
+              "verbal_succinct_transition_instruction": "Поверните налево.",
+              "verbal_pre_transition_instruction": "Поверните налево на Останкинский проезд.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 400 метров.",
+              "street_names": [
+                "Останкинский проезд"
+              ],
+              "bearing_before": 13,
+              "bearing_after": 272,
+              "time": 75.697,
+              "length": 0.437,
+              "cost": 105.734,
+              "begin_shape_index": 326,
+              "end_shape_index": 358,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 23,
+              "instruction": "Держитесь правее на развилке.",
+              "verbal_transition_alert_instruction": "Держитесь правой стороны на развилке.",
+              "verbal_pre_transition_instruction": "Держитесь правой стороны на развилке.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 900 метров.",
+              "bearing_before": 332,
+              "bearing_after": 340,
+              "time": 157.717,
+              "length": 0.884,
+              "cost": 264.14,
+              "begin_shape_index": 358,
+              "end_shape_index": 391,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 15,
+              "instruction": "Поверните налево.",
+              "verbal_transition_alert_instruction": "Поверните налево.",
+              "verbal_succinct_transition_instruction": "Поверните налево., затем Держитесь правой стороны на развилке.",
+              "verbal_pre_transition_instruction": "Поверните налево., затем Держитесь правой стороны на развилке.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 50 метров.",
+              "bearing_before": 42,
+              "bearing_after": 298,
+              "time": 16.945,
+              "length": 0.047,
+              "cost": 63.76,
+              "begin_shape_index": 391,
+              "end_shape_index": 397,
+              "verbal_multi_cue": true,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 23,
+              "instruction": "Держитесь правее на развилке.",
+              "verbal_transition_alert_instruction": "Держитесь правой стороны на развилке.",
+              "verbal_pre_transition_instruction": "Держитесь правой стороны на развилке., затем На кольцевой развязке сверните на втором съезде на 2-й Северный проезд.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 80 метров.",
+              "bearing_before": 294,
+              "bearing_after": 298,
+              "time": 12.315,
+              "length": 0.082,
+              "cost": 23.817,
+              "begin_shape_index": 397,
+              "end_shape_index": 400,
+              "verbal_multi_cue": true,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 26,
+              "instruction": "На кольцевой развязке сверните на втором съезде на 2-й Северный проезд.",
+              "verbal_transition_alert_instruction": "На кольцевой развязке сверните на втором съезде на 2-й Северный проезд.",
+              "verbal_succinct_transition_instruction": "На кольцевой развязке сверните на втором съезде.",
+              "verbal_pre_transition_instruction": "На кольцевой развязке сверните на втором съезде на 2-й Северный проезд.",
+              "bearing_before": 298,
+              "bearing_after": 342,
+              "time": 5.708,
+              "length": 0.027,
+              "cost": 8.295,
+              "begin_shape_index": 400,
+              "end_shape_index": 407,
+              "roundabout_exit_count": 2,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 27,
+              "instruction": "Сверните с кольцевой развязки на 2-й Северный проезд.",
+              "verbal_succinct_transition_instruction": "Сверните с кольцевой развязки.",
+              "verbal_pre_transition_instruction": "Сверните с кольцевой развязки на 2-й Северный проезд.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 400 метров.",
+              "street_names": [
+                "2-й Северный проезд"
+              ],
+              "bearing_before": 289,
+              "bearing_after": 311,
+              "time": 124.527,
+              "length": 0.384,
+              "cost": 269.922,
+              "begin_shape_index": 407,
+              "end_shape_index": 421,
+              "toll": true,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 15,
+              "instruction": "Поверните налево.",
+              "verbal_transition_alert_instruction": "Поверните налево.",
+              "verbal_succinct_transition_instruction": "Поверните налево.",
+              "verbal_pre_transition_instruction": "Поверните налево.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 100 метров.",
+              "bearing_before": 302,
+              "bearing_after": 221,
+              "time": 63.725,
+              "length": 0.13,
+              "cost": 392.064,
+              "begin_shape_index": 421,
+              "end_shape_index": 428,
+              "toll": true,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 15,
+              "instruction": "Поверните налево на Кольцевая дорога ВДНХ.",
+              "verbal_transition_alert_instruction": "Поверните налево на Кольцевая дорога ВДНХ.",
+              "verbal_succinct_transition_instruction": "Поверните налево.",
+              "verbal_pre_transition_instruction": "Поверните налево на Кольцевая дорога ВДНХ.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 200 метров.",
+              "street_names": [
+                "Кольцевая дорога ВДНХ"
+              ],
+              "bearing_before": 223,
+              "bearing_after": 159,
+              "time": 51.389,
+              "length": 0.219,
+              "cost": 105.97,
+              "begin_shape_index": 428,
+              "end_shape_index": 435,
+              "toll": true,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 10,
+              "instruction": "Поверните направо.",
+              "verbal_transition_alert_instruction": "Поверните направо.",
+              "verbal_succinct_transition_instruction": "Поверните направо.",
+              "verbal_pre_transition_instruction": "Поверните направо.",
+              "verbal_post_transition_instruction": "Продолжайте движение еще 100 метров.",
+              "bearing_before": 138,
+              "bearing_after": 227,
+              "time": 41.518,
+              "length": 0.098,
+              "cost": 144.135,
+              "begin_shape_index": 435,
+              "end_shape_index": 438,
+              "toll": true,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            },
+            {
+              "type": 6,
+              "instruction": "Пункт назначения слева.",
+              "verbal_transition_alert_instruction": "Пункт назначения будет слева.",
+              "verbal_pre_transition_instruction": "Пункт назначения слева.",
+              "bearing_before": 228,
+              "time": 0,
+              "length": 0,
+              "cost": 0,
+              "begin_shape_index": 438,
+              "end_shape_index": 438,
+              "travel_mode": "drive",
+              "travel_type": "car"
+            }
+          ],
+          "summary": {
+            "has_time_restrictions": false,
+            "has_toll": true,
+            "has_highway": false,
+            "has_ferry": false,
+            "min_lat": 55.74894,
+            "min_lon": 37.6093,
+            "max_lat": 55.829589,
+            "max_lon": 37.64532,
+            "time": 2201.867,
+            "length": 11.769,
+            "cost": 4209.159
+          },
+          "shape": "_d|iiBqccwfA~CkHnl@ckAjBcDfHh@xF`FjTdd@jInPjNrYfEhIpO|Z`DvFdGrVnEl@hPvI~Q|JbCtAx@h@v@v@d@~@Z~@XtAf@pDpFbe@lFbb@lIdz@zH~z@pAzNvEbf@vKpgAj@xH`@rD\\bCNv@~@zDBN@P?PAPCVE^q@bBYxAMrB{@lTe@fNGhBo@rRYpSw@ph@g@vV{@|Fw@lE_A|DgBdEoBfCmChCeDfA_CTgEH_EYyH_BsBaAsAo@mc@cToReJgh@uV{WiMeQsMkJmHcB{B_JcLgIqD_GeCgc@yRaToIy[_NgHqDwDqCyHcIcGaHoKiMwJeKeAiAeOiPeD{DyMsOmCsCoF{GqFeHqFcIqCiDgIqLuJaVkCuIkJqVa@cAwBaFaBmDaCqFcCwE_DgGoF_KmNmWqL{SiHmMuHgNoJ}S_DmJeAaFu@qHgBiP{AcOeA_KcD{[oCiXSoBYiC_AwJS_CeA_LiD__@QmB_Fyi@qDmd@{@uM{AsTuFmz@_HiaA_Fk\\{Bk[e@sEaAcGu@mCmDkH_YqV{CmCiDqCoEeD}s@cl@iG{FwNoMsJuF_DiByBmAmBgA_XkN{Aw@qJ_FkNmHiAm@k@_@kA}@y`@{Xik@ib@{AgAgZeXuD}D{GcIqP{S_GwGyJgHwIaEyW}JmBy@}As@_D{CgCiBkLaCcGhAoAPkEO_WiEiF_As[gGyDk@g^uFkEu@cPmCaMmBaOqCeB_@qBc@sTeEyBe@eDm@cEq@mOyBaIu@mFi@iCEuC?oB?cYJ{GDwR@kCMuB[}LgDiKi@eHMeDCiGBwCd@cEbBgDZiJj@gIJwJJkLN}ST}TTyTj@oO^eCJ{HJqSGeHKsFIgCGsQeAwQgAqc@sCkLw@qE[yKq@sJk@sOyAqMeBgm@yJqr@cMeMuBy[{GYEc@K_@Kw@UaRmGii@yQ{Bu@uIwCkDkA{_Ay[eJ_DeOsFcNaF_Bk@uLoEmF{AgWyG_MoBeKu@{Q_@cHOi`@|@{^r@gHR{Kr@m`@zBaSnAee@jC{T`A}LNsVA_C@kWy@iMAiOVgHJ}q@jAaSVwJTgb@v@e_@l@sJToMXu_@`B{EPyk@`DmLCuCMkD]{kAuPibFkp@yZmDoQuBiZsE_aAePmAMyI{@sYeDmZoDq`@gE_mAcNwb@qDs_@aD{j@yFifCyViOs@mq@gBgWcA}Qq@ee@sC{TiBmaA_OsEg@iOiCs|@wLyxAyPsOeBuTgCaEe@cV{KiHkBi\\gP_B{@aEcCyG{CyHsA{E}@cKkBaLwA{RgBuGs@yFw@_HoAyLsD_Cb@cF`AgDn@yCd@sBpAy@jAs@pBa@xB_@zCEtAInBEpDOxUSzUIvGE|DI|BK`BQdBOrA_@rB_@zA_@dAe@~@gA~AiAnAkAjAo`@x]oE~DkcAb~@qLpK{FnFkEfCgBdAeAj@cANiAA{@Q{@_@s@g@g@a@mHkGeFsEeGkF_GyFwAyAqCyDiDmF_DyFsCsGw]u{@mGuOsm@qxA{A{D{A_Eai@}pAcE_K}BuFsHiOg_@e~@oC_Imh@qpAqb@ycAmC_GiBiDuA~Du@tD_@fB}A|HgCrMMv@gBxI_Mjn@eChMy@Fw@`@s@t@q@|Aa@tBM`CFbCgCxGqDhUuAtE{K|k@yVbrA_BpHgCrLa@nBwDzOkCtKeDfNeF`TkPlv@{FjUjJzPfErH`OrWlEdHtLpR^t@v@zA`I}ElSoPjFcFdLkSpIePp_@{s@rCoF`Rzc@zEjLpJxU"
+        }
+      ],
+      "summary": {
+        "has_time_restrictions": false,
+        "has_toll": true,
+        "has_highway": false,
+        "has_ferry": false,
+        "min_lat": 55.74894,
+        "min_lon": 37.6093,
+        "max_lat": 55.829589,
+        "max_lon": 37.64532,
+        "time": 2201.867,
+        "length": 11.769,
+        "cost": 4209.159
+      },
+      "status_message": "Found route between points",
+      "status": 0,
+      "units": "kilometers",
+      "language": "ru-RU"
+    }
+  }
+}
