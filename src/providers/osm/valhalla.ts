@@ -1,74 +1,95 @@
-import { z } from 'zod/v4';
-import { MapsError } from '../../domain/errors.ts';
+import * as z from 'zod/v4';
 import type { Point } from '../../domain/geo.ts';
-import type { Router, TravelMode } from '../../domain/routing.ts';
+import type { MatrixCell, Router, TravelMode } from '../../domain/routing.ts';
 import { defineModule } from '../../modules.ts';
-import type { Http } from '../../platform/http.ts';
+import type { ErrorMapper, Http } from '../../platform/http.ts';
+import { decodePolyline6 } from './polyline.ts';
 
-const modes = { car: 'auto', walk: 'pedestrian', bike: 'bicycle', truck: 'truck' } as const;
-const locationSchema = z.object({ lat: z.number(), lon: z.number(), radius: z.number().optional(), search_cutoff: z.number().optional() });
-const summarySchema = z.object({ length: z.number(), time: z.number() });
-const maneuverSchema = z.object({ instruction: z.string(), length: z.number(), time: z.number() });
-const routeSchema = z.object({ trip: z.object({ summary: summarySchema, legs: z.array(z.object({ summary: summarySchema, maneuvers: z.array(maneuverSchema).optional(), shape: z.string() })) }) });
-const matrixSchema = z.object({ sources_to_targets: z.array(z.array(z.object({ distance: z.number().nullable(), time: z.number().nullable() }).passthrough().nullable())) });
-const errorSchema = z.object({ error_code: z.number().optional() }).passthrough();
+const COSTING: Record<TravelMode, string> = { car: 'auto', walk: 'pedestrian', bike: 'bicycle', truck: 'truck' };
 
-type EncodedError = z.infer<typeof errorSchema>;
-const errorFor = (_status: number, body: unknown) => {
-  const result = errorSchema.safeParse(body);
-  if (!result.success) return undefined;
-  const errors: Record<number, { code: 'no_route' | 'too_far'; message: string; hint: string }> = {
-    442: { code: 'no_route', message: 'маршрут между точками не найден.', hint: 'Проверьте координаты и доступность дорог между точками.' },
-    171: { code: 'no_route', message: 'точка дальше 1 км от дорог.', hint: 'Уточните координаты точки ближе к дороге.' },
-    154: { code: 'too_far', message: 'маршрут длиннее 1500 км — предел Valhalla.', hint: 'Разбейте маршрут на более короткие участки.' },
-  };
-  return errors[(result.data as EncodedError).error_code ?? -1];
+/**
+ * Привязка точки к дороге (DESIGN.md 4.5). search_cutoff — жёсткий предел: без него Valhalla
+ * молча ведёт маршрут к дороге за сотни километров. radius — мягкий: без него велосипедный
+ * маршрут от Красной площади не строится.
+ */
+const location = ({ lat, lon }: Point) => ({ lat, lon, radius: 200, search_cutoff: 1_000 });
+
+const summarySchema = z.object({ length: z.number(), time: z.number() }); // length — км, т. к. units=kilometers
+const routeSchema = z.object({
+  trip: z.object({
+    summary: summarySchema,
+    legs: z.array(
+      z.object({
+        summary: summarySchema,
+        shape: z.string(),
+        maneuvers: z.array(z.object({ instruction: z.string(), length: z.number(), time: z.number() })).optional(),
+      }),
+    ),
+  }),
+});
+const matrixSchema = z.object({
+  sources_to_targets: z.array(z.array(z.object({ distance: z.number().nullable(), time: z.number().nullable() }))),
+});
+
+const ERRORS: Record<number, ReturnType<ErrorMapper>> = {
+  442: { code: 'no_route', message: 'маршрут между точками не найден.', hint: 'Проверьте координаты и доступность дорог между точками.' },
+  171: { code: 'no_route', message: 'одна из точек дальше 1 км от дорог.', hint: 'Уточните координаты точки ближе к дороге.' },
+  154: { code: 'too_far', message: 'маршрут длиннее 1500 км — предел Valhalla.', hint: 'Разбейте маршрут на участки короче 1500 км.' },
+};
+const onError: ErrorMapper = (_status, body) => {
+  const parsed = z.object({ error_code: z.number() }).safeParse(body);
+  return parsed.success ? ERRORS[parsed.data.error_code] : undefined;
 };
 
-function decodePolyline(encoded: string): Point[] {
-  let index = 0, lat = 0, lon = 0;
-  const points: Point[] = [];
-  const read = () => {
-    let result = 0, shift = 0, byte: number;
-    do {
-      byte = encoded.charCodeAt(index++) - 63;
-      result |= (byte & 0x1f) << shift;
-      shift += 5;
-    } while (byte >= 0x20 && index <= encoded.length);
-    return result & 1 ? ~(result >> 1) : result >> 1;
-  };
-  while (index < encoded.length) {
-    lat += read(); lon += read();
-    points.push({ lat: lat / 1_000_000, lon: lon / 1_000_000 });
-  }
-  return points;
-}
+const meters = (km: number) => Math.round(km * 1_000);
 
 export function createValhalla(http: Http, baseUrl: string): Router {
-  const endpoint = (path: string) => new URL(path, `${baseUrl.replace(/\/$/, '')}/`);
-  const locations = (points: Point[]) => points.map(({ lat, lon }) => ({ lat, lon, radius: 200, search_cutoff: 1000 }));
+  // Путь без ведущего «/», иначе new URL отбросит путь из адреса своего сервера (https://host/valhalla/).
+  const endpoint = (path: string) => new URL(path, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
+
   return {
     modes: ['car', 'walk', 'bike', 'truck'],
+
     async route({ points, mode, steps }) {
-      const body = { locations: locations(points), costing: modes[mode], units: 'kilometers', ...(steps ? { directions_options: { language: 'ru-RU' } } : { directions_type: 'none' }) };
-      const data = await http.json(endpoint('/route'), { schema: routeSchema, body, onError: errorFor });
-      const legs = data.trip.legs.map((leg) => ({ distanceM: leg.summary.length * 1000, durationS: leg.summary.time, ...(steps ? { steps: (leg.maneuvers ?? []).map((step) => ({ instruction: step.instruction, distanceM: step.length * 1000, durationS: step.time })) } : {}) }));
-      const path = data.trip.legs.reduce<Point[]>((result, leg) => {
-        const segment = decodePolyline(leg.shape);
-        const overlaps = result.at(-1)?.lat === segment[0]?.lat && result.at(-1)?.lon === segment[0]?.lon;
-        result.push(...(overlaps ? segment.slice(1) : segment));
-        return result;
-      }, []);
-      return { distanceM: data.trip.summary.length * 1000, durationS: data.trip.summary.time, legs, path };
+      const body = {
+        locations: points.map(location),
+        costing: COSTING[mode],
+        units: 'kilometers',
+        ...(steps ? { directions_options: { language: 'ru-RU' } } : { directions_type: 'none' }),
+      };
+      const { trip } = await http.json(endpoint('route'), { schema: routeSchema, body, onError });
+
+      const legs = trip.legs.map((leg) => ({
+        distanceM: meters(leg.summary.length),
+        durationS: Math.round(leg.summary.time),
+        ...(steps && {
+          steps: (leg.maneuvers ?? []).map((m) => ({ instruction: m.instruction, distanceM: meters(m.length), durationS: Math.round(m.time) })),
+        }),
+      }));
+      // Участки стыкуются: последняя точка одного — первая точка следующего.
+      const path = trip.legs.flatMap((leg, i) => decodePolyline6(leg.shape).slice(i === 0 ? 0 : 1));
+
+      return { distanceM: meters(trip.summary.length), durationS: Math.round(trip.summary.time), legs, path };
     },
+
     async matrix({ origins, destinations, mode }) {
-      const data = await http.json(endpoint('/sources_to_targets'), { schema: matrixSchema, body: { sources: locations(origins), targets: locations(destinations), costing: modes[mode], units: 'kilometers' }, onError: errorFor });
-      return data.sources_to_targets.map((row) => row.map((cell) => cell?.distance != null && cell.time != null ? { distanceM: cell.distance * 1000, durationS: cell.time } : null));
+      const body = { sources: origins.map(location), targets: destinations.map(location), costing: COSTING[mode], units: 'kilometers' };
+      const data = await http.json(endpoint('sources_to_targets'), { schema: matrixSchema, body, onError });
+      return data.sources_to_targets.map((row) =>
+        row.map((cell): MatrixCell =>
+          cell.distance === null || cell.time === null ? null : { distanceM: meters(cell.distance), durationS: Math.round(cell.time) },
+        ),
+      );
     },
   };
 }
 
 export const valhallaModule = defineModule({
-  id: 'valhalla', attribution: '© участники OpenStreetMap; маршруты — Valhalla (FOSSGIS)', provides: ['router'],
-  init: ({ setting, http }) => ({ router: createValhalla(http({ minIntervalMs: 1_000 }), setting('VALHALLA_URL') ?? 'https://valhalla1.openstreetmap.de') }),
+  id: 'valhalla',
+  attribution: '© участники OpenStreetMap; маршруты — Valhalla (FOSSGIS)',
+  provides: ['router'],
+  init: ({ setting, http }) => ({
+    // Правило FOSSGIS: не чаще запроса в секунду.
+    router: createValhalla(http({ minIntervalMs: 1_000 }), setting('VALHALLA_URL') ?? 'https://valhalla1.openstreetmap.de'),
+  }),
 });

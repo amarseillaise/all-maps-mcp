@@ -40,8 +40,19 @@ describe('valhalla', () => {
     const result = await test.router.route({ points: [start, { lat: 55.7298, lon: 37.601 }, finish], mode: 'walk', steps: false });
     expect(result.legs).toHaveLength(2);
     expect(result.legs[0]?.steps).toBeUndefined();
-    expect(result.distanceM).toBeCloseTo(16031, 6);
+    expect(result.distanceM).toBe(16031);
     expect(JSON.parse(String(test.request()?.init.body))).toMatchObject({ costing: 'pedestrian', directions_type: 'none' });
+  });
+
+  it('свой сервер с путём в адресе: путь сохраняется', async () => {
+    let seen: URL | undefined;
+    const fetch: Fetch = async (url) => {
+      seen = url;
+      return new Response(JSON.stringify(routeCar.body), { status: 200 });
+    };
+    const router = createValhalla(createHttp({ module: 'valhalla', userAgent: 'test', fetch }), 'https://maps.example/valhalla');
+    await router.route({ points: [start, finish], mode: 'car', steps: false });
+    expect(seen?.href).toBe('https://maps.example/valhalla/route');
   });
 
   it('строит матрицу и знает режимы', async () => {

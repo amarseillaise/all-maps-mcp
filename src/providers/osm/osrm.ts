@@ -1,77 +1,136 @@
-import { z } from 'zod/v4';
 import osrmTextInstructions from 'osrm-text-instructions';
+import * as z from 'zod/v4';
 import { MapsError } from '../../domain/errors.ts';
 import type { Point } from '../../domain/geo.ts';
-import type { Router, TravelMode } from '../../domain/routing.ts';
+import type { MatrixCell, Router, TravelMode } from '../../domain/routing.ts';
 import { defineModule } from '../../modules.ts';
-import type { Http } from '../../platform/http.ts';
+import type { ErrorInfo, ErrorMapper, Http } from '../../platform/http.ts';
 
-const profiles = { car: 'car', walk: 'foot', bike: 'bike' } as const;
-function profileFor(mode: TravelMode): string {
-  const profile = profiles[mode as keyof typeof profiles];
-  if (!profile) throw new MapsError('invalid_input', `OSRM не поддерживает режим ${mode}.`, { module: 'osrm', hint: 'Используйте car, walk или bike.' });
-  return profile;
-}
-const coordinate = z.tuple([z.number(), z.number()]);
-const legSchema = z.object({ distance: z.number(), duration: z.number(), steps: z.array(z.object({ distance: z.number(), duration: z.number(), name: z.string(), maneuver: z.object({ type: z.string() }).passthrough() }).passthrough()) }).passthrough();
-const routeSchema = z.object({ code: z.string(), message: z.string().optional(), routes: z.array(z.object({ distance: z.number(), duration: z.number(), geometry: z.object({ coordinates: z.array(coordinate) }).passthrough(), legs: z.array(legSchema) }).passthrough()) }).passthrough();
-const matrixSchema = z.object({ code: z.string(), message: z.string().optional(), distances: z.array(z.array(z.number().nullable())), durations: z.array(z.array(z.number().nullable())) }).passthrough();
+/** Профили серверов FOSSGIS; грузовика у них нет. */
+const PROFILE: Partial<Record<TravelMode, string>> = { car: 'car', walk: 'foot', bike: 'bike' };
 
-function mappedError(body: { code: string; message?: string }, module = 'osrm'): MapsError {
-  if (body.code === 'NoSegment') {
-    const index = Number(/coordinate\s+(\d+)/i.exec(body.message ?? '')?.[1]);
-    const pointNumber = Number.isFinite(index) ? index + 1 : 1;
-    return new MapsError('no_route', `точка ${pointNumber} дальше 1 км от дорог.`, { module, hint: 'Уточните координаты точки ближе к дороге.' });
+/** Жёсткий предел привязки точки к дороге (DESIGN.md 4.5): без него OSRM ведёт к дороге за 22 км. */
+const SNAP_RADIUS_M = 1_000;
+
+// Шаг маршрута — looseObject: библиотеке инструкций нужен шаг целиком (maneuver.modifier,
+// name, rotary_name и др.), а обычная схема zod выбросила бы эти поля.
+const stepSchema = z.looseObject({ distance: z.number(), duration: z.number(), maneuver: z.looseObject({ type: z.string() }) });
+const routeSchema = z.object({
+  code: z.string(),
+  routes: z.array(
+    z.object({
+      distance: z.number(),
+      duration: z.number(),
+      geometry: z.object({ coordinates: z.array(z.tuple([z.number(), z.number()])) }), // [долгота, широта]
+      legs: z.array(z.object({ distance: z.number(), duration: z.number(), steps: z.array(stepSchema) })),
+    }),
+  ),
+});
+const tableSchema = z.object({
+  code: z.string(),
+  distances: z.array(z.array(z.number().nullable())),
+  durations: z.array(z.array(z.number().nullable())),
+});
+const failureSchema = z.object({ code: z.string(), message: z.string().optional() });
+
+/** Как назвать точку в ошибке: номер в маршруте или «откуда/куда» в матрице. */
+type PointLabel = (index: number) => string;
+
+function failure({ code, message }: z.infer<typeof failureSchema>, label: PointLabel): ErrorInfo {
+  if (code === 'NoSegment') {
+    // OSRM пишет «Could not find a matching segment for coordinate K», K — с нуля.
+    const index = Number(/coordinate (\d+)/.exec(message ?? '')?.[1]);
+    const which = Number.isInteger(index) ? label(index) : 'одна из точек';
+    return { code: 'no_route', message: `${which} дальше 1 км от дорог.`, hint: 'Уточните координаты точки ближе к дороге.' };
   }
-  if (body.code === 'NoRoute') return new MapsError('no_route', 'маршрут между точками не найден.', { module, hint: 'Проверьте координаты и доступность дорог между точками.' });
-  return new MapsError('provider_unavailable', `OSRM вернул ошибку ${body.code}${body.message ? `: ${body.message}` : '.'}`, { module, hint: 'Проверьте запрос и повторите позже.' });
+  if (code === 'NoRoute') {
+    return { code: 'no_route', message: 'маршрут между точками не найден.', hint: 'Проверьте координаты и доступность дорог между точками.' };
+  }
+  return { code: 'provider_unavailable', message: `OSRM вернул ошибку ${code}${message ? `: ${message}` : ''}.`, hint: 'Повторите запрос позже.' };
 }
 
-function httpError(_status: number, body: unknown) {
-  const parsed = z.object({ code: z.string(), message: z.string().optional() }).safeParse(body);
-  if (!parsed.success) return undefined;
-  const error = mappedError(parsed.data);
-  return { code: error.code, message: error.message, hint: error.hint };
+const onErrorWith =
+  (label: PointLabel): ErrorMapper =>
+  (_status, body) => {
+    const parsed = failureSchema.safeParse(body);
+    return parsed.success ? failure(parsed.data, label) : undefined;
+  };
+
+/** OSRM может ответить HTTP 200 с кодом ошибки в теле. */
+function ensureOk(body: { code: string }, label: PointLabel): void {
+  if (body.code !== 'Ok') {
+    const info = failure(body, label);
+    throw new MapsError(info.code, info.message, { module: 'osrm', hint: info.hint });
+  }
 }
 
-function locations(points: Point[]): string { return points.map(({ lon, lat }) => `${lon},${lat}`).join(';'); }
-function radiuses(count: number): string { return Array.from({ length: count }, () => '1000').join(';'); }
-function pointPath(coordinates: [number, number][]): Point[] { return coordinates.map(([lon, lat]) => ({ lat, lon })); }
+const coordinates = (points: Point[]) => points.map(({ lat, lon }) => `${lon},${lat}`).join(';'); // OSRM: долгота, широта
+const radiuses = (count: number) => Array(count).fill(SNAP_RADIUS_M).join(';');
 
-export function createOsrm(http: Http, baseUrl: string): Router {
+export function createOsrm(http: Http, urlTemplate: string): Router {
   const instructions = osrmTextInstructions('v5');
+  const endpoint = (mode: TravelMode, service: 'route' | 'table', points: Point[]) => {
+    const profile = PROFILE[mode];
+    if (!profile) throw new Error(`OSRM не поддерживает режим ${mode}; схема инструмента не должна была его пропустить`);
+    return new URL(`${urlTemplate.replace('{profile}', profile).replace(/\/$/, '')}/${service}/v1/driving/${coordinates(points)}`);
+  };
+
   return {
     modes: ['car', 'walk', 'bike'],
+
     async route({ points, mode, steps }) {
-      const base = baseUrl.replace('{profile}', profileFor(mode)).replace(/\/$/, '');
-      const url = new URL(`${base}/route/v1/driving/${locations(points)}`);
+      const url = endpoint(mode, 'route', points);
       url.search = new URLSearchParams({ overview: 'full', geometries: 'geojson', steps: String(steps), radiuses: radiuses(points.length) }).toString();
-      const data = await http.json(url, { schema: routeSchema, onError: httpError });
-      if (data.code !== 'Ok') throw mappedError(data);
-      const route = data.routes[0];
-      if (!route) throw new MapsError('provider_unavailable', 'OSRM вернул пустой список маршрутов.', { module: 'osrm', hint: 'Проверьте координаты и повторите запрос.' });
+      const label: PointLabel = (i) => `точка ${i + 1}`;
+      const data = await http.json(url, { schema: routeSchema, onError: onErrorWith(label) });
+      ensureOk(data, label);
+      const [route] = data.routes;
+      if (!route) throw new MapsError('no_route', 'маршрут между точками не найден.', { module: 'osrm' });
+
       const legs = route.legs.map((leg, legIndex) => ({
-        distanceM: leg.distance, durationS: leg.duration,
-        ...(steps ? { steps: leg.steps.map((step) => ({ instruction: instructions.compile('ru', step, { legCount: route.legs.length, legIndex }), distanceM: step.distance, durationS: step.duration })) } : {}),
+        distanceM: Math.round(leg.distance),
+        durationS: Math.round(leg.duration),
+        ...(steps && {
+          steps: leg.steps.map((step) => ({
+            instruction: instructions.compile('ru', step, { legCount: route.legs.length, legIndex }),
+            distanceM: Math.round(step.distance),
+            durationS: Math.round(step.duration),
+          })),
+        }),
       }));
-      return { distanceM: route.distance, durationS: route.duration, legs, path: pointPath(route.geometry.coordinates) };
+      const path = route.geometry.coordinates.map(([lon, lat]) => ({ lat, lon }));
+      return { distanceM: Math.round(route.distance), durationS: Math.round(route.duration), legs, path };
     },
+
     async matrix({ origins, destinations, mode }) {
-      const points = [...origins, ...destinations];
-      const base = baseUrl.replace('{profile}', profileFor(mode)).replace(/\/$/, '');
-      const url = new URL(`${base}/table/v1/driving/${locations(points)}`);
-      url.search = new URLSearchParams({ sources: origins.map((_, i) => String(i)).join(';'), destinations: destinations.map((_, i) => String(origins.length + i)).join(';'), annotations: 'distance,duration', radiuses: radiuses(points.length) }).toString();
-      const data = await http.json(url, { schema: matrixSchema, onError: httpError });
-      if (data.code !== 'Ok') throw mappedError(data);
-      return data.distances.map((row, i) => row.map((distance, j) => {
-        const duration = data.durations[i]?.[j];
-        return distance != null && duration != null ? { distanceM: distance, durationS: duration } : null;
-      }));
+      // Все точки идут одним списком: сначала откуда, затем куда; sources и destinations — индексы в нём.
+      const url = endpoint(mode, 'table', [...origins, ...destinations]);
+      url.search = new URLSearchParams({
+        sources: origins.map((_, i) => i).join(';'),
+        destinations: destinations.map((_, i) => origins.length + i).join(';'),
+        annotations: 'distance,duration',
+        radiuses: radiuses(origins.length + destinations.length),
+      }).toString();
+      const label: PointLabel = (i) => (i < origins.length ? `точка «откуда» ${i + 1}` : `точка «куда» ${i - origins.length + 1}`);
+      const data = await http.json(url, { schema: tableSchema, onError: onErrorWith(label) });
+      ensureOk(data, label);
+
+      return data.distances.map((row, i) =>
+        row.map((distance, j): MatrixCell => {
+          const duration = data.durations[i]?.[j] ?? null;
+          return distance === null || duration === null ? null : { distanceM: Math.round(distance), durationS: Math.round(duration) };
+        }),
+      );
     },
   };
 }
 
 export const osrmModule = defineModule({
-  id: 'osrm', attribution: '© участники OpenStreetMap; маршруты — OSRM (FOSSGIS)', provides: ['router'],
-  init: ({ setting, http }) => ({ router: createOsrm(http({ minIntervalMs: 1_000 }), setting('OSRM_URL') ?? 'https://routing.openstreetmap.de/routed-{profile}') }),
+  id: 'osrm',
+  attribution: '© участники OpenStreetMap; маршруты — OSRM (FOSSGIS)',
+  provides: ['router'],
+  init: ({ setting, http }) => ({
+    // Правило FOSSGIS: не чаще запроса в секунду.
+    router: createOsrm(http({ minIntervalMs: 1_000 }), setting('OSRM_URL') ?? 'https://routing.openstreetmap.de/routed-{profile}'),
+  }),
 });

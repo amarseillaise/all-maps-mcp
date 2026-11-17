@@ -21,7 +21,7 @@ describe('osrm', () => {
   it('строит маршрут с русскими шагами и правильным порядком координат', async () => {
     const test = fixtureHttp(routeCar);
     const result = await test.router.route({ points: [start, finish], mode: 'car', steps: true });
-    expect(result.distanceM).toBe(12774.1);
+    expect(result.distanceM).toBe(12774);
     expect(result.legs[0]?.steps?.length).toBeGreaterThan(0);
     expect(result.legs[0]?.steps?.[0]?.instruction).toBeTruthy();
     expect(result.path[0]?.lat).toBeCloseTo(55.7536, 3);
@@ -44,7 +44,7 @@ describe('osrm', () => {
   it('строит матрицу с нулевыми индексами источников и целями после них', async () => {
     const test = fixtureHttp(table);
     const result = await test.router.matrix({ origins: [start, { lat: 55.7298, lon: 37.601 }], destinations: [finish, { lat: 55.7298, lon: 37.601 }], mode: 'car' });
-    expect(result[0]?.[0]).toEqual({ distanceM: 12774.1, durationS: 1259.3 });
+    expect(result[0]?.[0]).toEqual({ distanceM: 12774, durationS: 1259 });
     expect(test.url()?.searchParams.get('sources')).toBe('0;1');
     expect(test.url()?.searchParams.get('destinations')).toBe('2;3');
     expect(test.url()?.searchParams.get('annotations')).toBe('distance,duration');
@@ -54,6 +54,14 @@ describe('osrm', () => {
   it('преобразует NoSegment в ошибку с нумерацией точки от единицы', async () => {
     const test = fixtureHttp(far);
     await expect(test.router.route({ points: [start, finish], mode: 'car', steps: false })).rejects.toMatchObject({ code: 'no_route', message: 'точка 2 дальше 1 км от дорог.', module: 'osrm' });
+  });
+
+  it('в ошибке матрицы точка названа как «откуда» или «куда»', async () => {
+    const test = fixtureHttp(far);
+    await expect(test.router.matrix({ origins: [start], destinations: [finish], mode: 'car' })).rejects.toMatchObject({
+      code: 'no_route',
+      message: 'точка «куда» 1 дальше 1 км от дорог.',
+    });
   });
 
   it('объявляет только поддерживаемые режимы', () => {
