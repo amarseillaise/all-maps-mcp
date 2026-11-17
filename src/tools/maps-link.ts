@@ -7,9 +7,9 @@ const inputSchema = z.object({
   action: z.enum(['point', 'search', 'route']).describe('Что открыть: точку, поиск или маршрут.'),
   point: pointSchema.optional().describe('Точка на карте, например { lat: 55.7539, lon: 37.6208 }.'),
   zoom: z.number().int().min(1).max(19).optional().describe('Масштаб карты от 1 до 19.'),
-  text: z.string().optional().describe('Поисковый запрос, например «Красная площадь».'),
+  text: z.string().min(1).optional().describe('Поисковый запрос, например «Красная площадь».'),
   near: pointSchema.optional().describe('Центр поиска, например { lat: 55.7539, lon: 37.6208 }.'),
-  points: z.array(pointSchema).optional().describe('Точки маршрута по порядку, от 2 до 10.'),
+  points: z.array(pointSchema).min(2).max(10).optional().describe('Точки маршрута по порядку, от 2 до 10.'),
   mode: z.enum(LINK_MODES).optional().describe('Режим маршрута: car, transit, walk или bike.'),
   traffic: z.boolean().optional().describe('Показать слой пробок; по умолчанию false.'),
 });
@@ -53,7 +53,7 @@ export const mapsLinkTool = defineTool('maps_link', 'links', (server, { module, 
         if (!input.text) invalid(action, 'Не задан поисковый текст.');
         url = port.search({ text: input.text, near: input.near, zoom: input.zoom, traffic: input.traffic ?? false });
       } else {
-        if (!input.points || input.points.length < 2 || input.points.length > 10) invalid(action, 'Нужно передать от 2 до 10 точек маршрута.');
+        if (!input.points) invalid(action, 'Не заданы точки маршрута.');
         url = port.route({ points: input.points, mode: input.mode ?? 'car' });
       }
       return { data: { url }, text: `Откройте в Яндекс Картах: ${url}` };

@@ -8,6 +8,7 @@ function coordinate(value: number): string {
   return String(Number(value.toFixed(6)));
 }
 
+/** Для ll и pt: сначала долгота. */
 function pointCoordinates(point: Point): string {
   return `${coordinate(point.lon)},${coordinate(point.lat)}`;
 }
@@ -36,6 +37,7 @@ export const yandexLinks: Links = {
   },
   route({ points, mode }) {
     const modes = { car: 'auto', transit: 'mt', walk: 'pd', bike: 'bc' } as const;
+    // В rtext, в отличие от ll и pt, сначала широта (документация Яндекса).
     const routePoints = points.map(({ lat, lon }) => `${coordinate(lat)},${coordinate(lon)}`).join('~');
     return makeUrl([
       ['rtext', routePoints],

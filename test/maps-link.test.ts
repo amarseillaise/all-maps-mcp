@@ -55,7 +55,7 @@ describe('maps_link', () => {
 
     const badRoute = await c.callTool({ name: 'maps_link', arguments: { action: 'route', points: [a] } });
     expect(badRoute.isError).toBe(true);
-    expect(textOf(badRoute)).toContain('от 2 до 10 точек');
+    expect(textOf(badRoute)).toContain('points');
 
     const badSearch = await c.callTool({ name: 'maps_link', arguments: { action: 'search', text: 'x', mode: 'car' } });
     expect(badSearch.isError).toBe(true);
