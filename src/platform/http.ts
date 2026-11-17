@@ -1,3 +1,4 @@
+import type * as z from 'zod/v4';
 import { type ErrorCode, MapsError } from '../domain/errors.ts';
 import { createThrottle, type Throttle } from './throttle.ts';
 
@@ -9,7 +10,9 @@ export type ErrorInfo = { code: ErrorCode; message: string; hint?: string };
 /** Разбор неуспешного ответа конкретным сервисом. undefined — стандартный разбор по HTTP-статусу. */
 export type ErrorMapper = (status: number, body: unknown) => ErrorInfo | undefined;
 
-export type JsonRequest = {
+export type JsonRequest<T> = {
+  /** Схема успешного ответа. Обязательна: ответ внешнего сервиса проверяется на границе. */
+  schema: z.ZodType<T>;
   /** Если задано — POST с JSON, иначе GET. */
   body?: unknown;
   onError?: ErrorMapper;
@@ -17,7 +20,7 @@ export type JsonRequest = {
 
 /** HTTP-клиент одного модуля. Все его ошибки подписаны именем модуля. */
 export type Http = {
-  json(url: URL, request?: JsonRequest): Promise<unknown>;
+  json<T>(url: URL, request: JsonRequest<T>): Promise<T>;
 };
 
 export type HttpOptions = {
@@ -37,7 +40,7 @@ export function createHttp(options: HttpOptions): Http {
   const throttle: Throttle = options.minIntervalMs ? createThrottle(options.minIntervalMs) : (task) => task();
   const fail = (info: ErrorInfo) => new MapsError(info.code, info.message, { module, hint: info.hint });
 
-  async function send(url: URL, request: JsonRequest): Promise<Response> {
+  async function send(url: URL, request: JsonRequest<unknown>): Promise<Response> {
     const method = request.body === undefined ? 'GET' : 'POST';
     const headers: Record<string, string> = { 'User-Agent': userAgent, Accept: 'application/json' };
     if (method === 'POST') headers['Content-Type'] = 'application/json';
@@ -61,14 +64,24 @@ export function createHttp(options: HttpOptions): Http {
   }
 
   return {
-    json: (url, request = {}) =>
+    json: (url, request) =>
       throttle(async () => {
         const response = await send(url, request);
         const text = await response.text();
         const body = parseJson(text);
         if (!response.ok) throw fail(request.onError?.(response.status, body ?? text) ?? errorForStatus(response.status));
         if (body === undefined) throw fail({ code: 'provider_unavailable', message: 'сервис вернул ответ не в JSON.' });
-        return body;
+        const parsed = request.schema.safeParse(body);
+        if (!parsed.success) {
+          const issue = parsed.error.issues[0];
+          const where = issue?.path.length ? `поле ${issue.path.join('.')}: ` : '';
+          throw fail({
+            code: 'provider_unavailable',
+            message: `сервис вернул ответ неожиданного формата (${where}${issue?.message ?? 'не по схеме'}).`,
+            hint: 'Похоже, изменился API сервиса; это нужно чинить в сервере.',
+          });
+        }
+        return parsed.data;
       }),
   };
 }
