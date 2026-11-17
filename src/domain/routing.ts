@@ -22,8 +22,8 @@ export type MatrixCell = { distanceM: number; durationS: number } | null;
 export type RouteQuery = { points: Point[]; mode: TravelMode; steps: boolean };
 export type MatrixQuery = { origins: Point[]; destinations: Point[]; mode: TravelMode };
 
-/** Порт: маршруты. Реализуют valhalla и osrm. */
-export type Routing = {
+/** Порт: маршрутизатор. Реализуют valhalla и osrm. */
+export type Router = {
   /** Какие режимы умеет модуль; из списка строится схема route и distance_matrix. */
   modes: readonly TravelMode[];
   route(query: RouteQuery): Promise<Route>;
