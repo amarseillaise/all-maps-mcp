@@ -1,7 +1,6 @@
 import * as z from 'zod/v4';
 import { MapsError } from '../domain/errors.ts';
-import { pointSchema } from './tool.ts';
-import { defineTool, handle, READ_ONLY } from './tool.ts';
+import { defineTool, handle, pointSchema, READ_ONLY } from './tool.ts';
 import { locationData, locationOutputSchema, locationText } from './location.ts';
 
 export const geocodeTool = defineTool('geocode', 'geocoder', (server, { module, port }) => {
@@ -24,7 +23,7 @@ export const geocodeTool = defineTool('geocode', 'geocoder', (server, { module, 
       throw new MapsError('invalid_input', 'radius_m и strict требуют параметр near.', { hint: 'Добавьте near с центром области поиска.' });
     }
     const area = near ? { center: near, radiusM: radius_m ?? 50_000, strict: strict ?? false } : undefined;
-    const results = await port.geocode({ query, ...(area ? { area } : {}), limit });
+    const results = await port.geocode({ query, area, limit });
     return { data: locationData(results), text: locationText(results) };
   }));
 });

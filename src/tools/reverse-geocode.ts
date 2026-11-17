@@ -1,7 +1,6 @@
 import * as z from 'zod/v4';
 import type { LocationKind } from '../domain/geocoding.ts';
-import { pointSchema } from './tool.ts';
-import { defineTool, handle, READ_ONLY } from './tool.ts';
+import { defineTool, handle, pointSchema, READ_ONLY } from './tool.ts';
 import { locationData, locationOutputSchema, locationText } from './location.ts';
 
 export const reverseGeocodeTool = defineTool('reverse_geocode', 'geocoder', (server, { module, port }) => {
@@ -21,7 +20,7 @@ export const reverseGeocodeTool = defineTool('reverse_geocode', 'geocoder', (ser
     outputSchema: locationOutputSchema,
     annotations: READ_ONLY,
   }, handle(module, async ({ point, kind, limit }) => {
-    const results = await port.reverse({ point, ...(kind ? { kind } : {}), limit });
+    const results = await port.reverse({ point, kind, limit });
     return { data: locationData(results), text: locationText(results) };
   }));
 });

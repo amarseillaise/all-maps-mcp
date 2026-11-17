@@ -1,13 +1,13 @@
 import * as z from 'zod/v4';
 import { MapsError } from '../domain/errors.ts';
 import { PLACE_CATEGORIES } from '../domain/places.ts';
-import { pointSchema, sourceFields } from './tool.ts';
-import { defineTool, handle, READ_ONLY } from './tool.ts';
+import { distanceText } from './format.ts';
+import { defineTool, handle, pointSchema, READ_ONLY, sourceFields } from './tool.ts';
 
 const outputSchema = z.object({
   results: z.array(z.object({
     name: z.string().nullable(),
-    category: z.enum(PLACE_CATEGORIES),
+    category: z.enum(PLACE_CATEGORIES).nullable().describe('null — объект не из справочника категорий'),
     address: z.string().nullable(),
     point: pointSchema,
     distance_m: z.number(),
@@ -46,7 +46,7 @@ export const searchPlacesTool = defineTool('search_places', 'places', (server, {
     }));
     const list = results.length === 0
       ? 'Ничего не найдено. Измените категорию, название или радиус поиска.'
-      : results.map((place, index) => `${index + 1}. ${place.name ?? 'Без названия'} — ${place.address ?? 'адрес не указан'} (${place.point.lat}, ${place.point.lon})`).join('\n');
+      : results.map((place, index) => `${index + 1}. ${place.name ?? 'Без названия'} — ${distanceText(place.distance_m)}, ${place.address ?? 'адрес не указан'} (${place.point.lat}, ${place.point.lon})`).join('\n');
     const text = truncated ? `${list}\nВыдача ограничена сервисом; уменьшите radius_m: ближние места могли не попасть.` : list;
     return { data: { results, truncated }, text };
   }));

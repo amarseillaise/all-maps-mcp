@@ -1,6 +1,6 @@
 import * as z from 'zod/v4';
 import type { Location } from '../domain/geocoding.ts';
-import { sourceFields } from './tool.ts';
+import { pointSchema, sourceFields } from './tool.ts';
 
 export const locationSchema = z.object({
   name: z.string(),
@@ -8,8 +8,8 @@ export const locationSchema = z.object({
   address: z.string().nullable(),
   kind: z.string().nullable(),
   precision: z.string().nullable(),
-  point: z.object({ lat: z.number(), lon: z.number() }),
-  bounds: z.object({ sw: z.object({ lat: z.number(), lon: z.number() }), ne: z.object({ lat: z.number(), lon: z.number() }) }).nullable(),
+  point: pointSchema,
+  bounds: z.object({ sw: pointSchema, ne: pointSchema }).nullable(),
   maps_url: z.string().nullable(),
 });
 

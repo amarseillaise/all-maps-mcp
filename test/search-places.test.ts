@@ -35,7 +35,7 @@ describe('search_places', () => {
       }],
       truncated: false, source: 'nominatim', attribution: '© OpenStreetMap contributors',
     });
-    expect(textOf(result)).toBe('1. Кафе Пушкинъ — Тверской бульвар, 26 (55.7653, 37.6034)\n\nИсточник: © OpenStreetMap contributors.');
+    expect(textOf(result)).toBe('1. Кафе Пушкинъ — 421 м, Тверской бульвар, 26 (55.7653, 37.6034)\n\nИсточник: © OpenStreetMap contributors.');
   });
 
   test('нужна категория или название; принимает поиск только по названию', async () => {
