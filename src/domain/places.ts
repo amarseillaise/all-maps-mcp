@@ -17,7 +17,8 @@ export type PlaceCategory = (typeof PLACE_CATEGORIES)[number];
 
 export type Place = {
   name: string | null;
-  category: PlaceCategory;
+  /** null — объект не из справочника: бывает при поиске только по названию. */
+  category: PlaceCategory | null;
   address: string | null;
   point: Point;
   distanceM: number;
