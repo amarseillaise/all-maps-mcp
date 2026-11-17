@@ -1,16 +1,6 @@
 import * as z from 'zod/v4';
+import { distanceText, durationText } from './format.ts';
 import { defineTool, handle, pointSchema, READ_ONLY, sourceFields } from './tool.ts';
-
-const distanceText = (meters: number) =>
-  meters < 1_000 ? `${Math.round(meters)} м` : `${(meters / 1_000).toFixed(1).replace('.', ',')} км`;
-
-const durationText = (seconds: number) => {
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes} мин`;
-  const hours = Math.floor(minutes / 60);
-  const remainder = minutes % 60;
-  return remainder ? `${hours} ч ${remainder} мин` : `${hours} ч`;
-};
 
 export const distanceMatrixTool = defineTool('distance_matrix', 'router', (server, { module, port }) => {
   if (!port.modes.includes('car')) throw new Error(`Модуль ${module.id} не объявил обязательный режим car`);
