@@ -6,12 +6,10 @@ export const nominatimModule = defineModule({
   id: 'nominatim',
   attribution: '© участники OpenStreetMap',
   provides: ['geocoder', 'places'],
-  init(context) {
-    const baseUrl = (context.setting('NOMINATIM_URL') ?? 'https://nominatim.openstreetmap.org').replace(/\/$/, '');
-    const http = context.http({ minIntervalMs: 1_000 });
-    return {
-      geocoder: nominatimGeocoder(baseUrl, http),
-      places: nominatimPlaces(baseUrl, http),
-    };
+  init: ({ setting, http }) => {
+    const baseUrl = (setting('NOMINATIM_URL') ?? 'https://nominatim.openstreetmap.org').replace(/\/$/, '');
+    // Один клиент на оба порта: правило Nominatim — не чаще запроса в секунду на всё приложение.
+    const client = http({ minIntervalMs: 1_000 });
+    return { geocoder: nominatimGeocoder(baseUrl, client), places: nominatimPlaces(baseUrl, client) };
   },
 });

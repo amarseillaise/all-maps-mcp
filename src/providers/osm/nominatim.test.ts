@@ -35,7 +35,8 @@ describe('nominatim module', () => {
   test('разбирает адрес и пустой поиск, задаёт параметры области в порядке Nominatim', async () => {
     const { geocoder, calls } = setup();
     const results = await geocoder.geocode({ query: 'Москва, Тверская 7', limit: 3 });
-    expect(results[0]).toMatchObject({ name: '7', description: 'Москва', kind: 'building', precision: null, mapsUrl: null });
+    // У дома нет name — имя собирается из улицы и номера.
+    expect(results[0]).toMatchObject({ name: '1-я Тверская-Ямская улица, 7', description: 'Москва', kind: 'building', precision: null, mapsUrl: null });
     expect(results[0]?.point.lat).toBeCloseTo(55.7716705);
     expect((await geocoder.geocode({ query: 'zzzqqq несуществующий адрес 999', limit: 3 }))).toEqual([]);
     await geocoder.geocode({ query: 'x', limit: 3, area: { center: { lat: 55.75, lon: 37.62 }, radiusM: 1_000, strict: true } });
@@ -64,6 +65,13 @@ describe('nominatim module', () => {
     const cafes = await places.search({ near: { lat: 55.7539, lon: 37.6208 }, radiusM: 5_000, category: 'cafe', limit: 2 });
     expect(cafes.truncated).toBe(true);
     expect(cafes.places).toHaveLength(2);
+  });
+
+  test('поиск только по названию сохраняет объекты вне справочника с category: null', async () => {
+    const { places } = setup({ response: addressFixture.body });
+    const found = await places.search({ near: { lat: 55.7716, lon: 37.5926 }, radiusM: 5_000, name: 'Тверская', limit: 10 });
+    expect(found.places.map((place) => place.category)).toContain(null);
+    expect(found.places.map((place) => place.category)).toContain('restaurant');
   });
 
   test('ответ не по схеме становится provider_unavailable', async () => {
