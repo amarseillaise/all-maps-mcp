@@ -1,0 +1,25 @@
+{
+  "name": "maps-mcp",
+  "version": "0.1.0",
+  "description": "MCP-сервер карт по России: Яндекс Карты и OpenStreetMap",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun --no-env-file src/index.ts",
+    "check": "bun --no-env-file src/index.ts --check",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "bun": ">=1.4"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/bun": "^1.4.4",
+    "typescript": "^7.0.2"
+  }
+}
