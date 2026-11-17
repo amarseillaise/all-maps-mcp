@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://nominatim.openstreetmap.org/reverse?lat=72&lon=40&zoom=18&format=jsonv2&addressdetails=1&accept-language=ru"
+  },
+  "recordedAt": "2026-11-17T22:12:51.210Z",
+  "status": 200,
+  "body": {
+    "error": "Unable to geocode"
+  }
+}

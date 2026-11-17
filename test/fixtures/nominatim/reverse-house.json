@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://nominatim.openstreetmap.org/reverse?lat=55.7585&lon=37.6117&zoom=18&format=jsonv2&addressdetails=1&accept-language=ru"
+  },
+  "recordedAt": "2026-11-17T22:12:49.008Z",
+  "status": 200,
+  "body": {
+    "place_id": 431055309,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "node",
+    "osm_id": 14306357886,
+    "lat": "55.7585665",
+    "lon": "37.6117170",
+    "category": "amenity",
+    "type": "university",
+    "place_rank": 30,
+    "importance": 0.00008908293278396304,
+    "addresstype": "amenity",
+    "name": "Центральный университет",
+    "display_name": "Центральный университет, 7, Тверская улица, 58, Тверской район, Москва, Центральный федеральный округ, 435678, Россия",
+    "address": {
+      "amenity": "Центральный университет",
+      "house_number": "7",
+      "road": "Тверская улица",
+      "quarter": "58",
+      "suburb": "Тверской район",
+      "city": "Москва",
+      "state": "Москва",
+      "ISO3166-2-lvl4": "RU-MOW",
+      "region": "Центральный федеральный округ",
+      "postcode": "435678",
+      "country": "Россия",
+      "country_code": "ru"
+    },
+    "boundingbox": [
+      "55.7585165",
+      "55.7586165",
+      "37.6116670",
+      "37.6117670"
+    ]
+  }
+}

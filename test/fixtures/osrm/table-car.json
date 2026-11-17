@@ -1,0 +1,71 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/37.6208,55.7539;37.601,55.7298;37.6377,55.8263;37.601,55.7298?sources=0%3B1&destinations=2%3B3&annotations=distance%2Cduration&radiuses=1000%3B1000%3B1000%3B1000"
+  },
+  "recordedAt": "2026-11-17T22:13:04.436Z",
+  "status": 200,
+  "body": {
+    "code": "Ok",
+    "distances": [
+      [
+        12774.1,
+        6016.2
+      ],
+      [
+        13682.2,
+        0
+      ]
+    ],
+    "destinations": [
+      {
+        "hint": "U-fwhlzn8IYnAAAAiwAAAO0AAABSAAAA6a0MQTZD9kHYLVNCUU2RQRMAAABGAAAAdwAAACkAAAC1KgEA_Ew-AkjYUwNETj4CfNdTAwQA_wIAAAAA",
+        "location": [
+          37.637372,
+          55.826504
+        ],
+        "name": "",
+        "distance": 30.63466836
+      },
+      {
+        "hint": "kelEgKobc4mpAgAA6gIAAAAAAAAAAAAAmOUNQ_tpG0MAAAAAAAAAAFQBAAB2AQAAAAAAAAAAAAC1KgEAlMg9AgBoUgPovj0CiF5SAwAAfwcAAAAA",
+        "location": [
+          37.603476,
+          55.732224
+        ],
+        "name": "",
+        "distance": 311.5132273
+      }
+    ],
+    "durations": [
+      [
+        1259.3,
+        623.7
+      ],
+      [
+        1425.5,
+        0
+      ]
+    ],
+    "sources": [
+      {
+        "hint": "QeVjgP___38FAAAABQAAAAAAAAA2AQAAqFtfQAAAAAAAAAAAgN9NQwUAAAAFAAAAAAAAADYBAAC1KgEA7RI-ApC7UgNADD4CrLxSAwAA7wwAAAAA",
+        "location": [
+          37.622509,
+          55.753616
+        ],
+        "name": "Красная площадь",
+        "distance": 111.8120381
+      },
+      {
+        "hint": "kelEgKobc4mpAgAA6gIAAAAAAAAAAAAAmOUNQ_tpG0MAAAAAAAAAAFQBAAB2AQAAAAAAAAAAAAC1KgEAlMg9AgBoUgPovj0CiF5SAwAAfwcAAAAA",
+        "location": [
+          37.603476,
+          55.732224
+        ],
+        "name": "",
+        "distance": 311.5132273
+      }
+    ]
+  }
+}

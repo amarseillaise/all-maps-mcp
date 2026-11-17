@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/route",
+    "body": {
+      "locations": [
+        {
+          "lat": 55.7539,
+          "lon": 37.6208
+        },
+        {
+          "lat": 55.8263,
+          "lon": 37.6377
+        }
+      ],
+      "costing": "bicycle"
+    }
+  },
+  "recordedAt": "2026-11-17T22:13:00.053Z",
+  "status": 400,
+  "body": {
+    "error_code": 442,
+    "error": "No path could be found for input",
+    "status_code": 400,
+    "status": "Bad Request"
+  }
+}

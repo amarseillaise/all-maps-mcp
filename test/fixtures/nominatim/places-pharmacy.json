@@ -1,0 +1,427 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://nominatim.openstreetmap.org/search?q=pharmacy&format=jsonv2&addressdetails=1&extratags=1&limit=40&bounded=1&viewbox=37.609586%2C55.760200000000005%2C37.632014000000005%2C55.7476&accept-language=ru"
+  },
+  "recordedAt": "2026-11-17T22:12:52.312Z",
+  "status": 200,
+  "body": [
+    {
+      "place_id": 194204772,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13483869060,
+      "lat": "55.7600006",
+      "lon": "37.6141788",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "",
+      "display_name": "Камергерский переулок, 62, Тверской район, Москва, Центральный федеральный округ, 125009, Россия",
+      "address": {
+        "road": "Камергерский переулок",
+        "quarter": "62",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125009",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "check_date": "2026-01-25",
+        "healthcare": "pharmacy",
+        "opening_hours": "24/7"
+      },
+      "boundingbox": [
+        "55.7599506",
+        "55.7600506",
+        "37.6141288",
+        "37.6142288"
+      ]
+    },
+    {
+      "place_id": 195885479,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 6801999740,
+      "lat": "55.7600194",
+      "lon": "37.6105115",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "36,6",
+      "display_name": "36,6, Тверская улица, 55, Тверской район, Москва, Центральный федеральный округ, 435678, Россия",
+      "address": {
+        "amenity": "36,6",
+        "road": "Тверская улица",
+        "quarter": "55",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "435678",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "check_date": "2025-12-07",
+        "contact:ok": "https://ok.ru/group/57486618853421",
+        "contact:vk": "https://vk.com/apteka36i6",
+        "healthcare": "pharmacy",
+        "wheelchair": "no",
+        "contact:phone": "+7 495 7976336",
+        "opening_hours": "24/7",
+        "brand:wikidata": "Q226889",
+        "brand:wikipedia": "ru:36,6 (аптечная сеть)",
+        "contact:website": "https://366.ru",
+        "contact:facebook": "https://www.facebook.com/apteka366",
+        "contact:instagram": "https://www.instagram.com/apteka366"
+      },
+      "boundingbox": [
+        "55.7599694",
+        "55.7600694",
+        "37.6104615",
+        "37.6105615"
+      ]
+    },
+    {
+      "place_id": 194206785,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 2145730008,
+      "lat": "55.7580988",
+      "lon": "37.6136345",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Эвалар",
+      "display_name": "Эвалар, Георгиевский переулок, 58, Тверской район, Москва, Центральный федеральный округ, 435678, Россия",
+      "address": {
+        "amenity": "Эвалар",
+        "road": "Георгиевский переулок",
+        "quarter": "58",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "435678",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "check_date": "2025-09-13",
+        "healthcare": "pharmacy",
+        "wheelchair": "limited",
+        "opening_hours": "24/7"
+      },
+      "boundingbox": [
+        "55.7580488",
+        "55.7581488",
+        "37.6135845",
+        "37.6136845"
+      ]
+    },
+    {
+      "place_id": 196987677,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 7011710226,
+      "lat": "55.7563353",
+      "lon": "37.6250450",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "",
+      "display_name": "Старопанский переулок, Китай-город, 8, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+      "address": {
+        "road": "Старопанский переулок",
+        "neighbourhood": "Китай-город",
+        "quarter": "8",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "109012",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "healthcare": "pharmacy"
+      },
+      "boundingbox": [
+        "55.7562853",
+        "55.7563853",
+        "37.6249950",
+        "37.6250950"
+      ]
+    },
+    {
+      "place_id": 194209276,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 5626083021,
+      "lat": "55.7555988",
+      "lon": "37.6142277",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "36,6",
+      "display_name": "36,6, Моховая улица, 40, Тверской район, Москва, Центральный федеральный округ, 103009, Россия",
+      "address": {
+        "amenity": "36,6",
+        "road": "Моховая улица",
+        "quarter": "40",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "103009",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "healthcare": "pharmacy",
+        "wheelchair": "limited",
+        "contact:phone": "+7 495 7976336",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "brand:wikidata": "Q226889",
+        "contact:website": "https://366.ru",
+        "wheelchair:description": "Торговый центр Охотный Ряд, -3 этаж."
+      },
+      "boundingbox": [
+        "55.7555488",
+        "55.7556488",
+        "37.6141777",
+        "37.6142777"
+      ]
+    },
+    {
+      "place_id": 194823788,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 12254618127,
+      "lat": "55.7580866",
+      "lon": "37.6121034",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Фармленд",
+      "display_name": "Фармленд, 5/6, Тверская улица, 58, Тверской район, Москва, Центральный федеральный округ, 125009, Россия",
+      "address": {
+        "amenity": "Фармленд",
+        "house_number": "5/6",
+        "road": "Тверская улица",
+        "quarter": "58",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125009",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "-1",
+        "check_date": "2026-01-25",
+        "healthcare": "pharmacy",
+        "contact:email": "info@farmlend.ru",
+        "contact:phone": "+7 347 2600393;+7 800 5500393",
+        "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 09:00-21:00",
+        "contact:website": "https://farmlend.ru"
+      },
+      "boundingbox": [
+        "55.7580366",
+        "55.7581366",
+        "37.6120534",
+        "37.6121534"
+      ]
+    },
+    {
+      "place_id": 196280447,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 8349892858,
+      "lat": "55.7546631",
+      "lon": "37.6225211",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Доктор Столетов",
+      "display_name": "Доктор Столетов, 3, Красная площадь, Китай-город, 15, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+      "address": {
+        "amenity": "Доктор Столетов",
+        "house_number": "3",
+        "road": "Красная площадь",
+        "neighbourhood": "Китай-город",
+        "quarter": "15",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "109012",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "2",
+        "check_date": "2025-10-04",
+        "healthcare": "pharmacy",
+        "vaccination": "covid19",
+        "brand:wikidata": "Q110061359"
+      },
+      "boundingbox": [
+        "55.7546131",
+        "55.7547131",
+        "37.6224711",
+        "37.6225711"
+      ]
+    },
+    {
+      "place_id": 194229497,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 6260710750,
+      "lat": "55.7580255",
+      "lon": "37.6239473",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Ave-Luxury",
+      "display_name": "Ave-Luxury, Никольская улица, Китай-город, 2, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+      "address": {
+        "amenity": "Ave-Luxury",
+        "road": "Никольская улица",
+        "neighbourhood": "Китай-город",
+        "quarter": "2",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "109012",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "healthcare": "pharmacy",
+        "opening_hours": "24/7",
+        "contact:website": "http://ave-luxury.com/"
+      },
+      "boundingbox": [
+        "55.7579755",
+        "55.7580755",
+        "37.6238973",
+        "37.6239973"
+      ]
+    },
+    {
+      "place_id": 195885039,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 10885945134,
+      "lat": "55.7578898",
+      "lon": "37.6244563",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "36,6",
+      "display_name": "36,6, Никольская улица, Китай-город, 2, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+      "address": {
+        "amenity": "36,6",
+        "road": "Никольская улица",
+        "neighbourhood": "Китай-город",
+        "quarter": "2",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "109012",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "healthcare": "pharmacy",
+        "contact:phone": "+7 495 7976336",
+        "opening_hours": "Mo-Su 08:00-23:00",
+        "brand:wikidata": "Q226889",
+        "contact:website": "https://366.ru"
+      },
+      "boundingbox": [
+        "55.7578398",
+        "55.7579398",
+        "37.6244063",
+        "37.6245063"
+      ]
+    },
+    {
+      "place_id": 196281978,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 7012442343,
+      "lat": "55.7562108",
+      "lon": "37.6283535",
+      "category": "amenity",
+      "type": "pharmacy",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Добрая аптека",
+      "display_name": "Добрая аптека, 15 с1, улица Ильинка, Китай-город, 9, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+      "address": {
+        "amenity": "Добрая аптека",
+        "house_number": "15 с1",
+        "road": "улица Ильинка",
+        "neighbourhood": "Китай-город",
+        "quarter": "9",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "109012",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "operator": "Аптека 24/7",
+        "healthcare": "pharmacy",
+        "contact:phone": "+7 495 2493300",
+        "opening_hours": "Mo-Fr 08:30-20:30;Sa 09:00-18:00"
+      },
+      "boundingbox": [
+        "55.7561608",
+        "55.7562608",
+        "37.6283035",
+        "37.6284035"
+      ]
+    }
+  ]
+}

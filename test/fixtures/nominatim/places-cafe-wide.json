@@ -1,0 +1,1602 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://nominatim.openstreetmap.org/search?q=cafe&format=jsonv2&addressdetails=1&extratags=1&limit=40&bounded=1&viewbox=37.5407%2C55.7989%2C37.700900000000004%2C55.7089&accept-language=ru"
+  },
+  "recordedAt": "2026-11-17T22:12:53.413Z",
+  "status": 200,
+  "body": [
+    {
+      "place_id": 196279042,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 11425792256,
+      "lat": "55.7933835",
+      "lon": "37.6123300",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Surf Coffee",
+      "display_name": "Surf Coffee, 49 с2, улица Сущёвский Вал (дублёр), район Марьина Роща, Москва, Центральный федеральный округ, 127018, Россия",
+      "address": {
+        "amenity": "Surf Coffee",
+        "house_number": "49 с2",
+        "road": "улица Сущёвский Вал (дублёр)",
+        "suburb": "район Марьина Роща",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "127018",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "takeaway": "yes",
+        "contact:email": "jazz@surfteam.ru",
+        "contact:phone": "+7 909 9131991",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "contact:website": "https://www.surfcoffee.ru/",
+        "contact:instagram": "https://www.instagram.com/surfcoffee.msk/"
+      },
+      "boundingbox": [
+        "55.7933335",
+        "55.7934335",
+        "37.6122800",
+        "37.6123800"
+      ]
+    },
+    {
+      "place_id": 418967798,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13876696555,
+      "lat": "55.7551928",
+      "lon": "37.5435045",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "HQ! Coffee",
+      "display_name": "HQ! Coffee, 9 к4, Мантулинская улица, Пресненский район, Москва, Центральный федеральный округ, 123100, Россия",
+      "address": {
+        "amenity": "HQ! Coffee",
+        "house_number": "9 к4",
+        "road": "Мантулинская улица",
+        "suburb": "Пресненский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "123100",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop"
+      },
+      "boundingbox": [
+        "55.7551428",
+        "55.7552428",
+        "37.5434545",
+        "37.5435545"
+      ]
+    },
+    {
+      "place_id": 197514776,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 11889177653,
+      "lat": "55.7747700",
+      "lon": "37.6688950",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Coffee Point",
+      "display_name": "Coffee Point, Ольховская улица, Бауманка, Басманный район, Москва, Центральный федеральный округ, 105066, Россия",
+      "address": {
+        "amenity": "Coffee Point",
+        "road": "Ольховская улица",
+        "suburb": "Бауманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "105066",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "contact:phone": "+7 916 0428191",
+        "opening_hours": "Fr 08:00-18:00; Mo-Th 08:00-19:00"
+      },
+      "boundingbox": [
+        "55.7747200",
+        "55.7748200",
+        "37.6688450",
+        "37.6689450"
+      ]
+    },
+    {
+      "place_id": 195891758,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 2509793556,
+      "lat": "55.7628266",
+      "lon": "37.6351860",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Frank by Баста",
+      "display_name": "Frank by Баста, 24/7 с1, Мясницкая улица, Басманный район, Москва, Центральный федеральный округ, 101000, Россия",
+      "address": {
+        "amenity": "Frank by Баста",
+        "house_number": "24/7 с1",
+        "road": "Мясницкая улица",
+        "suburb": "Басманный район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "101000",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "beef",
+        "check_date": "2026-01-07",
+        "wheelchair": "no",
+        "contact:email": "moscowpr@frankbybasta.com",
+        "contact:phone": "+7 495 2281808",
+        "opening_hours": "Fr-Sa 12:00-02:00; Mo-Th,Su 12:00-24:00",
+        "contact:website": "https://frankmeat.ru/",
+        "contact:instagram": "https://www.instagram.com/frankbybasta/",
+        "check_date:opening_hours": "2022-06-08"
+      },
+      "boundingbox": [
+        "55.7627766",
+        "55.7628766",
+        "37.6351360",
+        "37.6352360"
+      ]
+    },
+    {
+      "place_id": 194736890,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 7806292246,
+      "lat": "55.7630625",
+      "lon": "37.6350376",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Cream Soda",
+      "display_name": "Cream Soda, 15, Мясницкая улица, Красносельский район, Москва, Центральный федеральный округ, 101000, Россия",
+      "address": {
+        "amenity": "Cream Soda",
+        "house_number": "15",
+        "road": "Мясницкая улица",
+        "suburb": "Красносельский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "101000",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "check_date": "2026-01-07",
+        "opening_hours": "Mo-Fr 08:00-23:00; Sa-Su 09:00-23:00",
+        "contact:instagram": "https://www.instagram.com/creamsoda.moscow/",
+        "payment:debit_cards": "yes",
+        "payment:credit_cards": "yes"
+      },
+      "boundingbox": [
+        "55.7630125",
+        "55.7631125",
+        "37.6349876",
+        "37.6350876"
+      ]
+    },
+    {
+      "place_id": 195886038,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 7912792234,
+      "lat": "55.7638069",
+      "lon": "37.5957004",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Angel Cakes",
+      "display_name": "Angel Cakes, Большой Козихинский переулок, 48, Пресненский район, Москва, Центральный федеральный округ, 123001, Россия",
+      "address": {
+        "amenity": "Angel Cakes",
+        "road": "Большой Козихинский переулок",
+        "quarter": "48",
+        "suburb": "Пресненский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "123001",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "cake",
+        "opening_hours": "Mo-Su 08:30-23:00",
+        "contact:instagram": "https://www.instagram.com/angelcakes.patriki/"
+      },
+      "boundingbox": [
+        "55.7637569",
+        "55.7638569",
+        "37.5956504",
+        "37.5957504"
+      ]
+    },
+    {
+      "place_id": 419475179,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 4983881722,
+      "lat": "55.7361695",
+      "lon": "37.5912243",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Cofix",
+      "display_name": "Cofix, Зубовский бульвар (дублёр), Плющиха, 540, район Хамовники, Москва, Центральный федеральный округ, 119021, Россия",
+      "address": {
+        "amenity": "Cofix",
+        "road": "Зубовский бульвар (дублёр)",
+        "neighbourhood": "Плющиха",
+        "quarter": "540",
+        "suburb": "район Хамовники",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119021",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "brand:en": "Cofix",
+        "brand:he": "קפויקס",
+        "delivery": "no",
+        "takeaway": "yes",
+        "contact:vk": "https://vk.com/cofixrussia",
+        "wheelchair": "no",
+        "contact:email": "1259zubovsky17@stores.cofix.ru",
+        "contact:phone": "+7 800 3508418",
+        "opening_hours": "Mo-Fr 07:00-22:00; Sa-Su 08:00-22:00",
+        "brand:wikidata": "Q16132717",
+        "brand:wikipedia": "en:Cofix",
+        "contact:website": "https://cofix.global",
+        "contact:facebook": "https://www.facebook.com/cofixrussia",
+        "contact:instagram": "https://www.instagram.com/cofixrussia"
+      },
+      "boundingbox": [
+        "55.7361195",
+        "55.7362195",
+        "37.5911743",
+        "37.5912743"
+      ]
+    },
+    {
+      "place_id": 420531839,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13931099075,
+      "lat": "55.7316603",
+      "lon": "37.5987544",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Surf Coffee",
+      "display_name": "Surf Coffee, Пушкинская набережная, район Якиманка, Москва, Центральный федеральный округ, 119334, Россия",
+      "address": {
+        "amenity": "Surf Coffee",
+        "road": "Пушкинская набережная",
+        "suburb": "район Якиманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119334",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "takeaway": "yes",
+        "check_date": "2026-06-12",
+        "brand:wikidata": "Q110278756"
+      },
+      "boundingbox": [
+        "55.7316103",
+        "55.7317103",
+        "37.5987044",
+        "37.5988044"
+      ]
+    },
+    {
+      "place_id": 197513905,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 11851428581,
+      "lat": "55.7765549",
+      "lon": "37.6759654",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Fibonacci",
+      "display_name": "Fibonacci, Бауманская улица, Бауманка, Басманный район, Москва, Центральный федеральный округ, 105005, Россия",
+      "address": {
+        "amenity": "Fibonacci",
+        "road": "Бауманская улица",
+        "suburb": "Бауманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "105005",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "contact:instagram": "https://www.instagram.com/fibonacci__coffee"
+      },
+      "boundingbox": [
+        "55.7765049",
+        "55.7766049",
+        "37.6759154",
+        "37.6760154"
+      ]
+    },
+    {
+      "place_id": 194452751,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 11889177648,
+      "lat": "55.7349984",
+      "lon": "37.6425585",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Coffee Point",
+      "display_name": "Coffee Point, 82 с2, Садовническая улица, район Замоскворечье, Москва, Центральный федеральный округ, 115035, Россия",
+      "address": {
+        "amenity": "Coffee Point",
+        "house_number": "82 с2",
+        "road": "Садовническая улица",
+        "suburb": "район Замоскворечье",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "115035",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "contact:phone": "+7 916 0428191",
+        "opening_hours": "Fr 08:00-18:00; Mo-Th 08:00-19:00",
+        "contact:website": "https://coffeep.ru"
+      },
+      "boundingbox": [
+        "55.7349484",
+        "55.7350484",
+        "37.6425085",
+        "37.6426085"
+      ]
+    },
+    {
+      "place_id": 194198372,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 10576689447,
+      "lat": "55.7562267",
+      "lon": "37.5429225",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "CofeFest",
+      "display_name": "CofeFest, Шмитовский проезд, Камушки, Пресненский район, Москва, Центральный федеральный округ, 123317, Россия",
+      "address": {
+        "amenity": "CofeFest",
+        "road": "Шмитовский проезд",
+        "neighbourhood": "Камушки",
+        "suburb": "Пресненский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "123317",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "contact:email": "in@cofefest.ru",
+        "contact:phone": "+7 495 2121059",
+        "opening_hours": "Mo-Fr 08:00-19:00",
+        "contact:website": "https://cofefest.ru/"
+      },
+      "boundingbox": [
+        "55.7561767",
+        "55.7562767",
+        "37.5428725",
+        "37.5429725"
+      ]
+    },
+    {
+      "place_id": 194176357,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "relation",
+      "osm_id": 19138840,
+      "lat": "55.7899224",
+      "lon": "37.5703822",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "",
+      "display_name": "Петровско-Разумовская аллея, район Аэропорт, Москва, Центральный федеральный округ, 127083, Россия",
+      "address": {
+        "road": "Петровско-Разумовская аллея",
+        "suburb": "район Аэропорт",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "127083",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "1",
+        "indoor": "area"
+      },
+      "boundingbox": [
+        "55.7896846",
+        "55.7901597",
+        "37.5700167",
+        "37.5705946"
+      ]
+    },
+    {
+      "place_id": 421785565,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13972089204,
+      "lat": "55.7549350",
+      "lon": "37.5997683",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Дринкит",
+      "display_name": "Дринкит, 9, Никитский бульвар, 47, Пресненский район, Москва, Центральный федеральный округ, 119019, Россия",
+      "address": {
+        "amenity": "Дринкит",
+        "house_number": "9",
+        "road": "Никитский бульвар",
+        "quarter": "47",
+        "suburb": "Пресненский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119019",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "takeaway": "yes",
+        "drink:coffee": "yes",
+        "contact:website": "https://drinkit.ru",
+        "contact:telegram": "https://t.me/drinkit_business",
+        "contact:instagram": "https://www.instagram.com/drinkitcafe"
+      },
+      "boundingbox": [
+        "55.7548850",
+        "55.7549850",
+        "37.5997183",
+        "37.5998183"
+      ]
+    },
+    {
+      "place_id": 425303570,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 14082213734,
+      "lat": "55.7470180",
+      "lon": "37.6083032",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "LNVKофе",
+      "display_name": "LNVKофе, улица Ленивка, 27, район Хамовники, Москва, Центральный федеральный округ, 119019, Россия",
+      "address": {
+        "amenity": "LNVKофе",
+        "road": "улица Ленивка",
+        "quarter": "27",
+        "suburb": "район Хамовники",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119019",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "check_date": "2026-08-09"
+      },
+      "boundingbox": [
+        "55.7469680",
+        "55.7470680",
+        "37.6082532",
+        "37.6083532"
+      ]
+    },
+    {
+      "place_id": 194206349,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 2562992861,
+      "lat": "55.7654244",
+      "lon": "37.5974271",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Волшебнутый кофе",
+      "display_name": "Волшебнутый кофе, Трёхпрудный переулок, 49, Тверской район, Москва, Центральный федеральный округ, 123104, Россия",
+      "address": {
+        "amenity": "Волшебнутый кофе",
+        "road": "Трёхпрудный переулок",
+        "quarter": "49",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "123104",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "0",
+        "cuisine": "coffee_shop",
+        "check_date": "2025-12-25",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "indoor_seating": "yes",
+        "contact:instagram": "https://www.instagram.com/volshebnutiy_coffee/"
+      },
+      "boundingbox": [
+        "55.7653744",
+        "55.7654744",
+        "37.5973771",
+        "37.5974771"
+      ]
+    },
+    {
+      "place_id": 196576926,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13514451604,
+      "lat": "55.7164739",
+      "lon": "37.6004138",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "",
+      "display_name": "Донская улица, Донской район, Москва, Центральный федеральный округ, 115419, Россия",
+      "address": {
+        "road": "Донская улица",
+        "suburb": "Донской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "115419",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "check_date": "2026-01-31"
+      },
+      "boundingbox": [
+        "55.7164239",
+        "55.7165239",
+        "37.6003638",
+        "37.6004638"
+      ]
+    },
+    {
+      "place_id": 194224049,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13192943643,
+      "lat": "55.7550912",
+      "lon": "37.6210992",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Фестивальное 2",
+      "display_name": "Фестивальное 2, 3-я линия, Китай-город, 4, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+      "address": {
+        "amenity": "Фестивальное 2",
+        "road": "3-я линия",
+        "neighbourhood": "Китай-город",
+        "quarter": "4",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "109012",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "2",
+        "check_date": "2025-10-04",
+        "opening_hours": "10:00-22:00"
+      },
+      "boundingbox": [
+        "55.7550412",
+        "55.7551412",
+        "37.6210492",
+        "37.6211492"
+      ]
+    },
+    {
+      "place_id": 194211737,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 6684323745,
+      "lat": "55.7669509",
+      "lon": "37.6124768",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Салют",
+      "display_name": "Салют, Страстной бульвар, 50, Тверской район, Москва, Центральный федеральный округ, 127051, Россия",
+      "address": {
+        "amenity": "Салют",
+        "road": "Страстной бульвар",
+        "quarter": "50",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "127051",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "0",
+        "check_date": "2026-05-15",
+        "description": "вело-кафе",
+        "opening_hours": "Mo-Su 08:00-23:00",
+        "contact:instagram": "https://www.instagram.com/salutecoffee/",
+        "service:bicycle:pump": "yes"
+      },
+      "boundingbox": [
+        "55.7669009",
+        "55.7670009",
+        "37.6124268",
+        "37.6125268"
+      ]
+    },
+    {
+      "place_id": 197730104,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 8772453711,
+      "lat": "55.7261991",
+      "lon": "37.6468232",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "",
+      "display_name": "1-й Кожевнический переулок, Даниловский район, Москва, Центральный федеральный округ, 115114, Россия",
+      "address": {
+        "road": "1-й Кожевнический переулок",
+        "suburb": "Даниловский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "115114",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop"
+      },
+      "boundingbox": [
+        "55.7261491",
+        "55.7262491",
+        "37.6467732",
+        "37.6468732"
+      ]
+    },
+    {
+      "place_id": 194235187,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 1142038268,
+      "lat": "55.7748626",
+      "lon": "37.6718904",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Буржуй",
+      "display_name": "Буржуй, 40/12 к8, Нижняя Красносельская улица, Бауманка, Басманный район, Москва, Центральный федеральный округ, 105066, Россия",
+      "address": {
+        "amenity": "Буржуй",
+        "house_number": "40/12 к8",
+        "road": "Нижняя Красносельская улица",
+        "suburb": "Бауманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "105066",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "email": "info@burjui-club.ru",
+        "phone": "+7 495 9846931",
+        "cuisine": "russian",
+        "website": "www.burjui-club.ru",
+        "opening_hours": "Mo-Fr 09:00-18:00",
+        "internet_access": "wlan"
+      },
+      "boundingbox": [
+        "55.7748126",
+        "55.7749126",
+        "37.6718404",
+        "37.6719404"
+      ]
+    },
+    {
+      "place_id": 196983073,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13461741501,
+      "lat": "55.7650228",
+      "lon": "37.6077270",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Карти",
+      "display_name": "Карти, 4 с4, Страстной бульвар, 49, Тверской район, Москва, Центральный федеральный округ, 125375, Россия",
+      "address": {
+        "amenity": "Карти",
+        "house_number": "4 с4",
+        "road": "Страстной бульвар",
+        "quarter": "49",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125375",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "potato",
+        "check_date": "2026-04-28",
+        "contact:phone": "+7 917 1237764",
+        "opening_hours": "Mo-Su 12:00-23:00",
+        "contact:instagram": "https://www.instagram.com/kartifry/"
+      },
+      "boundingbox": [
+        "55.7649728",
+        "55.7650728",
+        "37.6076770",
+        "37.6077770"
+      ]
+    },
+    {
+      "place_id": 194202326,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 2675826163,
+      "lat": "55.7656930",
+      "lon": "37.6209295",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Сыто Piano",
+      "display_name": "Сыто Piano, Неглинная улица, Мещанский, Мещанский район, Москва, Центральный федеральный округ, 107031, Россия",
+      "address": {
+        "amenity": "Сыто Piano",
+        "road": "Неглинная улица",
+        "suburb": "Мещанский",
+        "city_district": "Мещанский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "107031",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "0",
+        "check_date": "2025-09-26",
+        "wheelchair": "no",
+        "contact:phone": "+7 495 6285275",
+        "opening_hours": "Mo-Su 11:00-24:00",
+        "contact:website": "http://sito-piano.ru"
+      },
+      "boundingbox": [
+        "55.7656430",
+        "55.7657430",
+        "37.6208795",
+        "37.6209795"
+      ]
+    },
+    {
+      "place_id": 423663677,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 14024276236,
+      "lat": "55.7321926",
+      "lon": "37.6403166",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Дринкит",
+      "display_name": "Дринкит, Кожевническая улица, район Замоскворечье, Москва, Центральный федеральный округ, 115114, Россия",
+      "address": {
+        "amenity": "Дринкит",
+        "road": "Кожевническая улица",
+        "suburb": "район Замоскворечье",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "115114",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "takeaway": "yes",
+        "check_date": "2026-07-18",
+        "drink:coffee": "yes",
+        "contact:website": "https://drinkit.ru",
+        "contact:telegram": "https://t.me/drinkit_business",
+        "contact:instagram": "https://www.instagram.com/drinkitcafe"
+      },
+      "boundingbox": [
+        "55.7321426",
+        "55.7322426",
+        "37.6402666",
+        "37.6403666"
+      ]
+    },
+    {
+      "place_id": 425367436,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 4128426251,
+      "lat": "55.7208497",
+      "lon": "37.6003827",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Паблик кафе",
+      "display_name": "Паблик кафе, 15А, Ленинский проспект, Канатчиково, Донской район, Москва, Центральный федеральный округ, 119071, Россия",
+      "address": {
+        "amenity": "Паблик кафе",
+        "house_number": "15А",
+        "road": "Ленинский проспект",
+        "suburb": "Канатчиково",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119071",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "1",
+        "phone": "+79852316373",
+        "cuisine": "russian;breakfast;pizza;coffee_shop;european;burger;italian;seafood;steak_house;fish_and_chips;fish;pasta;salad;mediterranean;grill;sandwich;brunch;soup;dessert;tea;juice;pastry",
+        "website": "https://publiccafe.me/",
+        "reservation": "yes",
+        "website:menu": "https://publiccafe.me/menu_cafe_public_leninskiy_prospekt",
+        "opening_hours": "Пн-Пт 09:00-23:00; Сб-Вс 11:00-23:00",
+        "internet_access": "yes",
+        "internet_access:fee": "no"
+      },
+      "boundingbox": [
+        "55.7207997",
+        "55.7208997",
+        "37.6003327",
+        "37.6004327"
+      ]
+    },
+    {
+      "place_id": 194441918,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 2277752654,
+      "lat": "55.7302962",
+      "lon": "37.6325579",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Баловень",
+      "display_name": "Баловень, 11-19 с5, Валовая улица, район Замоскворечье, Москва, Центральный федеральный округ, 115054, Россия",
+      "address": {
+        "amenity": "Баловень",
+        "house_number": "11-19 с5",
+        "road": "Валовая улица",
+        "suburb": "район Замоскворечье",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "115054",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "check_date": "2026-03-01",
+        "opening_hours": "Mo-Fr 10:00-23:00; Sa \"банкетный день\"; Su 12:00-23:00"
+      },
+      "boundingbox": [
+        "55.7302462",
+        "55.7303462",
+        "37.6325079",
+        "37.6326079"
+      ]
+    },
+    {
+      "place_id": 196526296,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 7197024837,
+      "lat": "55.7328751",
+      "lon": "37.6183569",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Эрна",
+      "display_name": "Эрна, 1-й Спасоналивковский переулок, район Якиманка, Москва, Центральный федеральный округ, 119049, Россия",
+      "address": {
+        "amenity": "Эрна",
+        "road": "1-й Спасоналивковский переулок",
+        "suburb": "район Якиманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119049",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "wheelchair": "yes",
+        "opening_hours": "Mo 08:00-19:30; Tu-Fr 08:00-21:00; Sa,Su 09:30-21:00",
+        "contact:instagram": "https://www.instagram.com/erna.coffee/"
+      },
+      "boundingbox": [
+        "55.7328251",
+        "55.7329251",
+        "37.6183069",
+        "37.6184069"
+      ]
+    },
+    {
+      "place_id": 420531847,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13931099083,
+      "lat": "55.7297919",
+      "lon": "37.5975308",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Чудо-юдо",
+      "display_name": "Чудо-юдо, Пушкинская набережная, район Якиманка, Москва, Центральный федеральный округ, 119334, Россия",
+      "address": {
+        "amenity": "Чудо-юдо",
+        "road": "Пушкинская набережная",
+        "suburb": "район Якиманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119334",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "check_date": "2026-06-12"
+      },
+      "boundingbox": [
+        "55.7297419",
+        "55.7298419",
+        "37.5974808",
+        "37.5975808"
+      ]
+    },
+    {
+      "place_id": 194249673,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 7625741869,
+      "lat": "55.7845877",
+      "lon": "37.6895523",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Столовая",
+      "display_name": "Столовая, улица Матросская Тишина, район Сокольники, Москва, Центральный федеральный округ, 105082, Россия",
+      "address": {
+        "amenity": "Столовая",
+        "road": "улица Матросская Тишина",
+        "suburb": "район Сокольники",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "105082",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "self_service": "yes",
+        "opening_hours": "Mo-Fr 12:00-15:00"
+      },
+      "boundingbox": [
+        "55.7845377",
+        "55.7846377",
+        "37.6895023",
+        "37.6896023"
+      ]
+    },
+    {
+      "place_id": 194458329,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13240974470,
+      "lat": "55.7300911",
+      "lon": "37.6446289",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Молния",
+      "display_name": "Молния, Кожевнический проезд, район Замоскворечье, Москва, Центральный федеральный округ, 115114, Россия",
+      "address": {
+        "amenity": "Молния",
+        "road": "Кожевнический проезд",
+        "suburb": "район Замоскворечье",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "115114",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "check_date": "2025-10-18"
+      },
+      "boundingbox": [
+        "55.7300411",
+        "55.7301411",
+        "37.6445789",
+        "37.6446789"
+      ]
+    },
+    {
+      "place_id": 194222447,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 10816349818,
+      "lat": "55.7576682",
+      "lon": "37.6086186",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Старик Хинкалыч",
+      "display_name": "Старик Хинкалыч, 3-5 с1, Газетный переулок, 57, Пресненский район, Москва, Центральный федеральный округ, 125009, Россия",
+      "address": {
+        "amenity": "Старик Хинкалыч",
+        "house_number": "3-5 с1",
+        "road": "Газетный переулок",
+        "quarter": "57",
+        "suburb": "Пресненский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125009",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "level": "0",
+        "cuisine": "georgian",
+        "contact:instagram": "https://www.instagram.com/starikhinkalych77/"
+      },
+      "boundingbox": [
+        "55.7576182",
+        "55.7577182",
+        "37.6085686",
+        "37.6086686"
+      ]
+    },
+    {
+      "place_id": 194186619,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 10123955946,
+      "lat": "55.7851240",
+      "lon": "37.5614136",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Brunchy Brunch",
+      "display_name": "Brunchy Brunch, 29 к4, Ленинградский проспект (дублёр), район Беговой, Москва, Центральный федеральный округ, 125284, Россия",
+      "address": {
+        "amenity": "Brunchy Brunch",
+        "house_number": "29 к4",
+        "road": "Ленинградский проспект (дублёр)",
+        "suburb": "район Беговой",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125284",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "contact:instagram": "https://www.instagram.com/brunchybrunch_moscow/"
+      },
+      "boundingbox": [
+        "55.7850740",
+        "55.7851740",
+        "37.5613636",
+        "37.5614636"
+      ]
+    },
+    {
+      "place_id": 421888811,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 5576654616,
+      "lat": "55.7713497",
+      "lon": "37.6810340",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Десертный рай",
+      "display_name": "Десертный рай, 4/6 с6, Ладожская улица, Бауманка, Басманный район, Москва, Центральный федеральный округ, 105005, Россия",
+      "address": {
+        "amenity": "Десертный рай",
+        "house_number": "4/6 с6",
+        "road": "Ладожская улица",
+        "suburb": "Бауманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "105005",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "phone": "+79892091642",
+        "check_date": "2026-06-27",
+        "opening_hours": "Mo-Su 08:00-23:00",
+        "check_date:opening_hours": "2026-06-27"
+      },
+      "boundingbox": [
+        "55.7712997",
+        "55.7713997",
+        "37.6809840",
+        "37.6810840"
+      ]
+    },
+    {
+      "place_id": 195887169,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 12504638430,
+      "lat": "55.7803472",
+      "lon": "37.5924475",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Bunson’s hot dogs",
+      "display_name": "Bunson’s hot dogs, Лесная улица, Тверской район, Москва, Центральный федеральный округ, 125196, Россия",
+      "address": {
+        "amenity": "Bunson’s hot dogs",
+        "road": "Лесная улица",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125196",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "hot_dog",
+        "opening_hours": "Mo-Th 10:00-23:00; Fr 10:00-24:00; Sa 00:00-01:30,10:00-24:00; Su 00:00-01:30,10:00-23:00"
+      },
+      "boundingbox": [
+        "55.7802972",
+        "55.7803972",
+        "37.5923975",
+        "37.5924975"
+      ]
+    },
+    {
+      "place_id": 194747622,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 11637189569,
+      "lat": "55.7738831",
+      "lon": "37.6500912",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Gussi",
+      "display_name": "Gussi, улица Маши Порываевой, Красносельский район, Москва, Центральный федеральный округ, 107078, Россия",
+      "address": {
+        "amenity": "Gussi",
+        "road": "улица Маши Порываевой",
+        "suburb": "Красносельский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "107078",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": null,
+      "boundingbox": [
+        "55.7738331",
+        "55.7739331",
+        "37.6500412",
+        "37.6501412"
+      ]
+    },
+    {
+      "place_id": 196125392,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 9521851917,
+      "lat": "55.7312017",
+      "lon": "37.6116892",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Буркина фасоль",
+      "display_name": "Буркина фасоль, улица Большая Якиманка, район Якиманка, Москва, Центральный федеральный округ, 119180, Россия",
+      "address": {
+        "amenity": "Буркина фасоль",
+        "road": "улица Большая Якиманка",
+        "suburb": "район Якиманка",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119180",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "food": "prepared_meals",
+        "shop": "food",
+        "contact:website": "http://www.burkina-fasol.ru",
+        "contact:facebook": "https://www.facebook.com/burkina.cafe1905"
+      },
+      "boundingbox": [
+        "55.7311517",
+        "55.7312517",
+        "37.6116392",
+        "37.6117392"
+      ]
+    },
+    {
+      "place_id": 420754824,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13942982116,
+      "lat": "55.7789122",
+      "lon": "37.5820244",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Старлайт",
+      "display_name": "Старлайт, 1-я улица Ямского Поля, район Беговой, Москва, Центральный федеральный округ, 125040, Россия",
+      "address": {
+        "amenity": "Старлайт",
+        "road": "1-я улица Ямского Поля",
+        "suburb": "район Беговой",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "125040",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "contact:website": "https://starlite.ru/"
+      },
+      "boundingbox": [
+        "55.7788622",
+        "55.7789622",
+        "37.5819744",
+        "37.5820744"
+      ]
+    },
+    {
+      "place_id": 194221456,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 12638805824,
+      "lat": "55.7590766",
+      "lon": "37.6249793",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Prime",
+      "display_name": "Prime, 25, Никольская улица, Китай-город, 2, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+      "address": {
+        "amenity": "Prime",
+        "house_number": "25",
+        "road": "Никольская улица",
+        "neighbourhood": "Китай-город",
+        "quarter": "2",
+        "suburb": "Тверской район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "109012",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "takeaway": "yes",
+        "check_date": "2025-10-04",
+        "contact:vk": "https://vk.com/primestar.rumenus",
+        "contact:phone": "+7 495 6642363",
+        "opening_hours": "Mo-Fr 07:00-22:00; Sa, Su 08:00-22:00",
+        "brand:wikidata": "Q62122839",
+        "contact:website": "http://www.prime-star.ru/",
+        "contact:facebook": "https://www.facebook.com/PRIMENATURALFOOD/",
+        "contact:instagram": "https://www.instagram.com/prime_star_cafe/"
+      },
+      "boundingbox": [
+        "55.7590266",
+        "55.7591266",
+        "37.6249293",
+        "37.6250293"
+      ]
+    },
+    {
+      "place_id": 194464490,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 5906743569,
+      "lat": "55.7274107",
+      "lon": "37.5677222",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Umami",
+      "display_name": "Umami, 26, Усачёва улица, квартал 533, район Хамовники, Москва, Центральный федеральный округ, 119048, Россия",
+      "address": {
+        "amenity": "Umami",
+        "house_number": "26",
+        "road": "Усачёва улица",
+        "quarter": "квартал 533",
+        "suburb": "район Хамовники",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "119048",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "seafood",
+        "opening_hours": "Mo-Su 10:00-23:45",
+        "contact:facebook": "https://www.facebook.com/umamimoscow/"
+      },
+      "boundingbox": [
+        "55.7273607",
+        "55.7274607",
+        "37.5676722",
+        "37.5677722"
+      ]
+    },
+    {
+      "place_id": 194202761,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 13587400882,
+      "lat": "55.7679163",
+      "lon": "37.5585300",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Кантата",
+      "display_name": "Кантата, улица 1905 года, Пресненский район, Москва, Центральный федеральный округ, 123995, Россия",
+      "address": {
+        "amenity": "Кантата",
+        "road": "улица 1905 года",
+        "suburb": "Пресненский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "123995",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "check_date": "2026-02-21"
+      },
+      "boundingbox": [
+        "55.7678663",
+        "55.7679663",
+        "37.5584800",
+        "37.5585800"
+      ]
+    },
+    {
+      "place_id": 194193581,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "node",
+      "osm_id": 10004787230,
+      "lat": "55.7569783",
+      "lon": "37.5475279",
+      "category": "amenity",
+      "type": "cafe",
+      "place_rank": 30,
+      "importance": 0.00008908293278396304,
+      "addresstype": "amenity",
+      "name": "Evergreen",
+      "display_name": "Evergreen, 19, Шмитовский проезд, Пресненский район, Москва, Центральный федеральный округ, 123100, Россия",
+      "address": {
+        "amenity": "Evergreen",
+        "house_number": "19",
+        "road": "Шмитовский проезд",
+        "suburb": "Пресненский район",
+        "city": "Москва",
+        "state": "Москва",
+        "ISO3166-2-lvl4": "RU-MOW",
+        "region": "Центральный федеральный округ",
+        "postcode": "123100",
+        "country": "Россия",
+        "country_code": "ru"
+      },
+      "extratags": {
+        "cuisine": "coffee_shop",
+        "opening_hours": "Mo-Su 09:00-21:30",
+        "contact:instagram": "https://www.instagram.com/evergreen_coffee_food/",
+        "check_date:opening_hours": "2025-09-28"
+      },
+      "boundingbox": [
+        "55.7569283",
+        "55.7570283",
+        "37.5474779",
+        "37.5475779"
+      ]
+    }
+  ]
+}

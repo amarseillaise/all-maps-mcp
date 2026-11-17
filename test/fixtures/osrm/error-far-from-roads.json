@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/37.6208,55.7539;38.35,58.45?overview=false&radiuses=1000%3B1000"
+  },
+  "recordedAt": "2026-11-17T22:13:05.531Z",
+  "status": 400,
+  "body": {
+    "message": "Could not find a matching segment for coordinate 1",
+    "code": "NoSegment"
+  }
+}

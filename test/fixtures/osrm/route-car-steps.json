@@ -1,0 +1,7230 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/37.6208,55.7539;37.6377,55.8263?overview=full&geometries=geojson&steps=true&radiuses=1000%3B1000"
+  },
+  "recordedAt": "2026-11-17T22:13:02.257Z",
+  "status": 200,
+  "body": {
+    "code": "Ok",
+    "routes": [
+      {
+        "legs": [
+          {
+            "steps": [
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "entry": [
+                      true
+                    ],
+                    "bearings": [
+                      190
+                    ],
+                    "location": [
+                      37.622509,
+                      55.753616
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      180,
+                      345
+                    ],
+                    "location": [
+                      37.624155,
+                      55.752053
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      30,
+                      180
+                    ],
+                    "location": [
+                      37.624127,
+                      55.75152
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      180,
+                      345
+                    ],
+                    "location": [
+                      37.624143,
+                      55.751341
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.622509,
+                      55.753616
+                    ],
+                    [
+                      37.622499,
+                      55.753585
+                    ],
+                    [
+                      37.622503,
+                      55.753553
+                    ],
+                    [
+                      37.622522,
+                      55.753518
+                    ],
+                    [
+                      37.622565,
+                      55.753479
+                    ],
+                    [
+                      37.622631,
+                      55.753431
+                    ],
+                    [
+                      37.622788,
+                      55.753318
+                    ],
+                    [
+                      37.622872,
+                      55.753259
+                    ],
+                    [
+                      37.623011,
+                      55.753164
+                    ],
+                    [
+                      37.623199,
+                      55.753033
+                    ],
+                    [
+                      37.623577,
+                      55.752761
+                    ],
+                    [
+                      37.623707,
+                      55.75266
+                    ],
+                    [
+                      37.623803,
+                      55.75257
+                    ],
+                    [
+                      37.623871,
+                      55.752497
+                    ],
+                    [
+                      37.623972,
+                      55.752367
+                    ],
+                    [
+                      37.624015,
+                      55.752309
+                    ],
+                    [
+                      37.624052,
+                      55.752259
+                    ],
+                    [
+                      37.624081,
+                      55.752215
+                    ],
+                    [
+                      37.624124,
+                      55.752147
+                    ],
+                    [
+                      37.624155,
+                      55.752053
+                    ],
+                    [
+                      37.624163,
+                      55.751942
+                    ],
+                    [
+                      37.624169,
+                      55.751862
+                    ],
+                    [
+                      37.624127,
+                      55.75152
+                    ],
+                    [
+                      37.624143,
+                      55.751341
+                    ],
+                    [
+                      37.624155,
+                      55.751241
+                    ],
+                    [
+                      37.624309,
+                      55.749953
+                    ],
+                    [
+                      37.624479,
+                      55.7482
+                    ],
+                    [
+                      37.624607,
+                      55.746935
+                    ],
+                    [
+                      37.62462,
+                      55.74681
+                    ],
+                    [
+                      37.624636,
+                      55.746559
+                    ],
+                    [
+                      37.624641,
+                      55.746513
+                    ],
+                    [
+                      37.624657,
+                      55.746365
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 190,
+                  "bearing_before": 0,
+                  "location": [
+                    37.622509,
+                    55.753616
+                  ],
+                  "modifier": "right",
+                  "type": "depart"
+                },
+                "name": "Красная площадь",
+                "mode": "driving",
+                "weight": 97,
+                "duration": 97,
+                "distance": 840.2
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 4,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      false,
+                      true,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      75,
+                      180,
+                      240,
+                      255
+                    ],
+                    "location": [
+                      37.624657,
+                      55.746365
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.624657,
+                      55.746365
+                    ],
+                    [
+                      37.624334,
+                      55.746333
+                    ],
+                    [
+                      37.62347,
+                      55.746228
+                    ],
+                    [
+                      37.62313,
+                      55.746186
+                    ],
+                    [
+                      37.622922,
+                      55.746159
+                    ],
+                    [
+                      37.622382,
+                      55.746088
+                    ],
+                    [
+                      37.621771,
+                      55.746008
+                    ],
+                    [
+                      37.621743,
+                      55.746004
+                    ],
+                    [
+                      37.621237,
+                      55.745935
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 257,
+                  "bearing_before": 175,
+                  "location": [
+                    37.624657,
+                    55.746365
+                  ],
+                  "modifier": "right",
+                  "type": "turn"
+                },
+                "name": "Болотная улица",
+                "mode": "driving",
+                "weight": 19.8,
+                "duration": 19.8,
+                "distance": 220.2
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      75,
+                      240,
+                      255
+                    ],
+                    "location": [
+                      37.621237,
+                      55.745935
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.621237,
+                      55.745935
+                    ],
+                    [
+                      37.621071,
+                      55.745884
+                    ],
+                    [
+                      37.620923,
+                      55.74583
+                    ],
+                    [
+                      37.620813,
+                      55.745771
+                    ],
+                    [
+                      37.620613,
+                      55.745628
+                    ],
+                    [
+                      37.620544,
+                      55.745594
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 240,
+                  "bearing_before": 255,
+                  "location": [
+                    37.621237,
+                    55.745935
+                  ],
+                  "modifier": "slight left",
+                  "type": "continue"
+                },
+                "name": "Болотная улица",
+                "mode": "driving",
+                "weight": 5.3,
+                "duration": 5.3,
+                "distance": 58.5
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      45,
+                      240
+                    ],
+                    "location": [
+                      37.620544,
+                      55.745594
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.620544,
+                      55.745594
+                    ],
+                    [
+                      37.620481,
+                      55.745568
+                    ],
+                    [
+                      37.620404,
+                      55.745542
+                    ],
+                    [
+                      37.619474,
+                      55.745245
+                    ],
+                    [
+                      37.619252,
+                      55.745171
+                    ],
+                    [
+                      37.618977,
+                      55.74507
+                    ],
+                    [
+                      37.618399,
+                      55.744847
+                    ],
+                    [
+                      37.618331,
+                      55.744819
+                    ],
+                    [
+                      37.618139,
+                      55.744738
+                    ],
+                    [
+                      37.618079,
+                      55.744712
+                    ],
+                    [
+                      37.617851,
+                      55.744618
+                    ],
+                    [
+                      37.617488,
+                      55.744451
+                    ],
+                    [
+                      37.617051,
+                      55.74425
+                    ],
+                    [
+                      37.616268,
+                      55.74386
+                    ],
+                    [
+                      37.615438,
+                      55.743426
+                    ],
+                    [
+                      37.615404,
+                      55.743408
+                    ],
+                    [
+                      37.615286,
+                      55.743388
+                    ],
+                    [
+                      37.615195,
+                      55.743386
+                    ],
+                    [
+                      37.615108,
+                      55.743397
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 239,
+                  "bearing_before": 227,
+                  "location": [
+                    37.620544,
+                    55.745594
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "Болотная набережная",
+                "mode": "driving",
+                "weight": 38.6,
+                "duration": 38.6,
+                "distance": 424.9
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 2,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      90,
+                      165,
+                      330
+                    ],
+                    "location": [
+                      37.615108,
+                      55.743397
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "slight right"
+                        ]
+                      }
+                    ],
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      165,
+                      330
+                    ],
+                    "location": [
+                      37.614579,
+                      55.744104
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      120,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      37.614159,
+                      55.744673
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.615108,
+                      55.743397
+                    ],
+                    [
+                      37.614813,
+                      55.743785
+                    ],
+                    [
+                      37.614579,
+                      55.744104
+                    ],
+                    [
+                      37.614316,
+                      55.744446
+                    ],
+                    [
+                      37.614159,
+                      55.744673
+                    ],
+                    [
+                      37.612109,
+                      55.747166
+                    ],
+                    [
+                      37.611508,
+                      55.747897
+                    ],
+                    [
+                      37.610982,
+                      55.748538
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 336,
+                  "bearing_before": 275,
+                  "location": [
+                    37.615108,
+                    55.743397
+                  ],
+                  "modifier": "right",
+                  "type": "turn"
+                },
+                "name": "улица Серафимовича",
+                "mode": "driving",
+                "weight": 60.5,
+                "duration": 60.5,
+                "distance": 628.5
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      37.610982,
+                      55.748538
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "right"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "right"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      150,
+                      165,
+                      345
+                    ],
+                    "location": [
+                      37.609352,
+                      55.749399
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.610982,
+                      55.748538
+                    ],
+                    [
+                      37.610892,
+                      55.748621
+                    ],
+                    [
+                      37.610717,
+                      55.748719
+                    ],
+                    [
+                      37.610521,
+                      55.748798
+                    ],
+                    [
+                      37.610352,
+                      55.748853
+                    ],
+                    [
+                      37.610152,
+                      55.748918
+                    ],
+                    [
+                      37.610029,
+                      55.748958
+                    ],
+                    [
+                      37.609832,
+                      55.74903
+                    ],
+                    [
+                      37.60961,
+                      55.749122
+                    ],
+                    [
+                      37.609522,
+                      55.749171
+                    ],
+                    [
+                      37.609465,
+                      55.749218
+                    ],
+                    [
+                      37.609421,
+                      55.749267
+                    ],
+                    [
+                      37.609352,
+                      55.749399
+                    ],
+                    [
+                      37.609317,
+                      55.749482
+                    ],
+                    [
+                      37.609305,
+                      55.749547
+                    ],
+                    [
+                      37.6093,
+                      55.749646
+                    ],
+                    [
+                      37.609313,
+                      55.749742
+                    ],
+                    [
+                      37.609361,
+                      55.749899
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 327,
+                  "bearing_before": 334,
+                  "location": [
+                    37.610982,
+                    55.748538
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "Боровицкая площадь",
+                "mode": "driving",
+                "weight": 18.4,
+                "duration": 18.4,
+                "distance": 201
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      180,
+                      195
+                    ],
+                    "location": [
+                      37.609361,
+                      55.749899
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.609361,
+                      55.749899
+                    ],
+                    [
+                      37.609395,
+                      55.749957
+                    ],
+                    [
+                      37.609418,
+                      55.749999
+                    ],
+                    [
+                      37.609756,
+                      55.750582
+                    ],
+                    [
+                      37.609935,
+                      55.750894
+                    ],
+                    [
+                      37.610314,
+                      55.751554
+                    ],
+                    [
+                      37.610543,
+                      55.751952
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 16,
+                  "bearing_before": 355,
+                  "location": [
+                    37.609361,
+                    55.749899
+                  ],
+                  "modifier": "slight right",
+                  "type": "new name"
+                },
+                "name": "Моховая улица",
+                "mode": "driving",
+                "weight": 28.9,
+                "duration": 28.9,
+                "distance": 240.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      30,
+                      105,
+                      195
+                    ],
+                    "location": [
+                      37.610543,
+                      55.751952
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      60,
+                      210
+                    ],
+                    "location": [
+                      37.61099,
+                      55.752475
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      30,
+                      105,
+                      195,
+                      300
+                    ],
+                    "location": [
+                      37.612244,
+                      55.754561
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.610543,
+                      55.751952
+                    ],
+                    [
+                      37.610777,
+                      55.752243
+                    ],
+                    [
+                      37.610928,
+                      55.752425
+                    ],
+                    [
+                      37.61099,
+                      55.752475
+                    ],
+                    [
+                      37.6112,
+                      55.752651
+                    ],
+                    [
+                      37.611289,
+                      55.752815
+                    ],
+                    [
+                      37.611356,
+                      55.752943
+                    ],
+                    [
+                      37.611673,
+                      55.753523
+                    ],
+                    [
+                      37.611841,
+                      55.75386
+                    ],
+                    [
+                      37.612081,
+                      55.754321
+                    ],
+                    [
+                      37.61217,
+                      55.754469
+                    ],
+                    [
+                      37.612244,
+                      55.754561
+                    ],
+                    [
+                      37.612405,
+                      55.754718
+                    ],
+                    [
+                      37.61255,
+                      55.754848
+                    ],
+                    [
+                      37.612779,
+                      55.755048
+                    ],
+                    [
+                      37.612974,
+                      55.755236
+                    ],
+                    [
+                      37.613011,
+                      55.755271
+                    ],
+                    [
+                      37.613289,
+                      55.75553
+                    ],
+                    [
+                      37.613382,
+                      55.755613
+                    ],
+                    [
+                      37.613648,
+                      55.75585
+                    ],
+                    [
+                      37.613722,
+                      55.755921
+                    ],
+                    [
+                      37.613864,
+                      55.756042
+                    ],
+                    [
+                      37.614011,
+                      55.756162
+                    ],
+                    [
+                      37.614173,
+                      55.756283
+                    ],
+                    [
+                      37.614258,
+                      55.756356
+                    ],
+                    [
+                      37.614475,
+                      55.75652
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 25,
+                  "bearing_before": 16,
+                  "location": [
+                    37.610543,
+                    55.751952
+                  ],
+                  "modifier": "slight right",
+                  "type": "fork"
+                },
+                "name": "Моховая улица",
+                "mode": "driving",
+                "weight": 46.6,
+                "duration": 46.6,
+                "distance": 570.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      45,
+                      210
+                    ],
+                    "location": [
+                      37.614475,
+                      55.75652
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.614475,
+                      55.75652
+                    ],
+                    [
+                      37.614844,
+                      55.756707
+                    ],
+                    [
+                      37.615015,
+                      55.756777
+                    ],
+                    [
+                      37.615392,
+                      55.756959
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 49,
+                  "bearing_before": 36,
+                  "location": [
+                    37.614475,
+                    55.75652
+                  ],
+                  "modifier": "slight right",
+                  "type": "fork"
+                },
+                "name": "Моховая улица",
+                "mode": "driving",
+                "weight": 7.6,
+                "duration": 7.6,
+                "distance": 75.6
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      225,
+                      270
+                    ],
+                    "location": [
+                      37.615392,
+                      55.756959
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.615392,
+                      55.756959
+                    ],
+                    [
+                      37.615426,
+                      55.756976
+                    ],
+                    [
+                      37.615539,
+                      55.757036
+                    ],
+                    [
+                      37.615627,
+                      55.757085
+                    ],
+                    [
+                      37.615747,
+                      55.75715
+                    ],
+                    [
+                      37.615855,
+                      55.757216
+                    ],
+                    [
+                      37.615987,
+                      55.757296
+                    ],
+                    [
+                      37.616179,
+                      55.757416
+                    ],
+                    [
+                      37.61657,
+                      55.757663
+                    ],
+                    [
+                      37.616904,
+                      55.75788
+                    ],
+                    [
+                      37.617135,
+                      55.758029
+                    ],
+                    [
+                      37.617379,
+                      55.758184
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 46,
+                  "bearing_before": 49,
+                  "location": [
+                    37.615392,
+                    55.756959
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "улица Охотный Ряд",
+                "mode": "driving",
+                "weight": 13.8,
+                "duration": 13.8,
+                "distance": 184.9
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      45,
+                      195,
+                      225
+                    ],
+                    "location": [
+                      37.617379,
+                      55.758184
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      165,
+                      255,
+                      345
+                    ],
+                    "location": [
+                      37.62007,
+                      55.758852
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      75,
+                      255
+                    ],
+                    "location": [
+                      37.620909,
+                      55.758991
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      75,
+                      255
+                    ],
+                    "location": [
+                      37.623725,
+                      55.759391
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.617379,
+                      55.758184
+                    ],
+                    [
+                      37.617714,
+                      55.758368
+                    ],
+                    [
+                      37.617897,
+                      55.758448
+                    ],
+                    [
+                      37.61801,
+                      55.758483
+                    ],
+                    [
+                      37.618163,
+                      55.75851
+                    ],
+                    [
+                      37.61844,
+                      55.758562
+                    ],
+                    [
+                      37.618698,
+                      55.758609
+                    ],
+                    [
+                      37.61889,
+                      55.758643
+                    ],
+                    [
+                      37.619352,
+                      55.758725
+                    ],
+                    [
+                      37.619757,
+                      55.758797
+                    ],
+                    [
+                      37.619814,
+                      55.758807
+                    ],
+                    [
+                      37.619882,
+                      55.75882
+                    ],
+                    [
+                      37.62007,
+                      55.758852
+                    ],
+                    [
+                      37.620135,
+                      55.758863
+                    ],
+                    [
+                      37.620342,
+                      55.758897
+                    ],
+                    [
+                      37.620854,
+                      55.758982
+                    ],
+                    [
+                      37.620909,
+                      55.758991
+                    ],
+                    [
+                      37.621594,
+                      55.759103
+                    ],
+                    [
+                      37.622193,
+                      55.759192
+                    ],
+                    [
+                      37.622428,
+                      55.759222
+                    ],
+                    [
+                      37.622774,
+                      55.759269
+                    ],
+                    [
+                      37.623725,
+                      55.759391
+                    ],
+                    [
+                      37.624786,
+                      55.759535
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 45,
+                  "bearing_before": 40,
+                  "location": [
+                    37.617379,
+                    55.758184
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "Театральный проезд",
+                "mode": "driving",
+                "weight": 39,
+                "duration": 39,
+                "distance": 493.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      90,
+                      255
+                    ],
+                    "location": [
+                      37.624786,
+                      55.759535
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      135,
+                      210
+                    ],
+                    "location": [
+                      37.626615,
+                      55.760369
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.624786,
+                      55.759535
+                    ],
+                    [
+                      37.625256,
+                      55.759647
+                    ],
+                    [
+                      37.62571,
+                      55.759709
+                    ],
+                    [
+                      37.625816,
+                      55.759728
+                    ],
+                    [
+                      37.625946,
+                      55.759761
+                    ],
+                    [
+                      37.626017,
+                      55.759788
+                    ],
+                    [
+                      37.626167,
+                      55.759876
+                    ],
+                    [
+                      37.626544,
+                      55.760291
+                    ],
+                    [
+                      37.626615,
+                      55.760369
+                    ],
+                    [
+                      37.626688,
+                      55.760454
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 67,
+                  "bearing_before": 75,
+                  "location": [
+                    37.624786,
+                    55.759535
+                  ],
+                  "modifier": "slight left",
+                  "type": "fork"
+                },
+                "name": "Лубянская площадь",
+                "mode": "driving",
+                "weight": 16.6,
+                "duration": 16.6,
+                "distance": 168.4
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      210
+                    ],
+                    "location": [
+                      37.626688,
+                      55.760454
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      210,
+                      300
+                    ],
+                    "location": [
+                      37.627619,
+                      55.761538
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      120,
+                      210
+                    ],
+                    "location": [
+                      37.627851,
+                      55.76179
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      195,
+                      285
+                    ],
+                    "location": [
+                      37.628027,
+                      55.762056
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      30,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.628709,
+                      55.763146
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      210,
+                      285
+                    ],
+                    "location": [
+                      37.629724,
+                      55.764442
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      105,
+                      210
+                    ],
+                    "location": [
+                      37.630222,
+                      55.764969
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.626688,
+                      55.760454
+                    ],
+                    [
+                      37.626771,
+                      55.760558
+                    ],
+                    [
+                      37.627493,
+                      55.761405
+                    ],
+                    [
+                      37.627619,
+                      55.761538
+                    ],
+                    [
+                      37.627851,
+                      55.76179
+                    ],
+                    [
+                      37.627974,
+                      55.761976
+                    ],
+                    [
+                      37.628027,
+                      55.762056
+                    ],
+                    [
+                      37.628066,
+                      55.762117
+                    ],
+                    [
+                      37.628102,
+                      55.762172
+                    ],
+                    [
+                      37.628348,
+                      55.762572
+                    ],
+                    [
+                      37.628376,
+                      55.762618
+                    ],
+                    [
+                      37.628488,
+                      55.762803
+                    ],
+                    [
+                      37.628639,
+                      55.763049
+                    ],
+                    [
+                      37.628662,
+                      55.763086
+                    ],
+                    [
+                      37.628678,
+                      55.763108
+                    ],
+                    [
+                      37.628709,
+                      55.763146
+                    ],
+                    [
+                      37.629123,
+                      55.763687
+                    ],
+                    [
+                      37.629688,
+                      55.764396
+                    ],
+                    [
+                      37.629724,
+                      55.764442
+                    ],
+                    [
+                      37.630127,
+                      55.764878
+                    ],
+                    [
+                      37.630222,
+                      55.764969
+                    ],
+                    [
+                      37.630384,
+                      55.765111
+                    ],
+                    [
+                      37.630718,
+                      55.765392
+                    ],
+                    [
+                      37.630858,
+                      55.76552
+                    ],
+                    [
+                      37.631006,
+                      55.765709
+                    ],
+                    [
+                      37.631103,
+                      55.765881
+                    ],
+                    [
+                      37.631294,
+                      55.766278
+                    ],
+                    [
+                      37.631323,
+                      55.766333
+                    ],
+                    [
+                      37.631349,
+                      55.76638
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 23,
+                  "bearing_before": 25,
+                  "location": [
+                    37.626688,
+                    55.760454
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "улица Большая Лубянка",
+                "mode": "driving",
+                "weight": 77.1,
+                "duration": 77.1,
+                "distance": 724.2
+              },
+              {
+                "intersections": [
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      90,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.631349,
+                      55.76638
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.631349,
+                      55.76638
+                    ],
+                    [
+                      37.631427,
+                      55.766461
+                    ],
+                    [
+                      37.63148,
+                      55.766528
+                    ],
+                    [
+                      37.631545,
+                      55.766742
+                    ],
+                    [
+                      37.631508,
+                      55.766872
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 28,
+                  "bearing_before": 15,
+                  "location": [
+                    37.631349,
+                    55.76638
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "площадь Сретенские Ворота",
+                "mode": "driving",
+                "weight": 7.1,
+                "duration": 7.1,
+                "distance": 57.3
+              },
+              {
+                "intersections": [
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      75,
+                      165,
+                      255
+                    ],
+                    "location": [
+                      37.631508,
+                      55.766872
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      105,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.63164,
+                      55.767515
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      105,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.631794,
+                      55.768066
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      105,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.631917,
+                      55.768566
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      105,
+                      195,
+                      300
+                    ],
+                    "location": [
+                      37.632015,
+                      55.768942
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      120,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.632143,
+                      55.769424
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.632276,
+                      55.769878
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      195
+                    ],
+                    "location": [
+                      37.632318,
+                      55.770022
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      105,
+                      180
+                    ],
+                    "location": [
+                      37.632452,
+                      55.770663
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "none"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "none"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      180,
+                      270
+                    ],
+                    "location": [
+                      37.632455,
+                      55.770733
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.632449,
+                      55.771281
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.632452,
+                      55.77181
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.631508,
+                      55.766872
+                    ],
+                    [
+                      37.6315,
+                      55.766912
+                    ],
+                    [
+                      37.631507,
+                      55.767014
+                    ],
+                    [
+                      37.631608,
+                      55.767398
+                    ],
+                    [
+                      37.63164,
+                      55.767515
+                    ],
+                    [
+                      37.631772,
+                      55.767974
+                    ],
+                    [
+                      37.631794,
+                      55.768066
+                    ],
+                    [
+                      37.631917,
+                      55.768566
+                    ],
+                    [
+                      37.631944,
+                      55.768668
+                    ],
+                    [
+                      37.632015,
+                      55.768942
+                    ],
+                    [
+                      37.63207,
+                      55.769167
+                    ],
+                    [
+                      37.632143,
+                      55.769424
+                    ],
+                    [
+                      37.632159,
+                      55.769475
+                    ],
+                    [
+                      37.632177,
+                      55.769532
+                    ],
+                    [
+                      37.632276,
+                      55.769878
+                    ],
+                    [
+                      37.632295,
+                      55.769939
+                    ],
+                    [
+                      37.632318,
+                      55.770022
+                    ],
+                    [
+                      37.632343,
+                      55.77012
+                    ],
+                    [
+                      37.632404,
+                      55.770383
+                    ],
+                    [
+                      37.632432,
+                      55.770544
+                    ],
+                    [
+                      37.632452,
+                      55.770663
+                    ],
+                    [
+                      37.632455,
+                      55.770733
+                    ],
+                    [
+                      37.632455,
+                      55.770807
+                    ],
+                    [
+                      37.632455,
+                      55.770863
+                    ],
+                    [
+                      37.632449,
+                      55.771281
+                    ],
+                    [
+                      37.632446,
+                      55.771423
+                    ],
+                    [
+                      37.632445,
+                      55.771739
+                    ],
+                    [
+                      37.632452,
+                      55.77181
+                    ],
+                    [
+                      37.632467,
+                      55.771868
+                    ],
+                    [
+                      37.63255,
+                      55.772091
+                    ],
+                    [
+                      37.632572,
+                      55.772288
+                    ],
+                    [
+                      37.632578,
+                      55.772435
+                    ],
+                    [
+                      37.63258,
+                      55.772518
+                    ],
+                    [
+                      37.632578,
+                      55.772651
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 357,
+                  "bearing_before": 348,
+                  "location": [
+                    37.631508,
+                    55.766872
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "улица Сретенка",
+                "mode": "driving",
+                "weight": 60.4,
+                "duration": 60.4,
+                "distance": 648.5
+              },
+              {
+                "intersections": [
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 3,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      105,
+                      180,
+                      285,
+                      345
+                    ],
+                    "location": [
+                      37.632578,
+                      55.772651
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      105,
+                      165,
+                      285
+                    ],
+                    "location": [
+                      37.632509,
+                      55.772825
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      165,
+                      180
+                    ],
+                    "location": [
+                      37.632473,
+                      55.77309
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      105,
+                      180,
+                      285
+                    ],
+                    "location": [
+                      37.632587,
+                      55.777348
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      105,
+                      195,
+                      270,
+                      285
+                    ],
+                    "location": [
+                      37.633355,
+                      55.780522
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      105,
+                      195,
+                      300
+                    ],
+                    "location": [
+                      37.634898,
+                      55.783971
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180,
+                      255
+                    ],
+                    "location": [
+                      37.635088,
+                      55.786269
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.634839,
+                      55.788663
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180,
+                      270
+                    ],
+                    "location": [
+                      37.634851,
+                      55.790133
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "slight right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      60,
+                      180
+                    ],
+                    "location": [
+                      37.63479,
+                      55.791457
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      165,
+                      180
+                    ],
+                    "location": [
+                      37.634762,
+                      55.792021
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      165,
+                      180
+                    ],
+                    "location": [
+                      37.634739,
+                      55.792536
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      2,
+                      177,
+                      356
+                    ],
+                    "location": [
+                      37.634657,
+                      55.793587
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      7,
+                      174,
+                      186
+                    ],
+                    "location": [
+                      37.6346,
+                      55.79468
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      60,
+                      195
+                    ],
+                    "location": [
+                      37.635925,
+                      55.800725
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      180,
+                      195
+                    ],
+                    "location": [
+                      37.6362,
+                      55.801781
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.636237,
+                      55.801993
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.636508,
+                      55.803395
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.63675,
+                      55.804643
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      105,
+                      180
+                    ],
+                    "location": [
+                      37.63692,
+                      55.805737
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.637539,
+                      55.81006
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.637691,
+                      55.811324
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      90,
+                      180
+                    ],
+                    "location": [
+                      37.638256,
+                      55.81374
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.632578,
+                      55.772651
+                    ],
+                    [
+                      37.632559,
+                      55.772727
+                    ],
+                    [
+                      37.632509,
+                      55.772825
+                    ],
+                    [
+                      37.632495,
+                      55.772909
+                    ],
+                    [
+                      37.632473,
+                      55.77309
+                    ],
+                    [
+                      37.632467,
+                      55.773254
+                    ],
+                    [
+                      37.632461,
+                      55.773442
+                    ],
+                    [
+                      37.632453,
+                      55.773656
+                    ],
+                    [
+                      37.632442,
+                      55.773991
+                    ],
+                    [
+                      37.632431,
+                      55.774342
+                    ],
+                    [
+                      37.632409,
+                      55.774691
+                    ],
+                    [
+                      37.632393,
+                      55.774955
+                    ],
+                    [
+                      37.632387,
+                      55.775022
+                    ],
+                    [
+                      37.632381,
+                      55.77518
+                    ],
+                    [
+                      37.632385,
+                      55.775509
+                    ],
+                    [
+                      37.632391,
+                      55.775656
+                    ],
+                    [
+                      37.632396,
+                      55.775778
+                    ],
+                    [
+                      37.6324,
+                      55.775846
+                    ],
+                    [
+                      37.632435,
+                      55.776145
+                    ],
+                    [
+                      37.632471,
+                      55.776444
+                    ],
+                    [
+                      37.632545,
+                      55.777029
+                    ],
+                    [
+                      37.632573,
+                      55.777243
+                    ],
+                    [
+                      37.632587,
+                      55.777348
+                    ],
+                    [
+                      37.632612,
+                      55.777553
+                    ],
+                    [
+                      37.632634,
+                      55.777739
+                    ],
+                    [
+                      37.632679,
+                      55.778005
+                    ],
+                    [
+                      37.63273,
+                      55.778238
+                    ],
+                    [
+                      37.632919,
+                      55.778978
+                    ],
+                    [
+                      37.633145,
+                      55.779803
+                    ],
+                    [
+                      37.633205,
+                      55.780031
+                    ],
+                    [
+                      37.633346,
+                      55.780491
+                    ],
+                    [
+                      37.633349,
+                      55.780504
+                    ],
+                    [
+                      37.633355,
+                      55.780522
+                    ],
+                    [
+                      37.633361,
+                      55.780538
+                    ],
+                    [
+                      37.633372,
+                      55.780566
+                    ],
+                    [
+                      37.633507,
+                      55.780871
+                    ],
+                    [
+                      37.633808,
+                      55.781548
+                    ],
+                    [
+                      37.633835,
+                      55.78161
+                    ],
+                    [
+                      37.633911,
+                      55.781781
+                    ],
+                    [
+                      37.633949,
+                      55.781867
+                    ],
+                    [
+                      37.63441,
+                      55.782905
+                    ],
+                    [
+                      37.63449,
+                      55.783084
+                    ],
+                    [
+                      37.634612,
+                      55.783343
+                    ],
+                    [
+                      37.634725,
+                      55.783585
+                    ],
+                    [
+                      37.634747,
+                      55.783633
+                    ],
+                    [
+                      37.634851,
+                      55.783852
+                    ],
+                    [
+                      37.634898,
+                      55.783971
+                    ],
+                    [
+                      37.635038,
+                      55.784359
+                    ],
+                    [
+                      37.635094,
+                      55.784583
+                    ],
+                    [
+                      37.635121,
+                      55.784778
+                    ],
+                    [
+                      37.635137,
+                      55.78508
+                    ],
+                    [
+                      37.635145,
+                      55.785226
+                    ],
+                    [
+                      37.635115,
+                      55.78576
+                    ],
+                    [
+                      37.635088,
+                      55.786269
+                    ],
+                    [
+                      37.635078,
+                      55.786417
+                    ],
+                    [
+                      37.635052,
+                      55.786623
+                    ],
+                    [
+                      37.63499,
+                      55.787158
+                    ],
+                    [
+                      37.63495,
+                      55.787479
+                    ],
+                    [
+                      37.63488,
+                      55.78809
+                    ],
+                    [
+                      37.634847,
+                      55.78844
+                    ],
+                    [
+                      37.634839,
+                      55.788663
+                    ],
+                    [
+                      37.63484,
+                      55.789041
+                    ],
+                    [
+                      37.634839,
+                      55.789105
+                    ],
+                    [
+                      37.634868,
+                      55.789495
+                    ],
+                    [
+                      37.634869,
+                      55.789724
+                    ],
+                    [
+                      37.634857,
+                      55.789985
+                    ],
+                    [
+                      37.634851,
+                      55.790133
+                    ],
+                    [
+                      37.634813,
+                      55.790948
+                    ],
+                    [
+                      37.634801,
+                      55.791269
+                    ],
+                    [
+                      37.63479,
+                      55.791457
+                    ],
+                    [
+                      37.634762,
+                      55.792021
+                    ],
+                    [
+                      37.634739,
+                      55.792536
+                    ],
+                    [
+                      37.634728,
+                      55.792722
+                    ],
+                    [
+                      37.634715,
+                      55.792954
+                    ],
+                    [
+                      37.634666,
+                      55.793477
+                    ],
+                    [
+                      37.634657,
+                      55.793587
+                    ],
+                    [
+                      37.634576,
+                      55.794304
+                    ],
+                    [
+                      37.634578,
+                      55.794519
+                    ],
+                    [
+                      37.634585,
+                      55.794594
+                    ],
+                    [
+                      37.6346,
+                      55.79468
+                    ],
+                    [
+                      37.634883,
+                      55.79591
+                    ],
+                    [
+                      37.635673,
+                      55.799547
+                    ],
+                    [
+                      37.63576,
+                      55.799992
+                    ],
+                    [
+                      37.635819,
+                      55.800288
+                    ],
+                    [
+                      37.635925,
+                      55.800725
+                    ],
+                    [
+                      37.6362,
+                      55.801781
+                    ],
+                    [
+                      37.636207,
+                      55.80182
+                    ],
+                    [
+                      37.636237,
+                      55.801993
+                    ],
+                    [
+                      37.63632,
+                      55.802419
+                    ],
+                    [
+                      37.636408,
+                      55.802858
+                    ],
+                    [
+                      37.636508,
+                      55.803395
+                    ],
+                    [
+                      37.63675,
+                      55.804643
+                    ],
+                    [
+                      37.636839,
+                      55.805215
+                    ],
+                    [
+                      37.63692,
+                      55.805737
+                    ],
+                    [
+                      37.637045,
+                      55.806439
+                    ],
+                    [
+                      37.637426,
+                      55.808604
+                    ],
+                    [
+                      37.637452,
+                      55.808865
+                    ],
+                    [
+                      37.637504,
+                      55.809672
+                    ],
+                    [
+                      37.637539,
+                      55.81006
+                    ],
+                    [
+                      37.637563,
+                      55.810363
+                    ],
+                    [
+                      37.637637,
+                      55.810974
+                    ],
+                    [
+                      37.637691,
+                      55.811324
+                    ],
+                    [
+                      37.637946,
+                      55.812387
+                    ],
+                    [
+                      37.637966,
+                      55.812493
+                    ],
+                    [
+                      37.638035,
+                      55.812755
+                    ],
+                    [
+                      37.638256,
+                      55.81374
+                    ],
+                    [
+                      37.63854,
+                      55.815177
+                    ],
+                    [
+                      37.638591,
+                      55.815443
+                    ],
+                    [
+                      37.638659,
+                      55.81579
+                    ],
+                    [
+                      37.638678,
+                      55.815887
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 347,
+                  "bearing_before": 1,
+                  "location": [
+                    37.632578,
+                    55.772651
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "проспект Мира",
+                "mode": "driving",
+                "weight": 377.3,
+                "duration": 377.3,
+                "distance": 4847.2
+              },
+              {
+                "intersections": [
+                  {
+                    "lanes": [
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "right"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "right"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "none"
+                        ]
+                      }
+                    ],
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      15,
+                      180
+                    ],
+                    "location": [
+                      37.638678,
+                      55.815887
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      30,
+                      195
+                    ],
+                    "location": [
+                      37.638938,
+                      55.816406
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      180,
+                      195
+                    ],
+                    "location": [
+                      37.639214,
+                      55.816875
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight",
+                          "uturn"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "none"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      195,
+                      315
+                    ],
+                    "location": [
+                      37.639559,
+                      55.817831
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "none"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      105,
+                      180
+                    ],
+                    "location": [
+                      37.639666,
+                      55.818413
+                    ]
+                  },
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "none"
+                        ]
+                      }
+                    ],
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      195,
+                      210,
+                      255
+                    ],
+                    "location": [
+                      37.639705,
+                      55.818557
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.638678,
+                      55.815887
+                    ],
+                    [
+                      37.638884,
+                      55.816257
+                    ],
+                    [
+                      37.638938,
+                      55.816406
+                    ],
+                    [
+                      37.639214,
+                      55.816875
+                    ],
+                    [
+                      37.639244,
+                      55.816923
+                    ],
+                    [
+                      37.63931,
+                      55.81702
+                    ],
+                    [
+                      37.639388,
+                      55.817161
+                    ],
+                    [
+                      37.63943,
+                      55.817318
+                    ],
+                    [
+                      37.639461,
+                      55.817428
+                    ],
+                    [
+                      37.639515,
+                      55.817622
+                    ],
+                    [
+                      37.639559,
+                      55.817831
+                    ],
+                    [
+                      37.639611,
+                      55.818149
+                    ],
+                    [
+                      37.639637,
+                      55.818288
+                    ],
+                    [
+                      37.639666,
+                      55.818413
+                    ],
+                    [
+                      37.639705,
+                      55.818557
+                    ],
+                    [
+                      37.639795,
+                      55.818778
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 16,
+                  "bearing_before": 5,
+                  "location": [
+                    37.638678,
+                    55.815887
+                  ],
+                  "modifier": "slight right",
+                  "type": "continue"
+                },
+                "name": "проспект Мира (дублёр)",
+                "mode": "driving",
+                "weight": 23.7,
+                "duration": 23.7,
+                "distance": 330.8
+              },
+              {
+                "intersections": [
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "left"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": false,
+                        "indications": [
+                          "none"
+                        ]
+                      }
+                    ],
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      195,
+                      345
+                    ],
+                    "location": [
+                      37.639795,
+                      55.818778
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.639795,
+                      55.818778
+                    ],
+                    [
+                      37.639777,
+                      55.818842
+                    ],
+                    [
+                      37.639744,
+                      55.818956
+                    ],
+                    [
+                      37.63972,
+                      55.81904
+                    ],
+                    [
+                      37.639701,
+                      55.819117
+                    ],
+                    [
+                      37.63966,
+                      55.819175
+                    ],
+                    [
+                      37.639622,
+                      55.819205
+                    ],
+                    [
+                      37.639565,
+                      55.81923
+                    ],
+                    [
+                      37.639504,
+                      55.819248
+                    ],
+                    [
+                      37.639426,
+                      55.819263
+                    ],
+                    [
+                      37.639383,
+                      55.819266
+                    ],
+                    [
+                      37.639328,
+                      55.819271
+                    ],
+                    [
+                      37.639238,
+                      55.819274
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 350,
+                  "bearing_before": 12,
+                  "location": [
+                    37.639795,
+                    55.818778
+                  ],
+                  "modifier": "slight left",
+                  "type": "turn"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 7.6,
+                "duration": 7.6,
+                "distance": 75.1
+              },
+              {
+                "intersections": [
+                  {
+                    "lanes": [
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      },
+                      {
+                        "valid": true,
+                        "indications": [
+                          "straight"
+                        ]
+                      }
+                    ],
+                    "out": 3,
+                    "in": 1,
+                    "entry": [
+                      false,
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      30,
+                      120,
+                      195,
+                      270
+                    ],
+                    "location": [
+                      37.639238,
+                      55.819274
+                    ]
+                  },
+                  {
+                    "out": 3,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      150,
+                      210,
+                      285,
+                      330
+                    ],
+                    "location": [
+                      37.63597,
+                      55.821457
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.639238,
+                      55.819274
+                    ],
+                    [
+                      37.638873,
+                      55.819282
+                    ],
+                    [
+                      37.638507,
+                      55.819293
+                    ],
+                    [
+                      37.638367,
+                      55.819297
+                    ],
+                    [
+                      37.638272,
+                      55.8193
+                    ],
+                    [
+                      37.63821,
+                      55.819305
+                    ],
+                    [
+                      37.63816,
+                      55.819311
+                    ],
+                    [
+                      37.63811,
+                      55.81932
+                    ],
+                    [
+                      37.638067,
+                      55.819328
+                    ],
+                    [
+                      37.638009,
+                      55.819344
+                    ],
+                    [
+                      37.637963,
+                      55.81936
+                    ],
+                    [
+                      37.637928,
+                      55.819376
+                    ],
+                    [
+                      37.637896,
+                      55.819395
+                    ],
+                    [
+                      37.637848,
+                      55.819431
+                    ],
+                    [
+                      37.637808,
+                      55.819468
+                    ],
+                    [
+                      37.63777,
+                      55.819506
+                    ],
+                    [
+                      37.637277,
+                      55.820042
+                    ],
+                    [
+                      37.637181,
+                      55.820146
+                    ],
+                    [
+                      37.636172,
+                      55.82124
+                    ],
+                    [
+                      37.63597,
+                      55.821457
+                    ],
+                    [
+                      37.63585,
+                      55.821583
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 271,
+                  "bearing_before": 300,
+                  "location": [
+                    37.639238,
+                    55.819274
+                  ],
+                  "modifier": "slight left",
+                  "type": "new name"
+                },
+                "name": "Останкинский проезд",
+                "mode": "driving",
+                "weight": 31.3,
+                "duration": 31.3,
+                "distance": 362.4
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      150,
+                      330,
+                      345
+                    ],
+                    "location": [
+                      37.63585,
+                      55.821583
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.638021,
+                      55.823457
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.639644,
+                      55.824295
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      225,
+                      285
+                    ],
+                    "location": [
+                      37.640955,
+                      55.824968
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.63585,
+                      55.821583
+                    ],
+                    [
+                      37.635782,
+                      55.821685
+                    ],
+                    [
+                      37.635747,
+                      55.821737
+                    ],
+                    [
+                      37.635726,
+                      55.821772
+                    ],
+                    [
+                      37.635717,
+                      55.821806
+                    ],
+                    [
+                      37.635718,
+                      55.821843
+                    ],
+                    [
+                      37.635727,
+                      55.821873
+                    ],
+                    [
+                      37.635743,
+                      55.821904
+                    ],
+                    [
+                      37.635763,
+                      55.821929
+                    ],
+                    [
+                      37.63578,
+                      55.821949
+                    ],
+                    [
+                      37.635914,
+                      55.8221
+                    ],
+                    [
+                      37.63602,
+                      55.822215
+                    ],
+                    [
+                      37.636138,
+                      55.822346
+                    ],
+                    [
+                      37.636263,
+                      55.822474
+                    ],
+                    [
+                      37.636308,
+                      55.822518
+                    ],
+                    [
+                      37.636401,
+                      55.822592
+                    ],
+                    [
+                      37.63652,
+                      55.822676
+                    ],
+                    [
+                      37.636645,
+                      55.822756
+                    ],
+                    [
+                      37.636783,
+                      55.82283
+                    ],
+                    [
+                      37.637754,
+                      55.823322
+                    ],
+                    [
+                      37.638021,
+                      55.823457
+                    ],
+                    [
+                      37.639454,
+                      55.824203
+                    ],
+                    [
+                      37.639549,
+                      55.824249
+                    ],
+                    [
+                      37.639644,
+                      55.824295
+                    ],
+                    [
+                      37.640955,
+                      55.824968
+                    ],
+                    [
+                      37.641147,
+                      55.825066
+                    ],
+                    [
+                      37.64127,
+                      55.825129
+                    ],
+                    [
+                      37.641531,
+                      55.825283
+                    ],
+                    [
+                      37.642542,
+                      55.825799
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 337,
+                  "bearing_before": 330,
+                  "location": [
+                    37.63585,
+                    55.821583
+                  ],
+                  "modifier": "slight right",
+                  "type": "fork"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 70,
+                "duration": 70,
+                "distance": 649.7
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.642542,
+                      55.825799
+                    ]
+                  },
+                  {
+                    "out": 3,
+                    "in": 1,
+                    "entry": [
+                      false,
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.642467,
+                      55.825845
+                    ]
+                  },
+                  {
+                    "out": 3,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.641887,
+                      55.826201
+                    ]
+                  },
+                  {
+                    "out": 3,
+                    "in": 1,
+                    "entry": [
+                      false,
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      37.641838,
+                      55.826231
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      false,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      37.641717,
+                      55.826305
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      150,
+                      315
+                    ],
+                    "location": [
+                      37.641245,
+                      55.826682
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.642542,
+                      55.825799
+                    ],
+                    [
+                      37.642467,
+                      55.825845
+                    ],
+                    [
+                      37.642268,
+                      55.825967
+                    ],
+                    [
+                      37.641887,
+                      55.826201
+                    ],
+                    [
+                      37.641838,
+                      55.826231
+                    ],
+                    [
+                      37.641717,
+                      55.826305
+                    ],
+                    [
+                      37.641638,
+                      55.826349
+                    ],
+                    [
+                      37.641431,
+                      55.826476
+                    ],
+                    [
+                      37.641411,
+                      55.826489
+                    ],
+                    [
+                      37.641393,
+                      55.826503
+                    ],
+                    [
+                      37.641376,
+                      55.826518
+                    ],
+                    [
+                      37.641361,
+                      55.826536
+                    ],
+                    [
+                      37.641318,
+                      55.82659
+                    ],
+                    [
+                      37.641277,
+                      55.826648
+                    ],
+                    [
+                      37.641263,
+                      55.826664
+                    ],
+                    [
+                      37.641245,
+                      55.826682
+                    ],
+                    [
+                      37.641168,
+                      55.826732
+                    ],
+                    [
+                      37.641072,
+                      55.826789
+                    ],
+                    [
+                      37.640943,
+                      55.826869
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 316,
+                  "bearing_before": 46,
+                  "location": [
+                    37.642542,
+                    55.825799
+                  ],
+                  "modifier": "left",
+                  "type": "turn"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 22.7,
+                "duration": 22.7,
+                "distance": 156.6
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      37.640943,
+                      55.826869
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      37.640361,
+                      55.827292
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      120,
+                      150,
+                      300
+                    ],
+                    "location": [
+                      37.638194,
+                      55.829464
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.640943,
+                      55.826869
+                    ],
+                    [
+                      37.640829,
+                      55.826935
+                    ],
+                    [
+                      37.640715,
+                      55.827009
+                    ],
+                    [
+                      37.640592,
+                      55.827097
+                    ],
+                    [
+                      37.640459,
+                      55.827197
+                    ],
+                    [
+                      37.640437,
+                      55.827222
+                    ],
+                    [
+                      37.640361,
+                      55.827292
+                    ],
+                    [
+                      37.64025,
+                      55.827402
+                    ],
+                    [
+                      37.640216,
+                      55.827439
+                    ],
+                    [
+                      37.640101,
+                      55.827553
+                    ],
+                    [
+                      37.639909,
+                      55.827742
+                    ],
+                    [
+                      37.639776,
+                      55.827872
+                    ],
+                    [
+                      37.639601,
+                      55.82805
+                    ],
+                    [
+                      37.639468,
+                      55.828185
+                    ],
+                    [
+                      37.639363,
+                      55.828282
+                    ],
+                    [
+                      37.639208,
+                      55.828444
+                    ],
+                    [
+                      37.639101,
+                      55.828551
+                    ],
+                    [
+                      37.63884,
+                      55.828811
+                    ],
+                    [
+                      37.638688,
+                      55.828963
+                    ],
+                    [
+                      37.638194,
+                      55.829464
+                    ],
+                    [
+                      37.637836,
+                      55.82959
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 319,
+                  "bearing_before": 316,
+                  "location": [
+                    37.640943,
+                    55.826869
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 84.6,
+                "duration": 84.6,
+                "distance": 363.6
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      120,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.637836,
+                      55.82959
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.637836,
+                      55.82959
+                    ],
+                    [
+                      37.63755,
+                      55.829408
+                    ],
+                    [
+                      37.637396,
+                      55.829308
+                    ],
+                    [
+                      37.637002,
+                      55.829051
+                    ],
+                    [
+                      37.636855,
+                      55.828948
+                    ],
+                    [
+                      37.636542,
+                      55.828729
+                    ],
+                    [
+                      37.636515,
+                      55.828713
+                    ],
+                    [
+                      37.636469,
+                      55.828685
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 220,
+                  "bearing_before": 300,
+                  "location": [
+                    37.637836,
+                    55.82959
+                  ],
+                  "modifier": "left",
+                  "type": "new name"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 31.3,
+                "duration": 31.3,
+                "distance": 132.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      165,
+                      225,
+                      345
+                    ],
+                    "location": [
+                      37.636469,
+                      55.828685
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      105,
+                      135,
+                      330
+                    ],
+                    "location": [
+                      37.636974,
+                      55.828079
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      37.6373,
+                      55.827868
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.636469,
+                      55.828685
+                    ],
+                    [
+                      37.63658,
+                      55.828524
+                    ],
+                    [
+                      37.63686,
+                      55.828197
+                    ],
+                    [
+                      37.636974,
+                      55.828079
+                    ],
+                    [
+                      37.6373,
+                      55.827868
+                    ],
+                    [
+                      37.637575,
+                      55.827699
+                    ],
+                    [
+                      37.638421,
+                      55.827178
+                    ],
+                    [
+                      37.638541,
+                      55.827104
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 157,
+                  "bearing_before": 217,
+                  "location": [
+                    37.636469,
+                    55.828685
+                  ],
+                  "modifier": "left",
+                  "type": "turn"
+                },
+                "name": "Кольцевая дорога ВДНХ",
+                "mode": "driving",
+                "weight": 51.7,
+                "duration": 51.7,
+                "distance": 221
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.638541,
+                      55.827104
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      45,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      37.637951,
+                      55.826799
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.638541,
+                      55.827104
+                    ],
+                    [
+                      37.637951,
+                      55.826799
+                    ],
+                    [
+                      37.637737,
+                      55.826689
+                    ],
+                    [
+                      37.637372,
+                      55.826504
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 226,
+                  "bearing_before": 136,
+                  "location": [
+                    37.638541,
+                    55.827104
+                  ],
+                  "modifier": "right",
+                  "type": "turn"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 44.7,
+                "duration": 22.4,
+                "distance": 99.2
+              },
+              {
+                "intersections": [
+                  {
+                    "in": 0,
+                    "entry": [
+                      true
+                    ],
+                    "bearings": [
+                      48
+                    ],
+                    "location": [
+                      37.637372,
+                      55.826504
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      37.637372,
+                      55.826504
+                    ],
+                    [
+                      37.637372,
+                      55.826504
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 0,
+                  "bearing_before": 228,
+                  "location": [
+                    37.637372,
+                    55.826504
+                  ],
+                  "modifier": "left",
+                  "type": "arrive"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 0,
+                "duration": 0,
+                "distance": 0
+              }
+            ],
+            "weight": 1281.6,
+            "summary": "Моховая улица, проспект Мира",
+            "duration": 1259.3,
+            "distance": 12774.1
+          }
+        ],
+        "weight_name": "routability",
+        "geometry": {
+          "coordinates": [
+            [
+              37.622509,
+              55.753616
+            ],
+            [
+              37.622499,
+              55.753585
+            ],
+            [
+              37.622503,
+              55.753553
+            ],
+            [
+              37.622522,
+              55.753518
+            ],
+            [
+              37.622565,
+              55.753479
+            ],
+            [
+              37.622631,
+              55.753431
+            ],
+            [
+              37.622788,
+              55.753318
+            ],
+            [
+              37.622872,
+              55.753259
+            ],
+            [
+              37.623011,
+              55.753164
+            ],
+            [
+              37.623199,
+              55.753033
+            ],
+            [
+              37.623577,
+              55.752761
+            ],
+            [
+              37.623707,
+              55.75266
+            ],
+            [
+              37.623803,
+              55.75257
+            ],
+            [
+              37.623871,
+              55.752497
+            ],
+            [
+              37.623972,
+              55.752367
+            ],
+            [
+              37.624015,
+              55.752309
+            ],
+            [
+              37.624052,
+              55.752259
+            ],
+            [
+              37.624081,
+              55.752215
+            ],
+            [
+              37.624124,
+              55.752147
+            ],
+            [
+              37.624155,
+              55.752053
+            ],
+            [
+              37.624163,
+              55.751942
+            ],
+            [
+              37.624169,
+              55.751862
+            ],
+            [
+              37.624127,
+              55.75152
+            ],
+            [
+              37.624143,
+              55.751341
+            ],
+            [
+              37.624155,
+              55.751241
+            ],
+            [
+              37.624309,
+              55.749953
+            ],
+            [
+              37.624479,
+              55.7482
+            ],
+            [
+              37.624607,
+              55.746935
+            ],
+            [
+              37.62462,
+              55.74681
+            ],
+            [
+              37.624636,
+              55.746559
+            ],
+            [
+              37.624641,
+              55.746513
+            ],
+            [
+              37.624657,
+              55.746365
+            ],
+            [
+              37.624334,
+              55.746333
+            ],
+            [
+              37.62347,
+              55.746228
+            ],
+            [
+              37.62313,
+              55.746186
+            ],
+            [
+              37.622922,
+              55.746159
+            ],
+            [
+              37.622382,
+              55.746088
+            ],
+            [
+              37.621771,
+              55.746008
+            ],
+            [
+              37.621743,
+              55.746004
+            ],
+            [
+              37.621237,
+              55.745935
+            ],
+            [
+              37.621071,
+              55.745884
+            ],
+            [
+              37.620923,
+              55.74583
+            ],
+            [
+              37.620813,
+              55.745771
+            ],
+            [
+              37.620613,
+              55.745628
+            ],
+            [
+              37.620544,
+              55.745594
+            ],
+            [
+              37.620481,
+              55.745568
+            ],
+            [
+              37.620404,
+              55.745542
+            ],
+            [
+              37.619474,
+              55.745245
+            ],
+            [
+              37.619252,
+              55.745171
+            ],
+            [
+              37.618977,
+              55.74507
+            ],
+            [
+              37.618399,
+              55.744847
+            ],
+            [
+              37.618331,
+              55.744819
+            ],
+            [
+              37.618139,
+              55.744738
+            ],
+            [
+              37.618079,
+              55.744712
+            ],
+            [
+              37.617851,
+              55.744618
+            ],
+            [
+              37.617488,
+              55.744451
+            ],
+            [
+              37.617051,
+              55.74425
+            ],
+            [
+              37.616268,
+              55.74386
+            ],
+            [
+              37.615438,
+              55.743426
+            ],
+            [
+              37.615404,
+              55.743408
+            ],
+            [
+              37.615286,
+              55.743388
+            ],
+            [
+              37.615195,
+              55.743386
+            ],
+            [
+              37.615108,
+              55.743397
+            ],
+            [
+              37.614813,
+              55.743785
+            ],
+            [
+              37.614579,
+              55.744104
+            ],
+            [
+              37.614316,
+              55.744446
+            ],
+            [
+              37.614159,
+              55.744673
+            ],
+            [
+              37.612109,
+              55.747166
+            ],
+            [
+              37.611508,
+              55.747897
+            ],
+            [
+              37.610982,
+              55.748538
+            ],
+            [
+              37.610892,
+              55.748621
+            ],
+            [
+              37.610717,
+              55.748719
+            ],
+            [
+              37.610521,
+              55.748798
+            ],
+            [
+              37.610352,
+              55.748853
+            ],
+            [
+              37.610152,
+              55.748918
+            ],
+            [
+              37.610029,
+              55.748958
+            ],
+            [
+              37.609832,
+              55.74903
+            ],
+            [
+              37.60961,
+              55.749122
+            ],
+            [
+              37.609522,
+              55.749171
+            ],
+            [
+              37.609465,
+              55.749218
+            ],
+            [
+              37.609421,
+              55.749267
+            ],
+            [
+              37.609352,
+              55.749399
+            ],
+            [
+              37.609317,
+              55.749482
+            ],
+            [
+              37.609305,
+              55.749547
+            ],
+            [
+              37.6093,
+              55.749646
+            ],
+            [
+              37.609313,
+              55.749742
+            ],
+            [
+              37.609361,
+              55.749899
+            ],
+            [
+              37.609395,
+              55.749957
+            ],
+            [
+              37.609418,
+              55.749999
+            ],
+            [
+              37.609756,
+              55.750582
+            ],
+            [
+              37.609935,
+              55.750894
+            ],
+            [
+              37.610314,
+              55.751554
+            ],
+            [
+              37.610543,
+              55.751952
+            ],
+            [
+              37.610777,
+              55.752243
+            ],
+            [
+              37.610928,
+              55.752425
+            ],
+            [
+              37.61099,
+              55.752475
+            ],
+            [
+              37.6112,
+              55.752651
+            ],
+            [
+              37.611289,
+              55.752815
+            ],
+            [
+              37.611356,
+              55.752943
+            ],
+            [
+              37.611673,
+              55.753523
+            ],
+            [
+              37.611841,
+              55.75386
+            ],
+            [
+              37.612081,
+              55.754321
+            ],
+            [
+              37.61217,
+              55.754469
+            ],
+            [
+              37.612244,
+              55.754561
+            ],
+            [
+              37.612405,
+              55.754718
+            ],
+            [
+              37.61255,
+              55.754848
+            ],
+            [
+              37.612779,
+              55.755048
+            ],
+            [
+              37.612974,
+              55.755236
+            ],
+            [
+              37.613011,
+              55.755271
+            ],
+            [
+              37.613289,
+              55.75553
+            ],
+            [
+              37.613382,
+              55.755613
+            ],
+            [
+              37.613648,
+              55.75585
+            ],
+            [
+              37.613722,
+              55.755921
+            ],
+            [
+              37.613864,
+              55.756042
+            ],
+            [
+              37.614011,
+              55.756162
+            ],
+            [
+              37.614173,
+              55.756283
+            ],
+            [
+              37.614258,
+              55.756356
+            ],
+            [
+              37.614475,
+              55.75652
+            ],
+            [
+              37.614844,
+              55.756707
+            ],
+            [
+              37.615015,
+              55.756777
+            ],
+            [
+              37.615392,
+              55.756959
+            ],
+            [
+              37.615426,
+              55.756976
+            ],
+            [
+              37.615539,
+              55.757036
+            ],
+            [
+              37.615627,
+              55.757085
+            ],
+            [
+              37.615747,
+              55.75715
+            ],
+            [
+              37.615855,
+              55.757216
+            ],
+            [
+              37.615987,
+              55.757296
+            ],
+            [
+              37.616179,
+              55.757416
+            ],
+            [
+              37.61657,
+              55.757663
+            ],
+            [
+              37.616904,
+              55.75788
+            ],
+            [
+              37.617135,
+              55.758029
+            ],
+            [
+              37.617379,
+              55.758184
+            ],
+            [
+              37.617714,
+              55.758368
+            ],
+            [
+              37.617897,
+              55.758448
+            ],
+            [
+              37.61801,
+              55.758483
+            ],
+            [
+              37.618163,
+              55.75851
+            ],
+            [
+              37.61844,
+              55.758562
+            ],
+            [
+              37.618698,
+              55.758609
+            ],
+            [
+              37.61889,
+              55.758643
+            ],
+            [
+              37.619352,
+              55.758725
+            ],
+            [
+              37.619757,
+              55.758797
+            ],
+            [
+              37.619814,
+              55.758807
+            ],
+            [
+              37.619882,
+              55.75882
+            ],
+            [
+              37.62007,
+              55.758852
+            ],
+            [
+              37.620135,
+              55.758863
+            ],
+            [
+              37.620342,
+              55.758897
+            ],
+            [
+              37.620854,
+              55.758982
+            ],
+            [
+              37.620909,
+              55.758991
+            ],
+            [
+              37.621594,
+              55.759103
+            ],
+            [
+              37.622193,
+              55.759192
+            ],
+            [
+              37.622428,
+              55.759222
+            ],
+            [
+              37.622774,
+              55.759269
+            ],
+            [
+              37.623725,
+              55.759391
+            ],
+            [
+              37.624786,
+              55.759535
+            ],
+            [
+              37.625256,
+              55.759647
+            ],
+            [
+              37.62571,
+              55.759709
+            ],
+            [
+              37.625816,
+              55.759728
+            ],
+            [
+              37.625946,
+              55.759761
+            ],
+            [
+              37.626017,
+              55.759788
+            ],
+            [
+              37.626167,
+              55.759876
+            ],
+            [
+              37.626544,
+              55.760291
+            ],
+            [
+              37.626615,
+              55.760369
+            ],
+            [
+              37.626688,
+              55.760454
+            ],
+            [
+              37.626771,
+              55.760558
+            ],
+            [
+              37.627493,
+              55.761405
+            ],
+            [
+              37.627619,
+              55.761538
+            ],
+            [
+              37.627851,
+              55.76179
+            ],
+            [
+              37.627974,
+              55.761976
+            ],
+            [
+              37.628027,
+              55.762056
+            ],
+            [
+              37.628066,
+              55.762117
+            ],
+            [
+              37.628102,
+              55.762172
+            ],
+            [
+              37.628348,
+              55.762572
+            ],
+            [
+              37.628376,
+              55.762618
+            ],
+            [
+              37.628488,
+              55.762803
+            ],
+            [
+              37.628639,
+              55.763049
+            ],
+            [
+              37.628662,
+              55.763086
+            ],
+            [
+              37.628678,
+              55.763108
+            ],
+            [
+              37.628709,
+              55.763146
+            ],
+            [
+              37.629123,
+              55.763687
+            ],
+            [
+              37.629688,
+              55.764396
+            ],
+            [
+              37.629724,
+              55.764442
+            ],
+            [
+              37.630127,
+              55.764878
+            ],
+            [
+              37.630222,
+              55.764969
+            ],
+            [
+              37.630384,
+              55.765111
+            ],
+            [
+              37.630718,
+              55.765392
+            ],
+            [
+              37.630858,
+              55.76552
+            ],
+            [
+              37.631006,
+              55.765709
+            ],
+            [
+              37.631103,
+              55.765881
+            ],
+            [
+              37.631294,
+              55.766278
+            ],
+            [
+              37.631323,
+              55.766333
+            ],
+            [
+              37.631349,
+              55.76638
+            ],
+            [
+              37.631427,
+              55.766461
+            ],
+            [
+              37.63148,
+              55.766528
+            ],
+            [
+              37.631545,
+              55.766742
+            ],
+            [
+              37.631508,
+              55.766872
+            ],
+            [
+              37.6315,
+              55.766912
+            ],
+            [
+              37.631507,
+              55.767014
+            ],
+            [
+              37.631608,
+              55.767398
+            ],
+            [
+              37.63164,
+              55.767515
+            ],
+            [
+              37.631772,
+              55.767974
+            ],
+            [
+              37.631794,
+              55.768066
+            ],
+            [
+              37.631917,
+              55.768566
+            ],
+            [
+              37.631944,
+              55.768668
+            ],
+            [
+              37.632015,
+              55.768942
+            ],
+            [
+              37.63207,
+              55.769167
+            ],
+            [
+              37.632143,
+              55.769424
+            ],
+            [
+              37.632159,
+              55.769475
+            ],
+            [
+              37.632177,
+              55.769532
+            ],
+            [
+              37.632276,
+              55.769878
+            ],
+            [
+              37.632295,
+              55.769939
+            ],
+            [
+              37.632318,
+              55.770022
+            ],
+            [
+              37.632343,
+              55.77012
+            ],
+            [
+              37.632404,
+              55.770383
+            ],
+            [
+              37.632432,
+              55.770544
+            ],
+            [
+              37.632452,
+              55.770663
+            ],
+            [
+              37.632455,
+              55.770733
+            ],
+            [
+              37.632455,
+              55.770807
+            ],
+            [
+              37.632455,
+              55.770863
+            ],
+            [
+              37.632449,
+              55.771281
+            ],
+            [
+              37.632446,
+              55.771423
+            ],
+            [
+              37.632445,
+              55.771739
+            ],
+            [
+              37.632452,
+              55.77181
+            ],
+            [
+              37.632467,
+              55.771868
+            ],
+            [
+              37.63255,
+              55.772091
+            ],
+            [
+              37.632572,
+              55.772288
+            ],
+            [
+              37.632578,
+              55.772435
+            ],
+            [
+              37.63258,
+              55.772518
+            ],
+            [
+              37.632578,
+              55.772651
+            ],
+            [
+              37.632559,
+              55.772727
+            ],
+            [
+              37.632509,
+              55.772825
+            ],
+            [
+              37.632495,
+              55.772909
+            ],
+            [
+              37.632473,
+              55.77309
+            ],
+            [
+              37.632467,
+              55.773254
+            ],
+            [
+              37.632461,
+              55.773442
+            ],
+            [
+              37.632453,
+              55.773656
+            ],
+            [
+              37.632442,
+              55.773991
+            ],
+            [
+              37.632431,
+              55.774342
+            ],
+            [
+              37.632409,
+              55.774691
+            ],
+            [
+              37.632393,
+              55.774955
+            ],
+            [
+              37.632387,
+              55.775022
+            ],
+            [
+              37.632381,
+              55.77518
+            ],
+            [
+              37.632385,
+              55.775509
+            ],
+            [
+              37.632391,
+              55.775656
+            ],
+            [
+              37.632396,
+              55.775778
+            ],
+            [
+              37.6324,
+              55.775846
+            ],
+            [
+              37.632435,
+              55.776145
+            ],
+            [
+              37.632471,
+              55.776444
+            ],
+            [
+              37.632545,
+              55.777029
+            ],
+            [
+              37.632573,
+              55.777243
+            ],
+            [
+              37.632587,
+              55.777348
+            ],
+            [
+              37.632612,
+              55.777553
+            ],
+            [
+              37.632634,
+              55.777739
+            ],
+            [
+              37.632679,
+              55.778005
+            ],
+            [
+              37.63273,
+              55.778238
+            ],
+            [
+              37.632919,
+              55.778978
+            ],
+            [
+              37.633145,
+              55.779803
+            ],
+            [
+              37.633205,
+              55.780031
+            ],
+            [
+              37.633346,
+              55.780491
+            ],
+            [
+              37.633349,
+              55.780504
+            ],
+            [
+              37.633355,
+              55.780522
+            ],
+            [
+              37.633361,
+              55.780538
+            ],
+            [
+              37.633372,
+              55.780566
+            ],
+            [
+              37.633507,
+              55.780871
+            ],
+            [
+              37.633808,
+              55.781548
+            ],
+            [
+              37.633835,
+              55.78161
+            ],
+            [
+              37.633911,
+              55.781781
+            ],
+            [
+              37.633949,
+              55.781867
+            ],
+            [
+              37.63441,
+              55.782905
+            ],
+            [
+              37.63449,
+              55.783084
+            ],
+            [
+              37.634612,
+              55.783343
+            ],
+            [
+              37.634725,
+              55.783585
+            ],
+            [
+              37.634747,
+              55.783633
+            ],
+            [
+              37.634851,
+              55.783852
+            ],
+            [
+              37.634898,
+              55.783971
+            ],
+            [
+              37.635038,
+              55.784359
+            ],
+            [
+              37.635094,
+              55.784583
+            ],
+            [
+              37.635121,
+              55.784778
+            ],
+            [
+              37.635137,
+              55.78508
+            ],
+            [
+              37.635145,
+              55.785226
+            ],
+            [
+              37.635115,
+              55.78576
+            ],
+            [
+              37.635088,
+              55.786269
+            ],
+            [
+              37.635078,
+              55.786417
+            ],
+            [
+              37.635052,
+              55.786623
+            ],
+            [
+              37.63499,
+              55.787158
+            ],
+            [
+              37.63495,
+              55.787479
+            ],
+            [
+              37.63488,
+              55.78809
+            ],
+            [
+              37.634847,
+              55.78844
+            ],
+            [
+              37.634839,
+              55.788663
+            ],
+            [
+              37.63484,
+              55.789041
+            ],
+            [
+              37.634839,
+              55.789105
+            ],
+            [
+              37.634868,
+              55.789495
+            ],
+            [
+              37.634869,
+              55.789724
+            ],
+            [
+              37.634857,
+              55.789985
+            ],
+            [
+              37.634851,
+              55.790133
+            ],
+            [
+              37.634813,
+              55.790948
+            ],
+            [
+              37.634801,
+              55.791269
+            ],
+            [
+              37.63479,
+              55.791457
+            ],
+            [
+              37.634762,
+              55.792021
+            ],
+            [
+              37.634739,
+              55.792536
+            ],
+            [
+              37.634728,
+              55.792722
+            ],
+            [
+              37.634715,
+              55.792954
+            ],
+            [
+              37.634666,
+              55.793477
+            ],
+            [
+              37.634657,
+              55.793587
+            ],
+            [
+              37.634576,
+              55.794304
+            ],
+            [
+              37.634578,
+              55.794519
+            ],
+            [
+              37.634585,
+              55.794594
+            ],
+            [
+              37.6346,
+              55.79468
+            ],
+            [
+              37.634883,
+              55.79591
+            ],
+            [
+              37.635673,
+              55.799547
+            ],
+            [
+              37.63576,
+              55.799992
+            ],
+            [
+              37.635819,
+              55.800288
+            ],
+            [
+              37.635925,
+              55.800725
+            ],
+            [
+              37.6362,
+              55.801781
+            ],
+            [
+              37.636207,
+              55.80182
+            ],
+            [
+              37.636237,
+              55.801993
+            ],
+            [
+              37.63632,
+              55.802419
+            ],
+            [
+              37.636408,
+              55.802858
+            ],
+            [
+              37.636508,
+              55.803395
+            ],
+            [
+              37.63675,
+              55.804643
+            ],
+            [
+              37.636839,
+              55.805215
+            ],
+            [
+              37.63692,
+              55.805737
+            ],
+            [
+              37.637045,
+              55.806439
+            ],
+            [
+              37.637426,
+              55.808604
+            ],
+            [
+              37.637452,
+              55.808865
+            ],
+            [
+              37.637504,
+              55.809672
+            ],
+            [
+              37.637539,
+              55.81006
+            ],
+            [
+              37.637563,
+              55.810363
+            ],
+            [
+              37.637637,
+              55.810974
+            ],
+            [
+              37.637691,
+              55.811324
+            ],
+            [
+              37.637946,
+              55.812387
+            ],
+            [
+              37.637966,
+              55.812493
+            ],
+            [
+              37.638035,
+              55.812755
+            ],
+            [
+              37.638256,
+              55.81374
+            ],
+            [
+              37.63854,
+              55.815177
+            ],
+            [
+              37.638591,
+              55.815443
+            ],
+            [
+              37.638659,
+              55.81579
+            ],
+            [
+              37.638678,
+              55.815887
+            ],
+            [
+              37.638884,
+              55.816257
+            ],
+            [
+              37.638938,
+              55.816406
+            ],
+            [
+              37.639214,
+              55.816875
+            ],
+            [
+              37.639244,
+              55.816923
+            ],
+            [
+              37.63931,
+              55.81702
+            ],
+            [
+              37.639388,
+              55.817161
+            ],
+            [
+              37.63943,
+              55.817318
+            ],
+            [
+              37.639461,
+              55.817428
+            ],
+            [
+              37.639515,
+              55.817622
+            ],
+            [
+              37.639559,
+              55.817831
+            ],
+            [
+              37.639611,
+              55.818149
+            ],
+            [
+              37.639637,
+              55.818288
+            ],
+            [
+              37.639666,
+              55.818413
+            ],
+            [
+              37.639705,
+              55.818557
+            ],
+            [
+              37.639795,
+              55.818778
+            ],
+            [
+              37.639777,
+              55.818842
+            ],
+            [
+              37.639744,
+              55.818956
+            ],
+            [
+              37.63972,
+              55.81904
+            ],
+            [
+              37.639701,
+              55.819117
+            ],
+            [
+              37.63966,
+              55.819175
+            ],
+            [
+              37.639622,
+              55.819205
+            ],
+            [
+              37.639565,
+              55.81923
+            ],
+            [
+              37.639504,
+              55.819248
+            ],
+            [
+              37.639426,
+              55.819263
+            ],
+            [
+              37.639383,
+              55.819266
+            ],
+            [
+              37.639328,
+              55.819271
+            ],
+            [
+              37.639238,
+              55.819274
+            ],
+            [
+              37.638873,
+              55.819282
+            ],
+            [
+              37.638507,
+              55.819293
+            ],
+            [
+              37.638367,
+              55.819297
+            ],
+            [
+              37.638272,
+              55.8193
+            ],
+            [
+              37.63821,
+              55.819305
+            ],
+            [
+              37.63816,
+              55.819311
+            ],
+            [
+              37.63811,
+              55.81932
+            ],
+            [
+              37.638067,
+              55.819328
+            ],
+            [
+              37.638009,
+              55.819344
+            ],
+            [
+              37.637963,
+              55.81936
+            ],
+            [
+              37.637928,
+              55.819376
+            ],
+            [
+              37.637896,
+              55.819395
+            ],
+            [
+              37.637848,
+              55.819431
+            ],
+            [
+              37.637808,
+              55.819468
+            ],
+            [
+              37.63777,
+              55.819506
+            ],
+            [
+              37.637277,
+              55.820042
+            ],
+            [
+              37.637181,
+              55.820146
+            ],
+            [
+              37.636172,
+              55.82124
+            ],
+            [
+              37.63597,
+              55.821457
+            ],
+            [
+              37.63585,
+              55.821583
+            ],
+            [
+              37.635782,
+              55.821685
+            ],
+            [
+              37.635747,
+              55.821737
+            ],
+            [
+              37.635726,
+              55.821772
+            ],
+            [
+              37.635717,
+              55.821806
+            ],
+            [
+              37.635718,
+              55.821843
+            ],
+            [
+              37.635727,
+              55.821873
+            ],
+            [
+              37.635743,
+              55.821904
+            ],
+            [
+              37.635763,
+              55.821929
+            ],
+            [
+              37.63578,
+              55.821949
+            ],
+            [
+              37.635914,
+              55.8221
+            ],
+            [
+              37.63602,
+              55.822215
+            ],
+            [
+              37.636138,
+              55.822346
+            ],
+            [
+              37.636263,
+              55.822474
+            ],
+            [
+              37.636308,
+              55.822518
+            ],
+            [
+              37.636401,
+              55.822592
+            ],
+            [
+              37.63652,
+              55.822676
+            ],
+            [
+              37.636645,
+              55.822756
+            ],
+            [
+              37.636783,
+              55.82283
+            ],
+            [
+              37.637754,
+              55.823322
+            ],
+            [
+              37.638021,
+              55.823457
+            ],
+            [
+              37.639454,
+              55.824203
+            ],
+            [
+              37.639549,
+              55.824249
+            ],
+            [
+              37.639644,
+              55.824295
+            ],
+            [
+              37.640955,
+              55.824968
+            ],
+            [
+              37.641147,
+              55.825066
+            ],
+            [
+              37.64127,
+              55.825129
+            ],
+            [
+              37.641531,
+              55.825283
+            ],
+            [
+              37.642542,
+              55.825799
+            ],
+            [
+              37.642467,
+              55.825845
+            ],
+            [
+              37.642268,
+              55.825967
+            ],
+            [
+              37.641887,
+              55.826201
+            ],
+            [
+              37.641838,
+              55.826231
+            ],
+            [
+              37.641717,
+              55.826305
+            ],
+            [
+              37.641638,
+              55.826349
+            ],
+            [
+              37.641431,
+              55.826476
+            ],
+            [
+              37.641411,
+              55.826489
+            ],
+            [
+              37.641393,
+              55.826503
+            ],
+            [
+              37.641376,
+              55.826518
+            ],
+            [
+              37.641361,
+              55.826536
+            ],
+            [
+              37.641318,
+              55.82659
+            ],
+            [
+              37.641277,
+              55.826648
+            ],
+            [
+              37.641263,
+              55.826664
+            ],
+            [
+              37.641245,
+              55.826682
+            ],
+            [
+              37.641168,
+              55.826732
+            ],
+            [
+              37.641072,
+              55.826789
+            ],
+            [
+              37.640943,
+              55.826869
+            ],
+            [
+              37.640829,
+              55.826935
+            ],
+            [
+              37.640715,
+              55.827009
+            ],
+            [
+              37.640592,
+              55.827097
+            ],
+            [
+              37.640459,
+              55.827197
+            ],
+            [
+              37.640437,
+              55.827222
+            ],
+            [
+              37.640361,
+              55.827292
+            ],
+            [
+              37.64025,
+              55.827402
+            ],
+            [
+              37.640216,
+              55.827439
+            ],
+            [
+              37.640101,
+              55.827553
+            ],
+            [
+              37.639909,
+              55.827742
+            ],
+            [
+              37.639776,
+              55.827872
+            ],
+            [
+              37.639601,
+              55.82805
+            ],
+            [
+              37.639468,
+              55.828185
+            ],
+            [
+              37.639363,
+              55.828282
+            ],
+            [
+              37.639208,
+              55.828444
+            ],
+            [
+              37.639101,
+              55.828551
+            ],
+            [
+              37.63884,
+              55.828811
+            ],
+            [
+              37.638688,
+              55.828963
+            ],
+            [
+              37.638194,
+              55.829464
+            ],
+            [
+              37.637836,
+              55.82959
+            ],
+            [
+              37.63755,
+              55.829408
+            ],
+            [
+              37.637396,
+              55.829308
+            ],
+            [
+              37.637002,
+              55.829051
+            ],
+            [
+              37.636855,
+              55.828948
+            ],
+            [
+              37.636542,
+              55.828729
+            ],
+            [
+              37.636515,
+              55.828713
+            ],
+            [
+              37.636469,
+              55.828685
+            ],
+            [
+              37.63658,
+              55.828524
+            ],
+            [
+              37.63686,
+              55.828197
+            ],
+            [
+              37.636974,
+              55.828079
+            ],
+            [
+              37.6373,
+              55.827868
+            ],
+            [
+              37.637575,
+              55.827699
+            ],
+            [
+              37.638421,
+              55.827178
+            ],
+            [
+              37.638541,
+              55.827104
+            ],
+            [
+              37.637951,
+              55.826799
+            ],
+            [
+              37.637737,
+              55.826689
+            ],
+            [
+              37.637372,
+              55.826504
+            ]
+          ],
+          "type": "LineString"
+        },
+        "weight": 1281.6,
+        "duration": 1259.3,
+        "distance": 12774.1
+      }
+    ],
+    "waypoints": [
+      {
+        "hint": "QeVjgP___38FAAAABQAAAAAAAAA2AQAAqFtfQAAAAAAAAAAAgN9NQwUAAAAFAAAAAAAAADYBAAC1KgEA7RI-ApC7UgNADD4CrLxSAwAA7wwAAAAA",
+        "location": [
+          37.622509,
+          55.753616
+        ],
+        "name": "Красная площадь",
+        "distance": 111.8120381
+      },
+      {
+        "hint": "U-fwhlzn8IYnAAAAiwAAAO0AAABSAAAA6a0MQTZD9kHYLVNCUU2RQRMAAABGAAAAdwAAACkAAAC1KgEA_Ew-AkjYUwNETj4CfNdTAwQA_wIAAAAA",
+        "location": [
+          37.637372,
+          55.826504
+        ],
+        "name": "",
+        "distance": 30.63466836
+      }
+    ]
+  }
+}

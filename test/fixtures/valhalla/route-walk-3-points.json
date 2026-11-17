@@ -1,0 +1,115 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/route",
+    "body": {
+      "locations": [
+        {
+          "lat": 55.7539,
+          "lon": 37.6208,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 55.7298,
+          "lon": 37.601,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 55.8263,
+          "lon": 37.6377,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "costing": "pedestrian",
+      "units": "kilometers",
+      "directions_type": "none"
+    }
+  },
+  "recordedAt": "2026-11-17T22:12:57.035Z",
+  "status": 200,
+  "body": {
+    "trip": {
+      "locations": [
+        {
+          "type": "break",
+          "lat": 55.7539,
+          "lon": 37.6208,
+          "original_index": 0
+        },
+        {
+          "type": "break",
+          "lat": 55.7298,
+          "lon": 37.601,
+          "original_index": 1
+        },
+        {
+          "type": "break",
+          "lat": 55.8263,
+          "lon": 37.6377,
+          "side_of_street": "left",
+          "original_index": 2
+        }
+      ],
+      "legs": [
+        {
+          "summary": {
+            "has_time_restrictions": false,
+            "has_toll": false,
+            "has_highway": false,
+            "has_ferry": false,
+            "min_lat": 55.731519,
+            "min_lon": 37.600234,
+            "max_lat": 55.75391,
+            "max_lon": 37.624476,
+            "time": 2601.13,
+            "length": 3.489,
+            "cost": 2708.24
+          },
+          "shape": "mj}iiBadewfAp^e`AjCvEfEaLzBqClHqEfGoOZ_@j@xBPVT?xj@m[`@gB^M|`@wNwDkn@~CgA|@[z@Ih@Gf@wAtHk@`AbAjoA}HzA}@plBqJz@EdlA{DbIYpQ{@n@Jf@\\^dAXvEv@ShAWrBg@`AUpA[lAYtE``@dOdoA`K`x@qArCdAlObBtVpGbLa@~CGzCf@|CnCnLnDdQnIb`@`Vx|@y@pFZtAt@~Bj@hBp@rBx@jCh@lAxC_@nKf\\zL|[pJxUnHpO~AdDlHvQvNdh@|CbAr@Dv@WdAi@v^sTXQ\\Uz@e@X~@hAvEpC`LjBrHd@zATx@pFvR~JvUd\\jr@jGlJhDtEVZt@dAtDhE`JhKzn@jt@dUzWdBpB`BnB`l@ls@|AjB|AzClCdAo@`BzAvCdCzEvEpK|FrOfFjQzCrHhCjAv@j@hJhJfEtA~DnAvBdGdJzTpDtIrHrPzHzQlK`XtTxa@i@tFpF~NtBrJX`IlWli@lFpQnAlJtBhK~BpMb[ft@vEjL|HjU|G~Bbj@xkAfWjl@tB`LbHfAfGjD|A@|AzAzSnShBdBr@[d@sBpFqVn@sCgBgBxFmWnIfI~DsQxA`Bt@x@yAhG`a@rc@dc@ze@"
+        },
+        {
+          "summary": {
+            "level_changes": [
+              [
+                238,
+                -1
+              ]
+            ],
+            "has_time_restrictions": false,
+            "has_toll": false,
+            "has_highway": false,
+            "has_ferry": false,
+            "min_lat": 55.731519,
+            "min_lon": 37.600234,
+            "max_lat": 55.826342,
+            "max_lon": 37.643248,
+            "time": 9234.494,
+            "length": 12.542,
+            "cost": 9713.646
+          },
+          "shape": "}rqhiBs}|ufAec@{e@aa@sc@xAiGu@y@yAaB_ErQoIgIyFlWfBfBo@rCqFpVe@rBs@ZiBeB{SoS}A{A}AAgGkDcHgAuBaLgWkl@cj@ykA}G_C}HkUwEkLc[gt@_CqMuBiKoAmJmFqQmWmi@YaIuBsJqF_OuAyCeJyKoE{WmKaX{H{QsHsPqDuIeJ{TwBeGeCaDoQko@yAsE_G_NiE}KmAgB{CmAmKh@mAFmCeA}A{C}AkBal@ms@aBoBeBqBeU{W{n@kt@aJiKuDiEu@eAW[iDuEkGmJe\\kr@_KwUqFwRUy@e@{AkBsHqCaLiAwEY_A{@d@]TYPw^rTeAh@w@Vs@E}CcAuAf@eAd@cA`@q@XgEaDsThW}LkAiHm@{PpNqAnBq@bA]f@aA\\_@?iAAaAAMl@g@bAmBrBP`Ax@hEt@`Ev@dElA_A^GXn@Az@UTqdAfx@qJlHkmBvyAgIlGyf@v_@s@Zy@FSs@QsAUuAeAsIQoAa@gDqD|EyAnBwAz@}@Ie@_@Se@QVwAZ}Bf@}@RWFMxAQ~@Wv@]h@W\\YX_@Ta@Nu@Jk@EuAe@Fm@PgEPsDWCmBuDsLs[mNxMoCR}p@sSeIcD_FgB}DoD}GkEiHsCuBy@sYyFoBu@sNqFwMad@bB_VeAc@wD{AeM}DaO}HoE_Cs@_@kDiBwFyCu[wPyIuE{HaEoFuCyDqBiE}Bo@]qCyAsEaCaYcOcNy^mC{HU]QU_DsEfAqBp@sDX}IcIwPqLiWcOc\\_B}CkFeL_H_OcAlBeBaE~@}BkYsu@y@kJ~DsFmAqMoIiUwAgQiPeJ}FuOcGgOuIoC{HcCiApIeBu@UqCiA_G}i@bVkGnCc@Ww@sHk@cBaAsJwKqfAGc@KeAIcAIs@pBkFgAgNeDqd@aCe\\IsAq@yVa@gFkAaPaAZW_D]cFMaBQaCwQfGGu@k@{HU_DaBj@oCs^MiB{A}QqG}FqWkVa@_@m@e@iA_Aq@c@{A_AkBgBgq@ei@y@]u@DiC}D{A_Gc@gBwDsGaRuM{Bs@g@_@c@Yy@k@Q}@_DyCyXiMcX}LcA[aByAy@s@o@i@GGsa@y[yh@m_@s@_@e@Ye@Yk@]QQm@iAcHqFoKgJcBuBmMcOoUgXiJeJuAy@o`@oPs@GKFk@n@K\\c@OO?aADkADoADIqBi@w@eOyDYl@}@SiAMoAKQ?[EMe@_@o@w@]wCe@iQ_DwDo@qDk@QEy@Uq@Ss@MaX{EgAQg@Tm@K]Gk@K}Ba@gU{DS\\y@Kc@Es@I]EKg@[[gAQ{PmBWAi@?m@A]Ac@q@yTaEeAOcA]]a@}OqDqB]eAz@gAK[GgASE}@O_@YM{OwB{MoAgKg@m@\\UAkAE_AC[?Yi@ef@ZyHV}HfAiVtCoGb@?bC?lDCrAMd@OVSDS?UIQ[Ia@?oA@mDAqI?sOiC?k@iA}N??~IuT@[eHb@{GZsEF}@XoEBc@eA[}AnVyKdA{J@eKHi@?i@@sRXQ?U_@S?eQRc@`AW@}LRkWf@e@@oKKwSm@yOe@gAI{@CqBEs`@{CAp@KpEqc@sCkLw@qE[yKq@sJk@sOyAqMeBgm@yJqr@cMeMuBy[{GYEc@K_@Kw@UaRmGl@wHcm@ySaOgFeMkEoFaDqi@mRoTyIqKiEqK_EmDuA{HwCi@OsAi@}Am@YKU^e@^g@?aL_DgMcDcOqAkTu@qCGeOVwTf@eFPoSn@WSUf@kCAiCBc@BeBZsKXsq@vD}AH_L~A{EJud@fAoKf@gBA{A?sGDgA@eIFez@h@aHFuGNm}@pBqLDe@sBCs[w@GC`BM`IO|GqBFe[t@@zBcKVcBBcORCeIA}CaA@DdPeGB]@k\\ZmNZsAHkDfAiGDcGF{CGiAS_Ae@yDqDWdAYdAWfAsEzBwEaBk@EgAMG`@e@rCWtA]Zm@HoA?_YaEcv@{KiWiDyjEgk@sVoFuLwBuWwCk\\cEa@a@Ug@Ke@]Xi@b@c@\\w@h@iKwEEa@SiASiAMu@cAf@qAf@uDHgE]kISkFg@oAKoAoAqBKaAKq@EeAIDoBaIm@gFe@wy@}HY{Be@EgD[sC]y@KmcAqKg@EgAMgAMWC_AvAoQkB}C]aLkAoAvBcB_AgBcEyH_AcD_@iAOkAOaGy@y`@cF_pAuKwAWgNaBkFa@w[cDoLoAqLoAsy@sI_D]kHq@iQcBkKiAeMuAaRmBuDc@ac@}EsM_BaEs@oHkAoEk@q@E}r@kHmLuAoBUDgBmBQiCUaCU_@CMpGO|Ac@pAmA\\qBMwlAsNce@qGiD_@qBMuBKB}AqIeA_IiBI`ByBu@iGqB[wBk@Ky@]aEoB]Ye@}@e@l@m@Py@Is@o@kKmMyBqAeEkAoDa@eI_A_@Eo@Iew@{HYYKAy@IcAIkBU}FkAaE_AaDkA_JcEgGqDsDuBcD{B_Aw@o@g@kOqMqNgOmLeMd@wB_GyGg@m@m@o@EE{EeEiM}MiMqMyA}AmDyDqAuAu@aAOqBwBkCoBcDsB_Dm@q@iTaVy@_AiB{BmEmFwAgBgAwAw@t@wASoDsDs@|Cc@c@UWeEmEeAeAGXkGtbAaAYQMSMSMG`@O`AyG{FgB]_BzAsBxDwRb^}KfToQh]oCjFmMbVuQp]aGtGUx@?hAYh@kA~BuAlCm@fAOZn@zAQZQZm@jAc@z@}@oBkBnD_j@vdAoBhDiC{GgDrGwD|GmDtG}AjB_Bl@oAEeAWy@}@q@_BsFcOYtAe@`Aq@b@u@Dq@[o@aAoCvEuDcJcElH}ArCgAjB"
+        }
+      ],
+      "summary": {
+        "has_time_restrictions": false,
+        "has_toll": false,
+        "has_highway": false,
+        "has_ferry": false,
+        "min_lat": 55.731519,
+        "min_lon": 37.600234,
+        "max_lat": 55.826342,
+        "max_lon": 37.643248,
+        "time": 11835.624,
+        "length": 16.031,
+        "cost": 12421.887
+      },
+      "status_message": "Found route between points",
+      "status": 0,
+      "units": "kilometers",
+      "language": "en-US"
+    }
+  }
+}
