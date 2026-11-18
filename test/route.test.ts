@@ -64,7 +64,7 @@ describe('route', () => {
     expect(data.path).toHaveLength(100);
     expect(data.path[0]?.lat).toBe(routeData.path[0]?.lat);
     expect(data.path.at(-1)?.lat).toBe(routeData.path.at(-1)?.lat);
-    expect(textOf(result)).toContain('1. Поверните направо — 100 м, 0 мин');
+    expect(textOf(result)).toContain('1. Поверните направо — 100 м, меньше минуты');
   });
 
   test('enum режима строится по порту и не содержит truck', async () => {

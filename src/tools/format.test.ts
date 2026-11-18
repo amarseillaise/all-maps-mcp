@@ -7,6 +7,7 @@ test('расстояние: метры до километра, дальше к�
 });
 
 test('время: минуты, от часа — часы и минуты', () => {
+  expect(durationText(12)).toBe('меньше минуты');
   expect(durationText(1_259)).toBe('21 мин');
   expect(durationText(3_600)).toBe('1 ч');
   expect(durationText(6_660)).toBe('1 ч 51 мин');

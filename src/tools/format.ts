@@ -5,6 +5,7 @@ export function distanceText(meters: number): string {
 
 /** Время по-человечески: минуты, а от часа — часы и минуты. */
 export function durationText(seconds: number): string {
+  if (seconds < 30) return 'меньше минуты'; // «0 мин» у коротких шагов маршрута выглядит как ошибка
   const minutes = Math.round(seconds / 60);
   if (minutes < 60) return `${minutes} мин`;
   const hours = Math.floor(minutes / 60);
