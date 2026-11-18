@@ -24,7 +24,8 @@ function setup(overrides: { url?: string; response?: unknown } = {}) {
   };
   const context: ModuleContext = {
     setting: (name) => name === 'NOMINATIM_URL' ? overrides.url : undefined,
-    http: (options) => createHttp({ module: 'nominatim', userAgent: 'test', ...options, fetch }),
+    // Без minIntervalMs: пауза в секунду между запросами — правило живого сервиса, тестам она не нужна.
+    http: () => createHttp({ module: 'nominatim', userAgent: 'test', fetch }),
   };
   const module = nominatimModule.init(context);
   if ('disabled' in module) throw new Error(module.disabled);
