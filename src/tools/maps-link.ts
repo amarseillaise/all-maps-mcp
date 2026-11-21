@@ -1,7 +1,7 @@
 import * as z from 'zod/v4';
 import { MapsError } from '../domain/errors.ts';
 import { LINK_MODES } from '../domain/links.ts';
-import { defineTool, handle, pointSchema, READ_ONLY, sourceFields } from './tool.ts';
+import { defineTool, pointSchema } from './tool.ts';
 
 const inputSchema = z.object({
   action: z.enum(['point', 'search', 'route']).describe('Что открыть: точку, поиск или маршрут.'),
@@ -27,17 +27,16 @@ function invalid(action: Input['action'], message: string): never {
   throw new MapsError('invalid_input', message, { hint: `Для action="${action}" нужны поля: ${required}; допустимые дополнительные поля: ${actionFields[action].join(', ')}.` });
 }
 
-export const mapsLinkTool = defineTool('maps_link', 'links', (server, { module, port }) => {
-  server.registerTool(
-    'maps_link',
+export const mapsLinkTool = defineTool('maps_link', 'links', (tool, port) => {
+  tool.register(
     {
+      title: 'Ссылка на Яндекс Карты',
       description:
-        'Создаёт ссылку на Яндекс Карты, чтобы открыть место, поиск или маршрут. Ссылка может включать слой пробок и маршрут на общественном транспорте — этих режимов нет в инструменте route.',
-      inputSchema,
-      outputSchema: z.object({ url: z.string(), ...sourceFields }),
-      annotations: READ_ONLY,
+        'Ссылка, чтобы открыть место, поиск или маршрут в Яндекс Картах. В Картах доступны пробки и общественный транспорт — их нет в инструменте route. Пример: action «route», points [две точки], mode «transit».',
+      input: inputSchema,
+      output: z.object({ url: z.string() }),
     },
-    handle(module, async (input) => {
+    async (input) => {
       const { action } = input;
       for (const field of Object.keys(input) as (keyof Input)[]) {
         if (field !== 'action' && input[field] !== undefined && !(actionFields[action] as readonly string[]).includes(field)) {
@@ -57,6 +56,6 @@ export const mapsLinkTool = defineTool('maps_link', 'links', (server, { module, 
         url = port.route({ points: input.points, mode: input.mode ?? 'car' });
       }
       return { data: { url }, text: `Откройте в Яндекс Картах: ${url}` };
-    }),
+    },
   );
 });
