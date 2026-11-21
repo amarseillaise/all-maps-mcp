@@ -19,8 +19,16 @@ export type JsonRequest<T> = {
 };
 
 /** HTTP-клиент одного модуля. Все его ошибки подписаны именем модуля. */
+export type BytesRequest = {
+  /** Ожидаемый тип ответа, например image/png. На ошибку сервисы часто отвечают текстом с HTTP 200. */
+  contentType: string;
+  onError?: ErrorMapper;
+};
+
 export type Http = {
   json<T>(url: URL, request: JsonRequest<T>): Promise<T>;
+  /** GET двоичного ответа — например, картинки карты. */
+  bytes(url: URL, request: BytesRequest): Promise<Uint8Array>;
 };
 
 export type HttpOptions = {
@@ -40,9 +48,9 @@ export function createHttp(options: HttpOptions): Http {
   const throttle: Throttle = options.minIntervalMs ? createThrottle(options.minIntervalMs) : (task) => task();
   const fail = (info: ErrorInfo) => new MapsError(info.code, info.message, { module, hint: info.hint });
 
-  async function send(url: URL, request: JsonRequest<unknown>): Promise<Response> {
+  async function send(url: URL, request: { body?: unknown; accept: string }): Promise<Response> {
     const method = request.body === undefined ? 'GET' : 'POST';
-    const headers: Record<string, string> = { 'User-Agent': userAgent, Accept: 'application/json' };
+    const headers: Record<string, string> = { 'User-Agent': userAgent, Accept: request.accept };
     if (method === 'POST') headers['Content-Type'] = 'application/json';
     const started = Date.now();
     try {
@@ -66,7 +74,7 @@ export function createHttp(options: HttpOptions): Http {
   return {
     json: (url, request) =>
       throttle(async () => {
-        const response = await send(url, request);
+        const response = await send(url, { body: request.body, accept: 'application/json' });
         const text = await response.text();
         const body = parseJson(text);
         if (!response.ok) throw fail(request.onError?.(response.status, body ?? text) ?? errorForStatus(response.status));
@@ -82,6 +90,20 @@ export function createHttp(options: HttpOptions): Http {
           });
         }
         return parsed.data;
+      }),
+
+    bytes: (url, request) =>
+      throttle(async () => {
+        const response = await send(url, { accept: request.contentType });
+        if (!response.ok) {
+          const text = await response.text();
+          throw fail(request.onError?.(response.status, parseJson(text) ?? text) ?? errorForStatus(response.status));
+        }
+        const type = response.headers.get('content-type') ?? '';
+        if (!type.startsWith(request.contentType)) {
+          throw fail({ code: 'provider_unavailable', message: `сервис вернул ${type || 'ответ без типа'} вместо ${request.contentType}.` });
+        }
+        return new Uint8Array(await response.arrayBuffer());
       }),
   };
 }

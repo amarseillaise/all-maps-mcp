@@ -81,6 +81,28 @@ describe('createHttp', () => {
     expect(error.message).toContain('поле routes.0.distance');
   });
 
+  test('bytes: картинка приходит байтами, Accept — ожидаемый тип', async () => {
+    let seen: RequestInit | undefined;
+    const http = httpWith(async (_, init) => {
+      seen = init;
+      return new Response(new Uint8Array([137, 80, 78, 71]), { headers: { 'Content-Type': 'image/png' } });
+    });
+    expect(await http.bytes(url, { contentType: 'image/png' })).toEqual(new Uint8Array([137, 80, 78, 71]));
+    expect((seen?.headers as Record<string, string>).Accept).toBe('image/png');
+  });
+
+  test('bytes: текст вместо картинки — provider_unavailable, а не мусор агенту', async () => {
+    const http = httpWith(async () => new Response('Invalid api key', { headers: { 'Content-Type': 'application/octet-stream' } }));
+    const error = await caught(http.bytes(url, { contentType: 'image/png' }));
+    expect(error.code).toBe('provider_unavailable');
+    expect(error.message).toContain('вместо image/png');
+  });
+
+  test('bytes: 403 — auth', async () => {
+    const error = await caught(httpWith(async () => new Response('Invalid api key', { status: 403 })).bytes(url, { contentType: 'image/png' }));
+    expect(error.code).toBe('auth');
+  });
+
   test('ключ из параметров запроса не попадает в журнал', async () => {
     const lines: string[] = [];
     await httpWith(async () => Response.json({}), { log: (line) => lines.push(line) }).json(url, anything);
