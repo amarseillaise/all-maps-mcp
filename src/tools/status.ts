@@ -1,18 +1,22 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
+import type { QuotaStatus } from '../platform/quota.ts';
 import type { Report } from '../report.ts';
 
 const output = z.object({
   modules: z.array(z.object({ id: z.string(), enabled: z.boolean(), reason: z.string().optional() })),
   tools: z.array(z.object({ name: z.string(), available: z.boolean(), module: z.string().optional(), reason: z.string().optional() })),
   summary: z.string(),
+  quotas: z
+    .array(z.object({ module: z.string(), used: z.number(), budget: z.number(), left: z.number(), resets_at: z.string() }))
+    .describe('Суточные бюджеты запросов; исчерпанный модуль отвечает quota_exhausted до сброса'),
 });
 
 /**
  * maps_status есть всегда. Сводка о выключенном стоит прямо в описании: описание инструмента
  * видит любая модель, а instructions сервера показывают не все клиенты.
  */
-export function registerStatus(server: McpServer, report: Report): void {
+export function registerStatus(server: McpServer, report: Report, quotas: () => QuotaStatus[]): void {
   server.registerTool(
     'maps_status',
     {
@@ -21,6 +25,10 @@ export function registerStatus(server: McpServer, report: Report): void {
       outputSchema: output,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async () => ({ content: [{ type: 'text', text: report.summary }], structuredContent: report }),
+    async () => {
+      const current = quotas().map(({ resetsAt, ...quota }) => ({ ...quota, resets_at: resetsAt }));
+      const lines = current.map((q) => `${q.module}: осталось ${q.left} из ${q.budget} запросов до ${q.resets_at}`);
+      return { content: [{ type: 'text', text: [report.summary, ...lines].join('\n') }], structuredContent: { ...report, quotas: current } };
+    },
   );
 }

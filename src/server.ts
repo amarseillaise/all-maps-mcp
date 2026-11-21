@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
 import {
   type Bound,
@@ -9,6 +10,7 @@ import {
   settingFor,
 } from './modules.ts';
 import { createHttp, type Fetch } from './platform/http.ts';
+import { createQuota, type Quota, type QuotaStatus } from './platform/quota.ts';
 import { buildReport, type ModuleStatus, type Report, type ToolStatus } from './report.ts';
 import { registerStatus } from './tools/status.ts';
 import type { ToolDef } from './tools/tool.ts';
@@ -21,12 +23,16 @@ export type AppOptions = {
   tools: readonly ToolDef[];
   version: string;
   userAgent: string;
+  /** Папка состояния сервера: здесь лежит quota.json. */
+  stateDir: string;
   fetch?: Fetch;
   log?: (line: string) => void;
 };
 
 export type App = {
   report: Report;
+  /** Остаток суточных бюджетов — на момент вызова, а не запуска. */
+  quotas(): QuotaStatus[];
   /** Новый экземпляр MCP-сервера. Модули и их очереди запросов общие для всех экземпляров. */
   createServer(): McpServer;
 };
@@ -39,7 +45,8 @@ const INTRO = 'Карты по России: Яндекс Карты и OpenStre
  */
 export function createApp(options: AppOptions): App {
   const setting = (name: string) => options.env[name]?.trim() || undefined;
-  const started = startModules(options, setting);
+  const quotas: Quota[] = [];
+  const started = startModules(options, setting, quotas);
   const { capabilities, missing } = bindCapabilities(options, started, setting);
 
   const tools = options.tools.map((tool): ToolStatus => {
@@ -53,9 +60,10 @@ export function createApp(options: AppOptions): App {
 
   return {
     report,
+    quotas: () => quotas.map((quota) => quota.status()),
     createServer() {
       const server = new McpServer({ name: 'maps', version: options.version }, { instructions: `${INTRO} ${report.summary}` });
-      registerStatus(server, report);
+      registerStatus(server, report, () => quotas.map((quota) => quota.status()));
       for (const tool of options.tools) if (capabilities[tool.requires]) tool.register(server, capabilities);
       return server;
     },
@@ -64,7 +72,7 @@ export function createApp(options: AppOptions): App {
 
 type Started = { module: MapsModule; status: ModuleStatus; provided: Partial<Capabilities> };
 
-function startModules(options: AppOptions, setting: ModuleContext['setting']): Map<string, Started> {
+function startModules(options: AppOptions, setting: ModuleContext['setting'], quotas: Quota[]): Map<string, Started> {
   const ids = options.modules.map((m) => m.id);
   const disabled = (setting('MAPS_MCP_DISABLE') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   const unknown = disabled.filter((id) => !ids.includes(id));
@@ -79,6 +87,11 @@ function startModules(options: AppOptions, setting: ModuleContext['setting']): M
     const context: ModuleContext = {
       setting,
       http: (http) => createHttp({ module: module.id, userAgent: options.userAgent, fetch: options.fetch, log: options.log, ...http }),
+      quota: (budget) => {
+        const quota = createQuota({ file: join(options.stateDir, 'quota.json'), module: module.id, budget });
+        quotas.push(quota);
+        return quota;
+      },
     };
     const result = module.init(context);
     started.set(

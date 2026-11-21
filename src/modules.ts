@@ -2,7 +2,10 @@ import type { Geocoder } from './domain/geocoding.ts';
 import type { Links } from './domain/links.ts';
 import type { PlaceSearch } from './domain/places.ts';
 import type { Router } from './domain/routing.ts';
+import type { StaticMap } from './domain/static-map.ts';
+import type { Suggester } from './domain/suggest.ts';
 import type { Http, HttpOptions } from './platform/http.ts';
+import type { Quota } from './platform/quota.ts';
 
 /** Всё, что модули дают инструментам. Каждую возможность обслуживает ровно один модуль. */
 export type Capabilities = {
@@ -10,6 +13,8 @@ export type Capabilities = {
   places: PlaceSearch;
   router: Router;
   links: Links;
+  suggest: Suggester;
+  staticMap: StaticMap;
 };
 export type CapabilityId = keyof Capabilities;
 
@@ -19,6 +24,11 @@ export type ModuleContext = {
   setting(name: string): string | undefined;
   /** HTTP-клиент, подписанный именем модуля. */
   http(options?: Pick<HttpOptions, 'timeoutMs' | 'minIntervalMs'>): Http;
+  /**
+   * Суточный бюджет запросов модуля, общий для всех экземпляров сервера (хранится в файле).
+   * Нужен сервисам, которые блокируют ключ за превышение лимита.
+   */
+  quota(dailyBudget: number): Quota;
 };
 
 /** Модуль не поднялся и объясняет почему: «не задан YANDEX_GEOCODER_API_KEY». */

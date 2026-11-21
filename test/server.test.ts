@@ -98,6 +98,20 @@ describe('связывание модулей', () => {
 });
 
 describe('ответ инструмента', () => {
+  test('картинка уходит агенту отдельным блоком image/png', async () => {
+    const pictureTool = defineTool('picture', 'links', (tool) => {
+      tool.register({ title: 'Картинка', description: 'Картинка', input: z.object({}), output: z.object({}) }, async () => ({
+        data: {},
+        text: 'карта',
+        image: new Uint8Array([137, 80, 78, 71]),
+      }));
+    });
+    const client = await connect(testApp({ modules: [links('alpha')], tools: [pictureTool] }));
+    const result = await client.callTool({ name: 'picture', arguments: {} });
+    expect((result.content as { type: string }[]).map((block) => block.type)).toEqual(['text', 'image']);
+    expect((result.content as { type: string; data?: string; mimeType?: string }[])[1]).toEqual({ type: 'image', data: 'iVBORw==', mimeType: 'image/png' });
+  });
+
   test('MapsError превращается в ошибку, которую агент может прочитать', async () => {
     const client = await connect(testApp({ modules: [links('alpha')], tools: [linkTool] }));
     const result = await client.callTool({ name: 'make_link', arguments: { fail: true } });
@@ -108,6 +122,34 @@ describe('ответ инструмента', () => {
   test('maps_status возвращает отчёт целиком', async () => {
     const app = testApp({ modules: [links('alpha')], tools: [linkTool] });
     const result = await (await connect(app)).callTool({ name: 'maps_status', arguments: {} });
-    expect(result.structuredContent).toEqual(app.report);
+    expect(result.structuredContent).toEqual({ ...app.report, quotas: [] });
+  });
+
+  test('бюджет запросов: сверх бюджета — quota_exhausted, maps_status показывает остаток', async () => {
+    const counted = defineModule({
+      id: 'counted',
+      attribution: 'Данные counted',
+      provides: ['links'],
+      init: (context) => {
+        const quota = context.quota(2);
+        const point = () => {
+          quota.take();
+          return 'https://counted.test/point';
+        };
+        return { links: { point, search: point, route: point } };
+      },
+    });
+    const client = await connect(testApp({ modules: [counted], tools: [linkTool] }));
+    await client.callTool({ name: 'make_link', arguments: {} });
+    await client.callTool({ name: 'make_link', arguments: {} });
+    const third = await client.callTool({ name: 'make_link', arguments: {} });
+    expect(third.isError).toBe(true);
+    expect(textOf(third)).toContain('[quota_exhausted] counted: суточный бюджет 2 запросов исчерпан.');
+
+    const status = await client.callTool({ name: 'maps_status', arguments: {} });
+    expect((status.structuredContent as { quotas: unknown[] }).quotas).toEqual([
+      { module: 'counted', used: 2, budget: 2, left: 0, resets_at: expect.any(String) },
+    ]);
+    expect(textOf(status)).toContain('counted: осталось 0 из 2 запросов');
   });
 });
