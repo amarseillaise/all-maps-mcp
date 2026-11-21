@@ -1,0 +1,109 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://geocode-maps.yandex.ru/v1/?geocode=37.6116%2C55.7583&kind=house&format=json&lang=ru_RU&results=1"
+  },
+  "recordedAt": "2026-11-21T23:24:35.586Z",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "response": {
+      "GeoObjectCollection": {
+        "metaDataProperty": {
+          "GeocoderResponseMetaData": {
+            "Point": {
+              "pos": "37.6116 55.7583"
+            },
+            "boundedBy": {
+              "Envelope": {
+                "lowerCorner": "37.609101 55.755804",
+                "upperCorner": "37.614096 55.760798"
+              }
+            },
+            "request": "37.6116,55.7583",
+            "results": "1",
+            "found": "1"
+          }
+        },
+        "featureMember": [
+          {
+            "GeoObject": {
+              "metaDataProperty": {
+                "GeocoderMetaData": {
+                  "precision": "exact",
+                  "text": "Россия, Москва, Тверская улица, 7",
+                  "kind": "house",
+                  "Address": {
+                    "country_code": "RU",
+                    "formatted": "Россия, Москва, Тверская улица, 7",
+                    "postal_code": "125009",
+                    "Components": [
+                      {
+                        "kind": "country",
+                        "name": "Россия"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Центральный федеральный округ"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "locality",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "street",
+                        "name": "Тверская улица"
+                      },
+                      {
+                        "kind": "house",
+                        "name": "7"
+                      }
+                    ]
+                  },
+                  "AddressDetails": {
+                    "Country": {
+                      "AddressLine": "Россия, Москва, Тверская улица, 7",
+                      "CountryNameCode": "RU",
+                      "CountryName": "Россия",
+                      "AdministrativeArea": {
+                        "AdministrativeAreaName": "Москва",
+                        "Locality": {
+                          "LocalityName": "Москва",
+                          "Thoroughfare": {
+                            "ThoroughfareName": "Тверская улица",
+                            "Premise": {
+                              "PremiseNumber": "7",
+                              "PostalCode": {
+                                "PostalCodeNumber": "125009"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "name": "Тверская улица, 7",
+              "description": "Москва, Россия",
+              "boundedBy": {
+                "Envelope": {
+                  "lowerCorner": "37.607107 55.755657",
+                  "upperCorner": "37.615318 55.760287"
+                }
+              },
+              "uri": "ymapsbm1://geo?data=Cgg1NjcxODgxNhI60KDQvtGB0YHQuNGPLCDQnNC-0YHQutCy0LAsINCi0LLQtdGA0YHQutCw0Y8g0YPQu9C40YbQsCwgNyIKDeJxFkIVKghfQg,,",
+              "Point": {
+                "pos": "37.611212 55.757972"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

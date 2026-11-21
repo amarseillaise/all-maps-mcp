@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://static-maps.yandex.ru/v1?lang=ru_RU&size=9999%2C9999&ll=37.6208%2C55.7539&z=12"
+  },
+  "recordedAt": "2026-11-21T23:24:42.176Z",
+  "status": 400,
+  "contentType": "text/xml",
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<error><status>400</status><message>Wrong image size 9999, 9999. Size must be in range: 0 &lt; width &lt;= 650, 0 &lt; height &lt;= 450</message></error>\n"
+}

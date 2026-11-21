@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://geocode-maps.yandex.ru/v1/?geocode=zzzqqq+%D0%BD%D0%B5%D1%81%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B8%D0%B9+%D0%B0%D0%B4%D1%80%D0%B5%D1%81+999&format=json&lang=ru_RU&results=3"
+  },
+  "recordedAt": "2026-11-21T23:24:34.495Z",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "response": {
+      "GeoObjectCollection": {
+        "metaDataProperty": {
+          "GeocoderResponseMetaData": {
+            "request": "zzzqqq несуществующий адрес 999",
+            "results": "3",
+            "found": "0"
+          }
+        },
+        "featureMember": []
+      }
+    }
+  }
+}

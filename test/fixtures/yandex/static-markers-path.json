@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://static-maps.yandex.ru/v1?lang=ru_RU&size=450%2C300&theme=light&pt=37.6208%2C55.7539%2Cpm2rdm1%7E37.6377%2C55.8263%2Cpm2blm2&pl=c%3A1E6FD9E0%2Cw%3A5%2C37.6208%2C55.7539%2C37.601%2C55.7298%2C37.6377%2C55.8263"
+  },
+  "recordedAt": "2026-11-21T23:24:41.341Z",
+  "status": 200,
+  "contentType": "image/png",
+  "body": {
+    "file": "static-markers-path.png"
+  }
+}

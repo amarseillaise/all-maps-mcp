@@ -2,3 +2,7 @@ node_modules/
 .env
 *.log
 .DS_Store
+# Служебные файлы редакторов: .env.swp и подобные содержат ключи из .env
+*.swp
+*.swo
+*~

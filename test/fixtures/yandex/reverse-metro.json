@@ -1,0 +1,177 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://geocode-maps.yandex.ru/v1/?geocode=37.6116%2C55.7583&kind=metro&format=json&lang=ru_RU&results=2"
+  },
+  "recordedAt": "2026-11-21T23:24:36.681Z",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "response": {
+      "GeoObjectCollection": {
+        "metaDataProperty": {
+          "GeocoderResponseMetaData": {
+            "Point": {
+              "pos": "37.6116 55.7583"
+            },
+            "boundedBy": {
+              "Envelope": {
+                "lowerCorner": "37.361597 55.507499",
+                "upperCorner": "37.8616 56.007494"
+              }
+            },
+            "request": "37.6116,55.7583",
+            "results": "2",
+            "found": "2"
+          }
+        },
+        "featureMember": [
+          {
+            "GeoObject": {
+              "metaDataProperty": {
+                "GeocoderMetaData": {
+                  "precision": "other",
+                  "text": "Россия, Москва, Сокольническая линия, метро Охотный Ряд",
+                  "kind": "metro",
+                  "Address": {
+                    "country_code": "RU",
+                    "formatted": "Россия, Москва, Сокольническая линия, метро Охотный Ряд",
+                    "Components": [
+                      {
+                        "kind": "country",
+                        "name": "Россия"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Центральный федеральный округ"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "locality",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "route",
+                        "name": "Сокольническая линия"
+                      },
+                      {
+                        "kind": "metro",
+                        "name": "метро Охотный Ряд"
+                      }
+                    ]
+                  },
+                  "AddressDetails": {
+                    "Country": {
+                      "AddressLine": "Россия, Москва, Сокольническая линия, метро Охотный Ряд",
+                      "CountryNameCode": "RU",
+                      "CountryName": "Россия",
+                      "AdministrativeArea": {
+                        "AdministrativeAreaName": "Москва",
+                        "Locality": {
+                          "LocalityName": "Москва",
+                          "Thoroughfare": {
+                            "ThoroughfareName": "Сокольническая линия",
+                            "Premise": {
+                              "PremiseName": "метро Охотный Ряд"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "name": "метро Охотный Ряд",
+              "description": "Сокольническая линия, Москва, Россия",
+              "boundedBy": {
+                "Envelope": {
+                  "lowerCorner": "37.607556 55.752668",
+                  "upperCorner": "37.624013 55.761948"
+                }
+              },
+              "uri": "ymapsbm1://geo?data=CgkxMDAwNzkwNzYSZdCg0L7RgdGB0LjRjywg0JzQvtGB0LrQstCwLCDQodC-0LrQvtC70YzQvdC40YfQtdGB0LrQsNGPINC70LjQvdC40Y8sINC80LXRgtGA0L4g0J7RhdC-0YLQvdGL0Lkg0KDRj9C0IgoNkXYWQhV8B19C",
+              "Point": {
+                "pos": "37.615785 55.757308"
+              }
+            }
+          },
+          {
+            "GeoObject": {
+              "metaDataProperty": {
+                "GeocoderMetaData": {
+                  "precision": "other",
+                  "text": "Россия, Москва, Замоскворецкая линия, метро Театральная",
+                  "kind": "metro",
+                  "Address": {
+                    "country_code": "RU",
+                    "formatted": "Россия, Москва, Замоскворецкая линия, метро Театральная",
+                    "Components": [
+                      {
+                        "kind": "country",
+                        "name": "Россия"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Центральный федеральный округ"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "locality",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "route",
+                        "name": "Замоскворецкая линия"
+                      },
+                      {
+                        "kind": "metro",
+                        "name": "метро Театральная"
+                      }
+                    ]
+                  },
+                  "AddressDetails": {
+                    "Country": {
+                      "AddressLine": "Россия, Москва, Замоскворецкая линия, метро Театральная",
+                      "CountryNameCode": "RU",
+                      "CountryName": "Россия",
+                      "AdministrativeArea": {
+                        "AdministrativeAreaName": "Москва",
+                        "Locality": {
+                          "LocalityName": "Москва",
+                          "Thoroughfare": {
+                            "ThoroughfareName": "Замоскворецкая линия",
+                            "Premise": {
+                              "PremiseName": "метро Театральная"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "name": "метро Театральная",
+              "description": "Замоскворецкая линия, Москва, Россия",
+              "boundedBy": {
+                "Envelope": {
+                  "lowerCorner": "37.610709 55.753124",
+                  "upperCorner": "37.627166 55.762404"
+                }
+              },
+              "uri": "ymapsbm1://geo?data=CgkxMDAwNzkwODgSZtCg0L7RgdGB0LjRjywg0JzQvtGB0LrQstCwLCDQl9Cw0LzQvtGB0LrQstC-0YDQtdGG0LrQsNGPINC70LjQvdC40Y8sINC80LXRgtGA0L4g0KLQtdCw0YLRgNCw0LvRjNC90LDRjyIKDct5FkIV9AdfQg,,",
+              "Point": {
+                "pos": "37.618938 55.757764"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
