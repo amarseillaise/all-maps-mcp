@@ -26,6 +26,9 @@ function setup(overrides: { url?: string; response?: unknown } = {}) {
     setting: (name) => name === 'NOMINATIM_URL' ? overrides.url : undefined,
     // Без minIntervalMs: пауза в секунду между запросами — правило живого сервиса, тестам она не нужна.
     http: () => createHttp({ module: 'nominatim', userAgent: 'test', fetch }),
+    quota: () => {
+      throw new Error('модулю не нужен счётчик');
+    },
   };
   const module = nominatimModule.init(context);
   if ('disabled' in module) throw new Error(module.disabled);

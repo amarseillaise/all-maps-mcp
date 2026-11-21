@@ -25,8 +25,8 @@ export type ToolConfig<In extends Schema, Out extends Schema> = {
   output: Out;
 };
 
-/** Обработчик: типы аргументов — из input, типы данных — из output. */
-export type ToolRun<In extends Schema, Out extends Schema> = (args: z.output<In>) => Promise<{ data: z.input<Out>; text: string }>;
+/** Обработчик: типы аргументов — из input, типы данных — из output. image — PNG, уходит агенту отдельным блоком. */
+export type ToolRun<In extends Schema, Out extends Schema> = (args: z.output<In>) => Promise<{ data: z.input<Out>; text: string; image?: Uint8Array }>;
 
 export type ToolBuilder = {
   /** Модуль, который обслуживает инструмент. */
@@ -75,9 +75,12 @@ function registerTool<In extends Schema, Out extends Schema>(
     { title: config.title, description: config.description, inputSchema, outputSchema, annotations: READ_ONLY },
     async (args) => {
       try {
-        const { data, text } = await run(args as z.output<In>);
+        const { data, text, image } = await run(args as z.output<In>);
         return {
-          content: [{ type: 'text', text: `${text}\n\nИсточник: ${module.attribution}.` }],
+          content: [
+            { type: 'text', text: `${text}\n\nИсточник: ${module.attribution}.` },
+            ...(image ? [{ type: 'image' as const, data: Buffer.from(image).toString('base64'), mimeType: 'image/png' }] : []),
+          ],
           structuredContent: { ...data, source: module.id, attribution: module.attribution },
         };
       } catch (error) {
