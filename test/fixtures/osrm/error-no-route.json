@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://routing.openstreetmap.de/routed-car/route/v1/driving/30.3141,59.9386;26.9719,60.0464?overview=false&radiuses=1000%3B1000"
+  },
+  "recordedAt": "2026-11-21T18:27:02.541Z",
+  "status": 400,
+  "body": {
+    "message": "Impossible route between points",
+    "code": "NoRoute"
+  }
+}
