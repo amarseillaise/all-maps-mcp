@@ -18,9 +18,20 @@ export function budgetFrom(setting: ModuleContext['setting'], name: string, defa
 
 const errorBody = z.object({ message: z.string() });
 
-/** Ошибки HTTP API Яндекса: { statusCode, error, message } у геокодера и подсказок, текст у Static API. */
+/**
+ * Текст ошибки Яндекса. Форматы разные (проверено вживую): JSON { message } у геокодера,
+ * XML <error><message>…</message></error> у Static API на 400, голый текст у Static API на 403.
+ */
+function messageOf(body: unknown): string {
+  const json = errorBody.safeParse(body);
+  if (json.success) return json.data.message;
+  if (typeof body !== 'string') return '';
+  const xml = /<message>([\s\S]*?)<\/message>/.exec(body)?.[1];
+  return (xml ?? body).replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').trim();
+}
+
 export const yandexError: ErrorMapper = (status, body) => {
-  const message = errorBody.safeParse(body).data?.message ?? (typeof body === 'string' ? body.trim() : '');
+  const message = messageOf(body);
   if (status === 403) {
     return {
       code: 'auth',

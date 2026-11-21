@@ -17,7 +17,8 @@ const responseSchema = z.object({
         subtitle: z.object({ text: z.string() }).optional(),
         tags: z.array(z.string()).optional(),
         distance: z.object({ value: z.number() }).optional(),
-        address: z.object({ formatted_address: z.string() }).optional(),
+        // Компоненты обязательны: из них собирается полный адрес (formatted_address — без города).
+        address: z.object({ component: z.array(z.object({ name: z.string() })) }).optional(),
       }),
     )
     .optional(),
@@ -44,7 +45,9 @@ export function createYandexSuggest({ key, http, quota }: { key: string; http: H
         subtitle: item.subtitle?.text ?? null,
         tags: item.tags ?? [],
         distanceM: item.distance ? Math.round(item.distance.value) : null,
-        address: item.address?.formatted_address ?? null,
+        // «Россия, Москва, Оружейный переулок, 5», а не «Оружейный переулок, 5»: короткий адрес геокодер
+        // находит в трёх городах сразу (проверено вживую), полный — ровно один дом.
+        address: item.address ? item.address.component.map((part) => part.name).join(', ') : null,
       }));
     },
   };
