@@ -12,3 +12,12 @@ export function durationText(seconds: number): string {
   const remainder = minutes % 60;
   return remainder ? `${hours} ч ${remainder} мин` : `${hours} ч`;
 }
+
+/** Русское склонение после числа: 1 метка, 2 метки, 5 меток, 21 метка. */
+export function plural(count: number, [one, few, many]: [string, string, string]): string {
+  const tens = count % 100;
+  const units = count % 10;
+  if (tens >= 11 && tens <= 14) return many;
+  if (units === 1) return one;
+  return units >= 2 && units <= 4 ? few : many;
+}

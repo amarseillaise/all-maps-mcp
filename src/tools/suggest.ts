@@ -37,7 +37,7 @@ export const suggestTool = defineTool('suggest', 'suggest', (tool, suggester) =>
         address: item.address,
       }));
       const lines = results.length
-        ? results.map((item, index) => `${index + 1}. ${item.title} — ${item.subtitle ?? ''} (${item.address ?? ''})`)
+        ? results.map((item, index) => `${index + 1}. ${[item.title, item.subtitle].filter(Boolean).join(' — ')}${item.address ? ` (${item.address})` : ''}`)
         : ['Ничего не найдено. Уточните запрос или задайте область поиска.'];
       lines.push('Координат в подсказках нет; передайте address в geocode, чтобы получить координаты.');
       return { data: { results }, text: lines.join('\n') };

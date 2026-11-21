@@ -1,6 +1,7 @@
 import * as z from 'zod/v4';
 import { MapsError } from '../domain/errors.ts';
 import { MARKER_COLORS } from '../domain/static-map.ts';
+import { plural } from './format.ts';
 import { defineTool, pointSchema } from './tool.ts';
 
 export const staticMapTool = defineTool('static_map', 'staticMap', (tool, staticMap) => {
@@ -44,7 +45,7 @@ export const staticMapTool = defineTool('static_map', 'staticMap', (tool, static
       const markerCount = markers?.length ?? 0;
       return {
         data: { width, height, markers: markerCount, path_points: pathPoints },
-        text: `Карта ${width}×${height}: ${markerCount} ${markerCount === 1 ? 'метка' : markerCount >= 2 && markerCount <= 4 ? 'метки' : 'меток'}${pathPoints ? `, линия из ${pathPoints} точек` : ''}`,
+        text: `Карта ${width}×${height}: ${markerCount} ${plural(markerCount, ['метка', 'метки', 'меток'])}${pathPoints ? `, линия из ${pathPoints} ${plural(pathPoints, ['точки', 'точек', 'точек'])}` : ''}`,
         image,
       };
     },
