@@ -3,6 +3,7 @@
  * Запускать вручную: `bun run fixtures`. Запросы идут по одному с паузой в секунду:
  * так требуют правила Nominatim и FOSSGIS.
  */
+import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import pkg from '../package.json' with { type: 'json' };
@@ -29,7 +30,21 @@ const SNAP_M = 1_000;
 const valhallaPoint = (p: { lat: number; lon: number }) => ({ ...p, radius: 200, search_cutoff: SNAP_M });
 const osrmRadiuses = (count: number) => Array(count).fill(SNAP_M).join(';');
 
-type Fixture = { name: string; url: string; body?: unknown };
+/**
+ * key — имя переменной с ключом Яндекса: ключ подставляется в параметр apikey только в момент запроса,
+ * в файл запрос сохраняется без него. 'invalid' — заведомо неверный ключ, для записи ответа об ошибке.
+ * binary — ответ картинкой: сохраняется рядом файлом .png.
+ */
+type Fixture = { name: string; url: string; body?: unknown; key?: string; invalidKey?: boolean; binary?: boolean };
+
+// Ключи Яндекса нужны только для его записей; для OSM .env не обязателен.
+const envFile = join(import.meta.dir, '..', '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+const YANDEX_GEOCODER = 'https://geocode-maps.yandex.ru/v1/';
+const YANDEX_SUGGEST = 'https://suggest-maps.yandex.ru/v1/suggest';
+const YANDEX_STATIC = 'https://static-maps.yandex.ru/v1';
+const KAZAN = { lat: 55.7963, lon: 49.1088 };
+const TVERSKAYA_7 = { lat: 55.7583, lon: 37.6116 };
 
 const q = (params: Record<string, string | number>) =>
   new URLSearchParams(Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)]))).toString();
@@ -74,6 +89,26 @@ const FIXTURES: Fixture[] = [
   { name: 'osrm/route-foot-3-points', url: `${OSRM}/routed-foot/route/v1/driving/${ll(RED_SQUARE, GORKY_PARK, VDNH)}?${q({ overview: 'full', geometries: 'geojson', steps: 'false', radiuses: osrmRadiuses(3) })}` },
   { name: 'osrm/table-car', url: `${OSRM}/routed-car/table/v1/driving/${ll(RED_SQUARE, GORKY_PARK, VDNH, GORKY_PARK)}?${q({ sources: '0;1', destinations: '2;3', annotations: 'distance,duration', radiuses: osrmRadiuses(4) })}` },
   { name: 'osrm/error-no-route', url: `${OSRM}/routed-car/route/v1/driving/${ll(SAINT_PETERSBURG, GOGLAND)}?${q({ overview: 'false', radiuses: osrmRadiuses(2) })}` },
+  // Яндекс Геокодер
+  { name: 'yandex/geocode-address', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: 'Москва, Тверская улица, 7', format: 'json', lang: 'ru_RU', results: 3 })}` },
+  { name: 'yandex/geocode-strict-area', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: 'улица Баумана 1', format: 'json', lang: 'ru_RU', results: 3, bbox: `${KAZAN.lon - 0.3},${KAZAN.lat - 0.2}~${KAZAN.lon + 0.3},${KAZAN.lat + 0.2}`, rspn: 1 })}` },
+  { name: 'yandex/geocode-nothing', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: 'zzzqqq несуществующий адрес 999', format: 'json', lang: 'ru_RU', results: 3 })}` },
+  { name: 'yandex/reverse-house', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, kind: 'house', format: 'json', lang: 'ru_RU', results: 1 })}` },
+  { name: 'yandex/reverse-metro', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, kind: 'metro', format: 'json', lang: 'ru_RU', results: 2 })}` },
+  { name: 'yandex/geocode-invalid-key', invalidKey: true, url: `${YANDEX_GEOCODER}?${q({ geocode: 'Москва', format: 'json' })}` },
+  // Яндекс Геосаджест
+  { name: 'yandex/suggest-organization', key: 'YANDEX_SUGGEST_API_KEY', url: `${YANDEX_SUGGEST}?${q({ text: 'вкусвилл тверская', lang: 'ru', results: 5, print_address: 1, ll: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, spn: '0.1,0.06' })}` },
+  { name: 'yandex/suggest-nothing', key: 'YANDEX_SUGGEST_API_KEY', url: `${YANDEX_SUGGEST}?${q({ text: 'zzzqqqwww', lang: 'ru', results: 5, print_address: 1 })}` },
+  // Яндекс Static API
+  {
+    name: 'yandex/static-markers-path',
+    key: 'YANDEX_STATIC_API_KEY',
+    binary: true,
+    url: `${YANDEX_STATIC}?${q({ lang: 'ru_RU', size: '450,300', theme: 'light', pt: `${RED_SQUARE.lon},${RED_SQUARE.lat},pm2rdm1~${VDNH.lon},${VDNH.lat},pm2blm2`, pl: `c:1E6FD9E0,w:5,${RED_SQUARE.lon},${RED_SQUARE.lat},${GORKY_PARK.lon},${GORKY_PARK.lat},${VDNH.lon},${VDNH.lat}` })}`,
+  },
+  { name: 'yandex/static-bad-request', key: 'YANDEX_STATIC_API_KEY', binary: true, url: `${YANDEX_STATIC}?${q({ lang: 'ru_RU', size: '9999,9999', ll: `${RED_SQUARE.lon},${RED_SQUARE.lat}`, z: 12 })}` },
+  { name: 'yandex/static-invalid-key', invalidKey: true, binary: true, url: `${YANDEX_STATIC}?${q({ ll: `${RED_SQUARE.lon},${RED_SQUARE.lat}`, z: 12, size: '100,100' })}` },
+
   { name: 'osrm/error-far-from-roads', url: `${OSRM}/routed-car/route/v1/driving/${ll(RED_SQUARE, RYBINSK_RESERVOIR)}?${q({ overview: 'false', radiuses: osrmRadiuses(2) })}` },
 ];
 
@@ -85,21 +120,32 @@ for (const fixture of FIXTURES.filter((f) => !only || f.name.startsWith(only))) 
   last = Date.now();
 
   const method = fixture.body === undefined ? 'GET' : 'POST';
-  const response = await fetch(fixture.url, {
+  const secret = fixture.invalidKey ? '00000000-0000-0000-0000-000000000000' : fixture.key ? process.env[fixture.key] : undefined;
+  if (fixture.key && !secret) throw new Error(`${fixture.name}: не задан ${fixture.key}`);
+  const target = new URL(fixture.url);
+  if (secret) target.searchParams.set('apikey', secret);
+  const response = await fetch(target, {
     method,
     headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...(fixture.body ? { 'Content-Type': 'application/json' } : {}) },
     body: fixture.body === undefined ? undefined : JSON.stringify(fixture.body),
   });
-  const text = await response.text();
-  let body: unknown;
-  try {
-    body = JSON.parse(text);
-  } catch {
-    body = text;
-  }
   const file = join(ROOT, `${fixture.name}.json`);
   await mkdir(dirname(file), { recursive: true });
-  const record = { request: { method, url: fixture.url, body: fixture.body }, recordedAt: new Date().toISOString(), status: response.status, body };
+  const contentType = response.headers.get('content-type') ?? '';
+  let body: unknown;
+  if (fixture.binary && contentType.startsWith('image/')) {
+    await Bun.write(file.replace(/\.json$/, '.png'), await response.arrayBuffer());
+    body = { file: `${fixture.name.split('/').at(-1)}.png` };
+  } else {
+    // Ключ не должен попасть в файл, даже если сервис вернёт его в тексте ошибки.
+    const text = secret ? (await response.text()).replaceAll(secret, '***') : await response.text();
+    try {
+      body = JSON.parse(text);
+    } catch {
+      body = text;
+    }
+  }
+  const record = { request: { method, url: fixture.url, body: fixture.body }, recordedAt: new Date().toISOString(), status: response.status, contentType, body };
   await Bun.write(file, `${JSON.stringify(record, null, 2)}\n`);
   console.log(`${response.status} ${fixture.name}`);
 }
