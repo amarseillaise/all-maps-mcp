@@ -12,6 +12,8 @@ import { mapsLinkTool } from './tools/maps-link.ts';
 import { reverseGeocodeTool } from './tools/reverse-geocode.ts';
 import { routeTool } from './tools/route.ts';
 import { searchPlacesTool } from './tools/search-places.ts';
+import { staticMapTool } from './tools/static-map.ts';
+import { suggestTool } from './tools/suggest.ts';
 import type { ToolDef } from './tools/tool.ts';
 
 /**
@@ -29,4 +31,13 @@ export const MODULES: readonly MapsModule[] = [
 ];
 
 /** Порядок здесь — порядок инструментов в tools/list: от адреса к маршруту. */
-export const TOOLS: readonly ToolDef[] = [geocodeTool, reverseGeocodeTool, searchPlacesTool, routeTool, distanceMatrixTool, mapsLinkTool];
+export const TOOLS: readonly ToolDef[] = [
+  suggestTool,
+  geocodeTool,
+  reverseGeocodeTool,
+  searchPlacesTool,
+  routeTool,
+  distanceMatrixTool,
+  mapsLinkTool,
+  staticMapTool,
+];
