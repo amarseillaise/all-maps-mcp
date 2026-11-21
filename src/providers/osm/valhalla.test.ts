@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { createHttp, type Fetch } from '../../platform/http.ts';
-import { MapsError } from '../../domain/errors.ts';
 import { createValhalla, valhallaModule } from './valhalla.ts';
 import routeCar from '../../../test/fixtures/valhalla/route-car-steps.json';
 import routeWalk from '../../../test/fixtures/valhalla/route-walk-3-points.json';
