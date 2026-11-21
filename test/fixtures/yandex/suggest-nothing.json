@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://suggest-maps.yandex.ru/v1/suggest?text=zzzqqqwww&lang=ru&results=5&print_address=1"
+  },
+  "recordedAt": "2026-11-21T23:24:40.052Z",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "suggest_reqid": "1795303479947513-3031584010-suggest-maps-yp-35"
+  }
+}

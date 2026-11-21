@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://static-maps.yandex.ru/v1?ll=37.6208%2C55.7539&z=12&size=100%2C100"
+  },
+  "recordedAt": "2026-11-21T23:24:43.274Z",
+  "status": 403,
+  "contentType": "application/octet-stream",
+  "body": "Invalid api key\n"
+}

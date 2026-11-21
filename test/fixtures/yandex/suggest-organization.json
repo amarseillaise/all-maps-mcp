@@ -1,0 +1,275 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://suggest-maps.yandex.ru/v1/suggest?text=%D0%B2%D0%BA%D1%83%D1%81%D0%B2%D0%B8%D0%BB%D0%BB+%D1%82%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F&lang=ru&results=5&print_address=1&ll=37.6116%2C55.7583&spn=0.1%2C0.06"
+  },
+  "recordedAt": "2026-11-21T23:24:39.120Z",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "suggest_reqid": "1795303478986602-3402622129-suggest-maps-yp-10",
+    "results": [
+      {
+        "title": {
+          "text": "ВкусВилл",
+          "hl": [
+            {
+              "begin": 0,
+              "end": 8
+            }
+          ]
+        },
+        "subtitle": {
+          "text": "Супермаркет · Оружейный переулок, 5"
+        },
+        "tags": [
+          "business",
+          "supermarket"
+        ],
+        "distance": {
+          "value": 1677.127801,
+          "text": "1.68 км"
+        },
+        "address": {
+          "formatted_address": "Оружейный переулок, 5",
+          "component": [
+            {
+              "name": "Россия",
+              "kind": [
+                "COUNTRY"
+              ]
+            },
+            {
+              "name": "Москва",
+              "kind": [
+                "LOCALITY"
+              ]
+            },
+            {
+              "name": "Оружейный переулок",
+              "kind": [
+                "STREET"
+              ]
+            },
+            {
+              "name": "5",
+              "kind": [
+                "HOUSE"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "title": {
+          "text": "ВкусВилл",
+          "hl": [
+            {
+              "begin": 0,
+              "end": 8
+            }
+          ]
+        },
+        "subtitle": {
+          "text": "Супермаркет · Большая Бронная улица, 17"
+        },
+        "tags": [
+          "business",
+          "supermarket"
+        ],
+        "distance": {
+          "value": 865.1335872,
+          "text": "865.13 м"
+        },
+        "address": {
+          "formatted_address": "Большая Бронная улица, 17",
+          "component": [
+            {
+              "name": "Россия",
+              "kind": [
+                "COUNTRY"
+              ]
+            },
+            {
+              "name": "Москва",
+              "kind": [
+                "LOCALITY"
+              ]
+            },
+            {
+              "name": "Большая Бронная улица",
+              "kind": [
+                "STREET"
+              ]
+            },
+            {
+              "name": "17",
+              "kind": [
+                "HOUSE"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "title": {
+          "text": "ВкусВилл",
+          "hl": [
+            {
+              "begin": 0,
+              "end": 8
+            }
+          ]
+        },
+        "subtitle": {
+          "text": "Супермаркет · Малый Палашёвский переулок, 6"
+        },
+        "tags": [
+          "business",
+          "supermarket"
+        ],
+        "distance": {
+          "value": 949.8285183,
+          "text": "949.83 м"
+        },
+        "address": {
+          "formatted_address": "Малый Палашёвский переулок, 6",
+          "component": [
+            {
+              "name": "Россия",
+              "kind": [
+                "COUNTRY"
+              ]
+            },
+            {
+              "name": "Москва",
+              "kind": [
+                "LOCALITY"
+              ]
+            },
+            {
+              "name": "Малый Палашёвский переулок",
+              "kind": [
+                "STREET"
+              ]
+            },
+            {
+              "name": "6",
+              "kind": [
+                "HOUSE"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "title": {
+          "text": "ВкусВилл",
+          "hl": [
+            {
+              "begin": 0,
+              "end": 8
+            }
+          ]
+        },
+        "subtitle": {
+          "text": "Супермаркет · 3-я Тверская-Ямская улица, 44",
+          "hl": [
+            {
+              "begin": 18,
+              "end": 26
+            }
+          ]
+        },
+        "tags": [
+          "business",
+          "supermarket"
+        ],
+        "distance": {
+          "value": 2182.441964,
+          "text": "2.18 км"
+        },
+        "address": {
+          "formatted_address": "3-я Тверская-Ямская улица, 44",
+          "component": [
+            {
+              "name": "Россия",
+              "kind": [
+                "COUNTRY"
+              ]
+            },
+            {
+              "name": "Москва",
+              "kind": [
+                "LOCALITY"
+              ]
+            },
+            {
+              "name": "3-я Тверская-Ямская улица",
+              "kind": [
+                "STREET"
+              ]
+            },
+            {
+              "name": "44",
+              "kind": [
+                "HOUSE"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "title": {
+          "text": "ВкусВилл",
+          "hl": [
+            {
+              "begin": 0,
+              "end": 8
+            }
+          ]
+        },
+        "subtitle": {
+          "text": "Супермаркет · улица Петровка, 24с2"
+        },
+        "tags": [
+          "business",
+          "supermarket"
+        ],
+        "distance": {
+          "value": 835.015374,
+          "text": "835.02 м"
+        },
+        "address": {
+          "formatted_address": "улица Петровка, 24с2",
+          "component": [
+            {
+              "name": "Россия",
+              "kind": [
+                "COUNTRY"
+              ]
+            },
+            {
+              "name": "Москва",
+              "kind": [
+                "LOCALITY"
+              ]
+            },
+            {
+              "name": "улица Петровка",
+              "kind": [
+                "STREET"
+              ]
+            },
+            {
+              "name": "24с2",
+              "kind": [
+                "HOUSE"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://geocode-maps.yandex.ru/v1/?geocode=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&format=json"
+  },
+  "recordedAt": "2026-11-21T23:24:37.769Z",
+  "status": 403,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "statusCode": 403,
+    "error": "Forbidden",
+    "message": "Invalid api key"
+  }
+}
