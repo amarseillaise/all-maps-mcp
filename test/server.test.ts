@@ -3,7 +3,7 @@ import * as z from 'zod/v4';
 import { MapsError } from '../src/domain/errors.ts';
 import type { Links } from '../src/domain/links.ts';
 import { defineModule } from '../src/modules.ts';
-import { defineTool, handle, READ_ONLY, sourceFields } from '../src/tools/tool.ts';
+import { defineTool } from '../src/tools/tool.ts';
 import { connect, testApp, textOf } from './helpers.ts';
 
 /** Ссылочный порт, который называет свой модуль, — чтобы видеть, кто ответил. */
@@ -26,19 +26,13 @@ function links(id: string, options: { key?: string } = {}) {
   });
 }
 
-const linkTool = defineTool('make_link', 'links', (server, { module, port }) => {
-  server.registerTool(
-    'make_link',
-    {
-      description: 'Ссылка на точку',
-      inputSchema: z.object({ fail: z.boolean().default(false) }),
-      outputSchema: z.object({ url: z.string(), ...sourceFields }),
-      annotations: READ_ONLY,
-    },
-    handle(module, async ({ fail }) => {
+const linkTool = defineTool('make_link', 'links', (tool, port) => {
+  tool.register(
+    { title: 'Ссылка', description: 'Ссылка на точку', input: z.object({ fail: z.boolean().default(false) }), output: z.object({ url: z.string() }) },
+    async ({ fail }) => {
       const url = fail ? port.search({ text: 'x', traffic: false }) : port.point({ point: { lat: 0, lon: 0 }, zoom: 1, traffic: false });
       return { data: { url }, text: url };
-    }),
+    },
   );
 });
 
