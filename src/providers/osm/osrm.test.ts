@@ -5,6 +5,7 @@ import routeCar from '../../../test/fixtures/osrm/route-car-steps.json';
 import routeFoot from '../../../test/fixtures/osrm/route-foot-3-points.json';
 import table from '../../../test/fixtures/osrm/table-car.json';
 import far from '../../../test/fixtures/osrm/error-far-from-roads.json';
+import noRoute from '../../../test/fixtures/osrm/error-no-route.json';
 
 const start = { lat: 55.7539, lon: 37.6208 };
 const finish = { lat: 55.8263, lon: 37.6377 };
@@ -54,6 +55,15 @@ describe('osrm', () => {
   it('преобразует NoSegment в ошибку с нумерацией точки от единицы', async () => {
     const test = fixtureHttp(far);
     await expect(test.router.route({ points: [start, finish], mode: 'car', steps: false })).rejects.toMatchObject({ code: 'no_route', message: 'точка 2 дальше 1 км от дорог.', module: 'osrm' });
+  });
+
+  it('NoRoute (остров без моста) — no_route', async () => {
+    const test = fixtureHttp(noRoute);
+    await expect(test.router.route({ points: [start, finish], mode: 'car', steps: false })).rejects.toMatchObject({
+      code: 'no_route',
+      message: 'маршрут между точками не найден.',
+      module: 'osrm',
+    });
   });
 
   it('в ошибке матрицы точка названа как «откуда» или «куда»', async () => {

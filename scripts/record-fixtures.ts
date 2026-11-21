@@ -20,7 +20,9 @@ const VDNH = { lat: 55.8263, lon: 37.6377 };
 const GORKY_PARK = { lat: 55.7298, lon: 37.601 };
 const VLADIVOSTOK = { lat: 43.1155, lon: 131.8855 };
 const BARENTS_SEA = { lat: 72.0, lon: 40.0 };
-const RYBINSK_RESERVOIR = { lat: 58.45, lon: 38.35 }; // середина водохранилища: до дорог больше километра
+const RYBINSK_RESERVOIR = { lat: 58.45, lon: 38.35 };
+const SAINT_PETERSBURG = { lat: 59.9386, lon: 30.3141 };
+const GOGLAND = { lat: 60.0464, lon: 26.9719 }; // остров с дорогами, но без моста: автомобилем не доехать // середина водохранилища: до дорог больше километра
 
 // Привязка точки к дороге: не дальше 1 км (DESIGN.md, 4.5). Valhalla: radius — мягкий, search_cutoff — жёсткий предел.
 const SNAP_M = 1_000;
@@ -71,6 +73,7 @@ const FIXTURES: Fixture[] = [
   { name: 'osrm/route-car-steps', url: `${OSRM}/routed-car/route/v1/driving/${ll(RED_SQUARE, VDNH)}?${q({ overview: 'full', geometries: 'geojson', steps: 'true', radiuses: osrmRadiuses(2) })}` },
   { name: 'osrm/route-foot-3-points', url: `${OSRM}/routed-foot/route/v1/driving/${ll(RED_SQUARE, GORKY_PARK, VDNH)}?${q({ overview: 'full', geometries: 'geojson', steps: 'false', radiuses: osrmRadiuses(3) })}` },
   { name: 'osrm/table-car', url: `${OSRM}/routed-car/table/v1/driving/${ll(RED_SQUARE, GORKY_PARK, VDNH, GORKY_PARK)}?${q({ sources: '0;1', destinations: '2;3', annotations: 'distance,duration', radiuses: osrmRadiuses(4) })}` },
+  { name: 'osrm/error-no-route', url: `${OSRM}/routed-car/route/v1/driving/${ll(SAINT_PETERSBURG, GOGLAND)}?${q({ overview: 'false', radiuses: osrmRadiuses(2) })}` },
   { name: 'osrm/error-far-from-roads', url: `${OSRM}/routed-car/route/v1/driving/${ll(RED_SQUARE, RYBINSK_RESERVOIR)}?${q({ overview: 'false', radiuses: osrmRadiuses(2) })}` },
 ];
 
