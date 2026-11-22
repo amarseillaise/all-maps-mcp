@@ -1,23 +1,23 @@
 import type { SearchArea } from './geocoding.ts';
 
-/** Типы подсказок Геосаджеста: biz — организации, geo — все географические объекты. */
+/** Yandex Geosuggest hint types: biz — organizations, geo — all geographic objects. */
 export const SUGGEST_TYPES = ['biz', 'geo', 'house', 'street', 'metro', 'district', 'locality'] as const;
 export type SuggestType = (typeof SUGGEST_TYPES)[number];
 
 export type Suggestion = {
   title: string;
   subtitle: string | null;
-  /** Вид объекта: business, house, street, а у организаций ещё род деятельности: cafe, drugstores. */
+  /** Object kind: business, house, street; organizations also have an activity type: cafe, drugstores. */
   tags: string[];
-  /** От центра области поиска; null — сервис не посчитал. */
+  /** Distance from the center of the search area; null — the service did not calculate it. */
   distanceM: number | null;
-  /** Полный адрес: «Россия, Москва, Оружейный переулок, 5». Его агент передаёт в geocode за координатами. */
+  /** Full address, e.g. "Russia, Moscow, Oruzheyny Lane, 5". The agent passes it to geocode to get coordinates. */
   address: string | null;
 };
 
 export type SuggestQuery = { text: string; area?: SearchArea; types?: SuggestType[]; limit: number };
 
-/** Порт: подсказки по неполному или неточному вводу. Координат не даёт. */
+/** Port: suggestions for incomplete or inexact input. Does not return coordinates. */
 export type Suggester = {
   suggest(query: SuggestQuery): Promise<Suggestion[]>;
 };

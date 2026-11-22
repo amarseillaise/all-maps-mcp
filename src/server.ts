@@ -23,7 +23,7 @@ export type AppOptions = {
   tools: readonly ToolDef[];
   version: string;
   userAgent: string;
-  /** Папка состояния сервера: здесь лежит quota.json. */
+  /** Server state folder: quota.json lives here. */
   stateDir: string;
   fetch?: Fetch;
   log?: (line: string) => void;
@@ -31,17 +31,17 @@ export type AppOptions = {
 
 export type App = {
   report: Report;
-  /** Остаток суточных бюджетов — на момент вызова, а не запуска. */
+  /** Remaining daily budgets, as of the call rather than the startup. */
   quotas(): QuotaStatus[];
-  /** Новый экземпляр MCP-сервера. Модули и их очереди запросов общие для всех экземпляров. */
+  /** A new MCP server instance. Modules and their request queues are shared by all instances. */
   createServer(): McpServer;
 };
 
 const INTRO = 'Карты по России: Яндекс Карты и OpenStreetMap. Координаты — объект { lat, lon }.';
 
 /**
- * Поднимает модули, связывает возможности с модулями и решает, какие инструменты доступны.
- * Ошибка в настройках (опечатка в имени модуля) — исключение: сервер не должен стартовать молча не таким.
+ * Starts the modules, binds capabilities to modules, and decides which tools are available.
+ * A configuration error (e.g. a typo in a module name) throws: the server must not start silently misconfigured.
  */
 export function createApp(options: AppOptions): App {
   const setting = (name: string) => options.env[name]?.trim() || undefined;
@@ -53,7 +53,7 @@ export function createApp(options: AppOptions): App {
     const capability = capabilities[tool.requires];
     return capability
       ? { name: tool.name, available: true, module: capability.module.id }
-      : // bindCapabilities проставляет причину для каждой возможности, которую не связал.
+      : // bindCapabilities sets a reason for each capability it did not bind.
         { name: tool.name, available: false, reason: missing.get(tool.requires) as string };
   });
   const report = buildReport([...started.values()].map((m) => m.status), tools);
@@ -105,9 +105,9 @@ function startModules(options: AppOptions, setting: ModuleContext['setting'], qu
 }
 
 /**
- * Каждую возможность обслуживает ровно один модуль. Если её умеют несколько модулей,
- * модуль выбирается настройкой MAPS_MCP_<ВОЗМОЖНОСТЬ>. Выбранный модуль выключен — возможности нет:
- * подмены другим модулем не бывает.
+ * Each capability is served by exactly one module. If several modules support it,
+ * the module is picked by the MAPS_MCP_<CAPABILITY> setting. If the chosen module is disabled, the capability is absent:
+ * it is never replaced by another module.
  */
 function bindCapabilities(options: AppOptions, started: Map<string, Started>, setting: ModuleContext['setting']) {
   const capabilities: BoundCapabilities = {};
@@ -150,6 +150,6 @@ function portOf<C extends CapabilityId>(entry: Started, capability: C): Capabili
 }
 
 function assign<C extends CapabilityId>(target: BoundCapabilities, capability: C, value: Bound<Capabilities[C]>): void {
-  // TypeScript не связывает обобщённый ключ с типом значения при записи; соответствие гарантирует сигнатура.
+  // TypeScript does not link the generic key to the value type on write; the signature guarantees the match.
   (target as Record<CapabilityId, unknown>)[capability] = value;
 }

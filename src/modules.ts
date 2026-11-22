@@ -7,7 +7,7 @@ import type { Suggester } from './domain/suggest.ts';
 import type { Http, HttpOptions } from './platform/http.ts';
 import type { Quota } from './platform/quota.ts';
 
-/** Всё, что модули дают инструментам. Каждую возможность обслуживает ровно один модуль. */
+/** Everything modules provide to tools. Each capability is served by exactly one module. */
 export type Capabilities = {
   geocoder: Geocoder;
   places: PlaceSearch;
@@ -18,40 +18,40 @@ export type Capabilities = {
 };
 export type CapabilityId = keyof Capabilities;
 
-/** Что модуль получает при запуске. */
+/** What a module receives at startup. */
 export type ModuleContext = {
-  /** Значение настройки из окружения; пустая строка считается отсутствием. */
+  /** Setting value from the environment; an empty string counts as missing. */
   setting(name: string): string | undefined;
-  /** HTTP-клиент, подписанный именем модуля. */
+  /** HTTP client tagged with the module name. */
   http(options?: Pick<HttpOptions, 'timeoutMs' | 'minIntervalMs'>): Http;
   /**
-   * Суточный бюджет запросов модуля, общий для всех экземпляров сервера (хранится в файле).
-   * Нужен сервисам, которые блокируют ключ за превышение лимита.
+   * Daily request budget of the module, shared by all server instances (kept in a file).
+   * Needed for services that block the key for exceeding the limit.
    */
   quota(dailyBudget: number): Quota;
 };
 
-/** Модуль не поднялся и объясняет почему: «не задан YANDEX_GEOCODER_API_KEY». */
+/** The module failed to start and says why: "YANDEX_GEOCODER_API_KEY is not set". */
 export type Disabled = { disabled: string };
 
 export type ModuleInfo = {
   id: string;
-  /** Подпись источника данных в ответах инструментов. */
+  /** Attribution of the data source in tool responses. */
   attribution: string;
 };
 
-/** Модуль — один внешний сервис. */
+/** A module is one external service. */
 export type MapsModule = ModuleInfo & {
-  /** Объявлено заранее: отчёт знает, что теряется, даже если модуль не поднялся. */
+  /** Declared up front: the report knows what is lost even if the module fails to start. */
   provides: readonly CapabilityId[];
   init(context: ModuleContext): Partial<Capabilities> | Disabled;
 };
 
-/** Возможность вместе с модулем, который её обслуживает. */
+/** A capability together with the module that serves it. */
 export type Bound<T> = { module: ModuleInfo; port: T };
 export type BoundCapabilities = { [C in CapabilityId]?: Bound<Capabilities[C]> };
 
-/** Объявляет модуль. TypeScript проверяет, что init отдаёт всё, что обещано в provides. */
+/** Declares a module. TypeScript checks that init returns everything promised in provides. */
 export function defineModule<P extends CapabilityId>(module: ModuleInfo & {
   provides: readonly P[];
   init(context: ModuleContext): Pick<Capabilities, P> | Disabled;
@@ -59,5 +59,5 @@ export function defineModule<P extends CapabilityId>(module: ModuleInfo & {
   return module;
 }
 
-/** Имя настройки, которой выбирается модуль для возможности: geocoder → MAPS_MCP_GEOCODER. */
+/** Name of the setting that picks the module for a capability: geocoder → MAPS_MCP_GEOCODER. */
 export const settingFor = (capability: CapabilityId) => `MAPS_MCP_${capability.toUpperCase()}`;

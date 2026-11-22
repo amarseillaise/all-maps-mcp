@@ -13,7 +13,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-// 2026-11-21 12:00 по Москве.
+// 2026-11-21 12:00 Moscow time.
 const noon = Date.parse('2026-11-21T09:00:00Z');
 
 test('списывает запросы и не пускает сверх бюджета', () => {
@@ -37,10 +37,10 @@ test('исчерпанный бюджет — quota_exhausted с времене�
 });
 
 test('новые сутки начинаются в полночь по Москве, а не по UTC', () => {
-  let at = Date.parse('2026-11-21T20:59:00Z'); // 23:59 по Москве
+  let at = Date.parse('2026-11-21T20:59:00Z'); // 23:59 Moscow time
   const quota = createQuota({ file, module: 'm', budget: 1, now: () => at });
   quota.take();
-  at = Date.parse('2026-11-21T21:01:00Z'); // 00:01 по Москве — новые сутки
+  at = Date.parse('2026-11-21T21:01:00Z'); // 00:01 Moscow time — a new day
   expect(() => quota.take()).not.toThrow();
 });
 

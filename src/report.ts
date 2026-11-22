@@ -2,7 +2,7 @@ export type ModuleStatus = { id: string; enabled: true } | { id: string; enabled
 
 export type ToolStatus = { name: string; available: true; module: string } | { name: string; available: false; reason: string };
 
-/** Что работает и что потеряно. Уходит агенту в maps_status и instructions, человеку — в stderr. */
+/** What works and what is lost. Goes to the agent in maps_status and instructions; to a human, in stderr. */
 export type Report = { modules: ModuleStatus[]; tools: ToolStatus[]; summary: string };
 
 export function buildReport(modules: ModuleStatus[], tools: ToolStatus[]): Report {
@@ -24,7 +24,7 @@ function summarize(modules: ModuleStatus[], tools: ToolStatus[]): string {
     .join(' ');
 }
 
-/** Отчёт построчно — для stderr при запуске и для `bun run check`. */
+/** The report line by line: for stderr at startup and for `bun run check`. */
 export function reportLines(report: Report): string[] {
   return [
     ...report.modules.map((m) => (m.enabled ? `модуль ${m.id}: включён` : `модуль ${m.id}: ВЫКЛЮЧЕН — ${m.reason}`)),

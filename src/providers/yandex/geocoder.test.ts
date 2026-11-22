@@ -20,7 +20,7 @@ describe('yandex_geocoder', () => {
       address: 'Россия, Москва, Тверская улица, 7',
       kind: 'house',
       precision: 'exact',
-      point: { lat: 55.757972, lon: 37.611212 }, // в ответе «долгота широта»
+      point: { lat: 55.757972, lon: 37.611212 }, // the response has "longitude latitude"
     });
     expect(first?.mapsUrl).toContain('pt=37.611212,55.757972');
     expect(quota.taken).toBe(1);

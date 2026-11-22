@@ -24,7 +24,7 @@ function setup(overrides: { url?: string; response?: unknown } = {}) {
   };
   const context: ModuleContext = {
     setting: (name) => name === 'NOMINATIM_URL' ? overrides.url : undefined,
-    // Без minIntervalMs: пауза в секунду между запросами — правило живого сервиса, тестам она не нужна.
+    // No minIntervalMs: the one-second pause between requests is a rule of the live service; the tests do not need it.
     http: () => createHttp({ module: 'nominatim', userAgent: 'test', fetch }),
     quota: () => {
       throw new Error('модулю не нужен счётчик');
@@ -39,7 +39,7 @@ describe('nominatim module', () => {
   test('разбирает адрес и пустой поиск, задаёт параметры области в порядке Nominatim', async () => {
     const { geocoder, calls } = setup();
     const results = await geocoder.geocode({ query: 'Москва, Тверская 7', limit: 3 });
-    // У дома нет name — имя собирается из улицы и номера.
+    // A house has no name: the name is built from the street and number.
     expect(results[0]).toMatchObject({ name: '1-я Тверская-Ямская улица, 7', description: 'Москва', kind: 'building', precision: null, mapsUrl: null });
     expect(results[0]?.point.lat).toBeCloseTo(55.7716705);
     expect((await geocoder.geocode({ query: 'zzzqqq несуществующий адрес 999', limit: 3 }))).toEqual([]);

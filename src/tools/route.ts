@@ -4,7 +4,7 @@ import { distanceText, durationText } from './format.ts';
 import { travelModeSchema } from './modes.ts';
 import { defineTool, pointSchema } from './tool.ts';
 
-/** Предел вершин линии в Static API Яндекса: path для static_map не длиннее. */
+/** Vertex limit of a line in Yandex Static API: the path for static_map is no longer than that. */
 const PATH_POINTS = 100;
 
 const output = z.object({

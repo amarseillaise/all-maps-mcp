@@ -3,13 +3,13 @@ import type { Place, PlaceCategory, PlaceSearch } from '../../domain/places.ts';
 import type { Http } from '../../platform/http.ts';
 import { type NominatimObject, nominatimSearchSchema, nominatimUrl, streetAddress } from './nominatim-common.ts';
 
-/** Предел выдачи Nominatim на один запрос. */
+/** Nominatim result limit per request. */
 const MAX_RESULTS = 40;
 
 /**
- * Как искать категорию в Nominatim: английская фраза (её он понимает как категорию) и теги OSM,
- * по которым отбрасываются посторонние объекты — на «atm» он подмешивает арт-центры.
- * Каждая фраза проверена на живом сервисе (DESIGN.md 4.4).
+ * How a category is searched for in Nominatim: an English phrase (which it understands as a category) and OSM tags,
+ * used to drop unrelated objects; for "atm" it mixes in art centers.
+ * Each phrase was checked against the live service.
  */
 const CATEGORIES: Record<PlaceCategory, { phrase: string; tags: string[] }> = {
   pharmacy: { phrase: 'pharmacy', tags: ['amenity=pharmacy'] },
@@ -49,7 +49,7 @@ const CATEGORIES: Record<PlaceCategory, { phrase: string; tags: string[] }> = {
 
 const tagOf = (item: NominatimObject) => `${item.category}=${item.type}`;
 
-/** Категория объекта по его тегу; null — тега нет в справочнике. */
+/** Category of an object by its tag; null — the tag is not in the directory. */
 function categoryOf(item: NominatimObject): PlaceCategory | null {
   const tag = tagOf(item);
   const found = Object.entries(CATEGORIES).find(([, definition]) => definition.tags.includes(tag));
@@ -60,12 +60,12 @@ export function nominatimPlaces(baseUrl: string, http: Http): PlaceSearch {
   return {
     async search({ near, radiusM, category, name, limit }) {
       const { sw, ne } = boundsAround(near, radiusM);
-      // С категорией ищем по её фразе, а название фильтруем сами: совместный запрос Nominatim возвращает ноль.
+      // With a category, we search by its phrase and filter by name ourselves: a combined Nominatim query returns nothing.
       const url = nominatimUrl(baseUrl, '/search', {
         q: category ? CATEGORIES[category].phrase : (name ?? ''),
         limit: MAX_RESULTS,
         bounded: 1,
-        viewbox: `${sw.lon},${ne.lat},${ne.lon},${sw.lat}`, // Nominatim: левая, верхняя, правая, нижняя
+        viewbox: `${sw.lon},${ne.lat},${ne.lon},${sw.lat}`, // Nominatim: left, top, right, bottom
         extratags: 1,
       });
       const found = await http.json(url, { schema: nominatimSearchSchema });
@@ -75,11 +75,11 @@ export function nominatimPlaces(baseUrl: string, http: Http): PlaceSearch {
         .filter((item) => !category || CATEGORIES[category].tags.includes(tagOf(item)))
         .filter((item) => !category || !needle || (item.name ?? '').toLocaleLowerCase('ru').includes(needle))
         .map((item) => toPlace(item, near))
-        .filter((place) => place.distanceM <= radiusM) // квадрат шире круга
+        .filter((place) => place.distanceM <= radiusM) // the square is wider than the circle
         .sort((a, b) => a.distanceM - b.distanceM)
         .slice(0, limit);
 
-      // Пришло ровно 40 — выдача обрезана, и ближние места могли не попасть: Nominatim сортирует не по расстоянию.
+      // Exactly 40 came back: the results are cut off, and nearby places may have been missed, since Nominatim does not sort by distance.
       return { places, truncated: found.length === MAX_RESULTS };
     },
   };

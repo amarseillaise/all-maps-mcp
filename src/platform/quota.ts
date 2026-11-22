@@ -5,9 +5,9 @@ import { MapsError } from '../domain/errors.ts';
 
 export type QuotaStatus = { module: string; used: number; budget: number; left: number; resetsAt: string };
 
-/** Суточный бюджет запросов одного модуля. */
+/** Daily request budget of one module. */
 export type Quota = {
-  /** Списывает запрос до отправки. Бюджет исчерпан — quota_exhausted, и запрос не уходит. */
+  /** Charges the request before sending it. If the budget is used up, quota_exhausted is raised and the request is not sent. */
   take(): void;
   status(): QuotaStatus;
 };
@@ -17,16 +17,16 @@ export type QuotaOptions = { file: string; module: string; budget: number; now?:
 const stateSchema = z.record(z.string(), z.object({ day: z.string(), used: z.number().int().min(0) }));
 type State = z.infer<typeof stateSchema>;
 
-// Когда Яндекс начинает новые сутки, документация не говорит; считаем по Москве (UTC+3) — допущение.
+// The docs do not say when Yandex starts a new day; we count by Moscow time (UTC+3), an assumption.
 const MOSCOW_OFFSET_MS = 3 * 60 * 60 * 1_000;
 const DAY_MS = 24 * 60 * 60 * 1_000;
 const moscowDay = (now: number) => new Date(now + MOSCOW_OFFSET_MS).toISOString().slice(0, 10);
 const nextMoscowMidnight = (now: number) => new Date(Date.parse(`${moscowDay(now)}T00:00:00Z`) - MOSCOW_OFFSET_MS + DAY_MS);
 
 /**
- * Счётчик в файле, общем для всех экземпляров сервера: агент может держать несколько.
- * Файл перечитывается перед каждым запросом. Блокировки нет — два процесса изредка теряют отсчёт,
- * это покрывает запас бюджета ниже лимита Яндекса (DESIGN.md, раздел 6).
+ * The counter lives in a file shared by all server instances: an agent may run several.
+ * The file is re-read before each request. There is no lock, so two processes may occasionally lose a count,
+ * the budget margin below the Yandex limit covers this.
  */
 export function createQuota({ file, module, budget, now = Date.now }: QuotaOptions): Quota {
   function read(): State {
@@ -38,7 +38,7 @@ export function createQuota({ file, module, budget, now = Date.now }: QuotaOptio
       throw error;
     }
     const parsed = stateSchema.safeParse(JSON.parse(text));
-    // Не обнуляем молча: потерянный счётчик — прямой путь к блокировке ключа.
+    // Do not reset silently: a lost counter leads straight to the key being blocked.
     if (!parsed.success) throw new Error(`Файл счётчиков ${file} повреждён; удалите его, только если уверены, что лимиты не превышены`);
     return parsed.data;
   }
@@ -47,7 +47,7 @@ export function createQuota({ file, module, budget, now = Date.now }: QuotaOptio
     mkdirSync(dirname(file), { recursive: true });
     const temporary = `${file}.${process.pid}.tmp`;
     writeFileSync(temporary, `${JSON.stringify(state, null, 2)}\n`);
-    renameSync(temporary, file); // атомарно: читатель видит либо старый файл, либо новый
+    renameSync(temporary, file); // atomic: a reader sees either the old file or the new one
   }
 
   function usedToday(state: State, at: number): number {

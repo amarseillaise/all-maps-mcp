@@ -13,8 +13,8 @@ const output = z.object({
 });
 
 /**
- * maps_status есть всегда. Сводка о выключенном стоит прямо в описании: описание инструмента
- * видит любая модель, а instructions сервера показывают не все клиенты.
+ * maps_status is always present. The summary of what is disabled goes right into the description: the tool description
+ * is seen by any model, while not every client shows the server's instructions.
  */
 export function registerStatus(server: McpServer, report: Report, quotas: () => QuotaStatus[]): void {
   server.registerTool(

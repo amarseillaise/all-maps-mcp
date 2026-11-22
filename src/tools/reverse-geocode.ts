@@ -13,7 +13,7 @@ export const reverseGeocodeTool = defineTool('reverse_geocode', 'geocoder', (too
       description: 'Определяет адрес или объект по координатам. kind сужает поиск: дом, улица, район, город. Пример: point { lat: 55.7539, lon: 37.6208 }, kind «house».',
       input: z.object({
         point: pointSchema.describe('Координаты, например { lat: 55.7539, lon: 37.6208 }'),
-        // Только то, что умеет выбранный геокодер (DESIGN.md, раздел 3, правило 5).
+        // Only what the selected geocoder supports.
         kind: z.enum([first, ...rest] as [LocationKind, ...LocationKind[]]).optional().describe('Какой объект искать; по умолчанию решает геокодер'),
         limit: z.number().int().min(1).max(5).default(1).describe('Сколько результатов вернуть, 1–5'),
       }),

@@ -15,13 +15,13 @@ afterEach(async () => {
 });
 
 export function testApp(options: { modules: MapsModule[]; tools: ToolDef[]; env?: Env; fetch?: Fetch; stateDir?: string }): App {
-  // Своя временная папка на каждый сервер: тесты не трогают ~/.maps-mcp и не делят счётчики.
+  // Own temp folder for each server: the tests do not touch ~/.maps-mcp and do not share counters.
   const stateDir = mkdtempSync(join(tmpdir(), 'maps-test-'));
   cleanups.push(async () => rmSync(stateDir, { recursive: true, force: true }));
   return createApp({ env: {}, version: '0.0.0-test', userAgent: 'maps-mcp/test', stateDir, ...options });
 }
 
-/** Настоящий MCP-клиент, подключённый к серверу в том же процессе: без сети и без портов. */
+/** A real MCP client connected to the server in the same process: no network and no ports. */
 export async function connect(app: App): Promise<Client> {
   const handler = createMcpHandler(app.createServer);
   const transport = new StreamableHTTPClientTransport(new URL('http://maps.test/mcp'), {
@@ -36,7 +36,7 @@ export async function connect(app: App): Promise<Client> {
   return client;
 }
 
-/** Текст первого блока ответа инструмента. */
+/** Text of the first block of a tool response. */
 export function textOf(result: { content?: unknown }): string {
   return (result.content as { type: string; text: string }[])[0]?.text ?? '';
 }

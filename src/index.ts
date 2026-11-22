@@ -7,12 +7,12 @@ import { MODULES, TOOLS } from './catalog.ts';
 import { reportLines } from './report.ts';
 import { type App, createApp } from './server.ts';
 
-// .env ищем рядом с сервером, а не в текущей папке: клиент может запускать сервер откуда угодно.
-// Переменные окружения из конфига клиента важнее .env — loadEnvFile их не перезаписывает.
+// .env is looked up next to the server, not in the current folder: a client may start the server from anywhere.
+// Environment variables from the client config take precedence over .env: loadEnvFile does not overwrite them.
 const envFile = join(import.meta.dir, '..', '.env');
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-// stdout занят протоколом MCP, всё человеческое — в stderr.
+// stdout carries the MCP protocol, so all human-readable output goes to stderr.
 const log = (line: string) => console.error(`[maps] ${line}`);
 const contact = process.env.MAPS_MCP_CONTACT?.trim();
 
@@ -23,7 +23,7 @@ try {
     modules: MODULES,
     tools: TOOLS,
     version: pkg.version,
-    // Правила Nominatim и FOSSGIS требуют User-Agent, по которому видно приложение.
+    // Nominatim and FOSSGIS usage policies require a User-Agent that identifies the application.
     userAgent: `maps-mcp/${pkg.version} (${contact || 'personal MCP server'})`,
     stateDir: process.env.MAPS_MCP_STATE_DIR?.trim() || join(homedir(), '.maps-mcp'),
     log: process.env.MAPS_MCP_DEBUG ? log : undefined,

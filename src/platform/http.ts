@@ -4,30 +4,30 @@ import { createThrottle, type Throttle } from './throttle.ts';
 
 export type Fetch = (url: URL, init: RequestInit) => Promise<Response>;
 
-/** Ошибка без имени модуля: его подставит HTTP-клиент. */
+/** An error without a module name: the HTTP client fills it in. */
 export type ErrorInfo = { code: ErrorCode; message: string; hint?: string };
 
-/** Разбор неуспешного ответа конкретным сервисом. undefined — стандартный разбор по HTTP-статусу. */
+/** Parsing of a failed response by a specific service. undefined — standard parsing by HTTP status. */
 export type ErrorMapper = (status: number, body: unknown) => ErrorInfo | undefined;
 
 export type JsonRequest<T> = {
-  /** Схема успешного ответа. Обязательна: ответ внешнего сервиса проверяется на границе. */
+  /** Schema of a successful response. Required: the external service's response is validated at the boundary. */
   schema: z.ZodType<T>;
-  /** Если задано — POST с JSON, иначе GET. */
+  /** If set, a POST with JSON; otherwise GET. */
   body?: unknown;
   onError?: ErrorMapper;
 };
 
-/** HTTP-клиент одного модуля. Все его ошибки подписаны именем модуля. */
+/** HTTP client of one module. All its errors are tagged with the module name. */
 export type BytesRequest = {
-  /** Ожидаемый тип ответа, например image/png. На ошибку сервисы часто отвечают текстом с HTTP 200. */
+  /** Expected response type, e.g. image/png. On errors, services often reply with text and HTTP 200. */
   contentType: string;
   onError?: ErrorMapper;
 };
 
 export type Http = {
   json<T>(url: URL, request: JsonRequest<T>): Promise<T>;
-  /** GET двоичного ответа — например, картинки карты. */
+  /** GET of a binary response, e.g. a map picture. */
   bytes(url: URL, request: BytesRequest): Promise<Uint8Array>;
 };
 
@@ -35,7 +35,7 @@ export type HttpOptions = {
   module: string;
   userAgent: string;
   timeoutMs?: number;
-  /** Если задано — запросы идут по одному и не чаще, чем раз в столько миллисекунд. */
+  /** If set, requests run one at a time, no more often than once per this many milliseconds. */
   minIntervalMs?: number;
   fetch?: Fetch;
   log?: (line: string) => void;
@@ -60,7 +60,7 @@ export function createHttp(options: HttpOptions): Http {
         body: method === 'POST' ? JSON.stringify(request.body) : undefined,
         signal: AbortSignal.timeout(timeoutMs),
       });
-      // В журнал — только хост и путь: в параметрах запроса бывают ключи.
+      // Log only the host and path: request parameters can contain keys.
       log?.(`${module} ${method} ${url.host}${url.pathname} → ${response.status} за ${Date.now() - started} мс`);
       return response;
     } catch (error) {

@@ -1,10 +1,10 @@
 /**
- * Проверка всего сервера на живых сервисах: запускает его по stdio, как MCP-клиент,
- * и проходит сценарий «адрес → места рядом → маршрут → матрица → ссылка → картинка».
- * Запуск вручную: `bun run smoke [маршрутизатор] [геокодер]`, по умолчанию valhalla и nominatim.
- * Шаги инструментов, которых нет (нет ключа Яндекса), пропускаются с пометкой.
- * Запросы к Яндексу списываются из настоящего бюджета (~/.maps-mcp/quota.json).
- * Ненулевой код выхода — какой-то шаг вернул неожиданную ошибку.
+ * Checks the whole server against live services: starts it over stdio, like an MCP client,
+ * and runs the scenario "address → nearby places → route → matrix → link → picture".
+ * Run by hand: `bun run smoke [router] [geocoder]`; the defaults are valhalla and nominatim.
+ * Tool steps that cannot run (no Yandex key) are skipped and marked.
+ * Yandex requests are charged to the real budget (~/.maps-mcp/quota.json).
+ * A non-zero exit code means a step returned an unexpected error.
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +14,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 const [router = 'valhalla', geocoder = 'nominatim'] = process.argv.slice(2);
 const root = join(import.meta.dir, '..');
 const envFile = join(root, '.env');
-if (existsSync(envFile)) process.loadEnvFile(envFile); // ключи Яндекса — из .env сервера
+if (existsSync(envFile)) process.loadEnvFile(envFile); // Yandex keys come from the server's .env
 
 const transport = new StdioClientTransport({
   command: 'bun',
@@ -50,14 +50,14 @@ const vdnh = { lat: 55.8263, lon: 37.6377 };
 await step('reverse_geocode', { point: start, kind: 'street' });
 await step('search_places', { near: start, category: 'pharmacy', radius_m: 500, limit: 3 });
 
-// Путь агента «подсказка → полный адрес → координаты».
+// Agent path: "hint → full address → coordinates".
 const hints = await step('suggest', { text: 'вкусвилл тверская', near: start, radius_m: 3_000, types: ['biz'], limit: 3 });
 const address = (hints?.results as { address: string | null }[] | undefined)?.[0]?.address;
 if (address) await step('geocode', { query: address, limit: 1 });
 
 const walk = await step('route', { points: [start, vdnh], mode: 'walk', steps: true, geometry: true });
 await step('distance_matrix', { origins: [start], destinations: [vdnh], mode: 'car' });
-await step('route', { points: [start, { lat: 58.45, lon: 38.35 }], mode: 'car' }, true); // середина водохранилища: ждём no_route
+await step('route', { points: [start, { lat: 58.45, lon: 38.35 }], mode: 'car' }, true); // middle of a reservoir: expect no_route
 await step('maps_link', { action: 'route', points: [start, vdnh], mode: 'transit' });
 await step('static_map', {
   markers: [{ point: start, label: 1 }, { point: vdnh, label: 2, color: 'blue' }],

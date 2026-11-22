@@ -2,7 +2,7 @@ import * as z from 'zod/v4';
 import type { Location } from '../domain/geocoding.ts';
 import { pointSchema } from './tool.ts';
 
-/** Ответ geocode и reverse_geocode. */
+/** Response of geocode and reverse_geocode. */
 export const locationOutput = z.object({
   results: z.array(
     z.object({
