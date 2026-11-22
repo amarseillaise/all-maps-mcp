@@ -1,4 +1,4 @@
-# maps-mcp
+# all-maps-mcp
 
 An MCP server for maps of Russia, for any agent: Yandex Maps (free APIs) and OpenStreetMap.
 
@@ -32,7 +32,7 @@ With free Yandex keys, also:
 Requires [bun](https://bun.sh) 1.4 or newer.
 
 ```bash
-git clone <url> maps-mcp && cd maps-mcp
+git clone https://github.com/amarseillaise/all-maps-mcp.git && cd all-maps-mcp
 bun install
 cp .env.example .env
 bun run check          # which modules and tools are enabled
@@ -43,14 +43,14 @@ bun run check          # which modules and tools are enabled
 The server runs over stdio. Start command:
 
 ```bash
-bun --no-env-file /absolute/path/maps-mcp/src/index.ts
+bun --no-env-file /absolute/path/all-maps-mcp/src/index.ts
 ```
 
 | Client | How to connect |
 |---|---|
 | Claude Code | `claude mcp add maps -- bun --no-env-file "$PWD/src/index.ts"` |
 | Codex | `codex mcp add maps -- bun --no-env-file "$PWD/src/index.ts"` |
-| Clients with a JSON config (Cursor, Claude Desktop, and others) | `{"mcpServers": {"maps": {"command": "bun", "args": ["--no-env-file", "/absolute/path/maps-mcp/src/index.ts"]}}}` |
+| Clients with a JSON config (Cursor, Claude Desktop, and others) | `{"mcpServers": {"maps": {"command": "bun", "args": ["--no-env-file", "/absolute/path/all-maps-mcp/src/index.ts"]}}}` |
 
 - **`--no-env-file` is required.** Without it, bun picks up the `.env` from the folder the client started the server in, and that file overrides the server's settings.
 - **If the client cannot find `bun`**, use the full path from `which bun`. GUI clients often do not see the shell's `PATH`.
