@@ -8,13 +8,13 @@ import { decodePolyline6 } from './polyline.ts';
 const COSTING: Record<TravelMode, string> = { car: 'auto', walk: 'pedestrian', bike: 'bicycle', truck: 'truck' };
 
 /**
- * Привязка точки к дороге (DESIGN.md 4.5). search_cutoff — жёсткий предел: без него Valhalla
- * молча ведёт маршрут к дороге за сотни километров. radius — мягкий: без него велосипедный
- * маршрут от Красной площади не строится.
+ * Snapping a point to a road. search_cutoff is a hard limit: without it Valhalla
+ * silently routes to a road hundreds of kilometers away. radius is soft: without it, a bicycle
+ * route from Red Square cannot be built.
  */
 const location = ({ lat, lon }: Point) => ({ lat, lon, radius: 200, search_cutoff: 1_000 });
 
-const summarySchema = z.object({ length: z.number(), time: z.number() }); // length — км, т. к. units=kilometers
+const summarySchema = z.object({ length: z.number(), time: z.number() }); // length is in km, since units=kilometers
 const routeSchema = z.object({
   trip: z.object({
     summary: summarySchema,
@@ -44,7 +44,7 @@ const onError: ErrorMapper = (_status, body) => {
 const meters = (km: number) => Math.round(km * 1_000);
 
 export function createValhalla(http: Http, baseUrl: string): Router {
-  // Путь без ведущего «/», иначе new URL отбросит путь из адреса своего сервера (https://host/valhalla/).
+  // The path has no leading "/", otherwise new URL would drop the path from the address of your own server (https://host/valhalla/).
   const endpoint = (path: string) => new URL(path, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
 
   return {
@@ -66,7 +66,7 @@ export function createValhalla(http: Http, baseUrl: string): Router {
           steps: (leg.maneuvers ?? []).map((m) => ({ instruction: m.instruction, distanceM: meters(m.length), durationS: Math.round(m.time) })),
         }),
       }));
-      // Участки стыкуются: последняя точка одного — первая точка следующего.
+      // Legs join up: the last point of one is the first point of the next.
       const path = trip.legs.flatMap((leg, i) => decodePolyline6(leg.shape).slice(i === 0 ? 0 : 1));
 
       return { distanceM: meters(trip.summary.length), durationS: Math.round(trip.summary.time), legs, path };
@@ -89,7 +89,7 @@ export const valhallaModule = defineModule({
   attribution: '© участники OpenStreetMap; маршруты — Valhalla (FOSSGIS)',
   provides: ['router'],
   init: ({ setting, http }) => ({
-    // Правило FOSSGIS: не чаще запроса в секунду.
+    // FOSSGIS rule: no more than one request per second.
     router: createValhalla(http({ minIntervalMs: 1_000 }), setting('VALHALLA_URL') ?? 'https://valhalla1.openstreetmap.de'),
   }),
 });

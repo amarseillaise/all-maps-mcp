@@ -1,11 +1,11 @@
-/** Расстояние по-человечески: до километра — метры, дальше — км с одним знаком. */
+/** Human-friendly distance: under a kilometer in meters, beyond that in km with one decimal. */
 export function distanceText(meters: number): string {
   return meters < 1_000 ? `${Math.round(meters)} м` : `${(meters / 1_000).toFixed(1).replace('.', ',')} км`;
 }
 
-/** Время по-человечески: минуты, а от часа — часы и минуты. */
+/** Human-friendly time: minutes, and from one hour on, hours and minutes. */
 export function durationText(seconds: number): string {
-  if (seconds < 30) return 'меньше минуты'; // «0 мин» у коротких шагов маршрута выглядит как ошибка
+  if (seconds < 30) return 'меньше минуты'; // "0 min" on short route steps looks like an error
   const minutes = Math.round(seconds / 60);
   if (minutes < 60) return `${minutes} мин`;
   const hours = Math.floor(minutes / 60);
@@ -13,7 +13,7 @@ export function durationText(seconds: number): string {
   return remainder ? `${hours} ч ${remainder} мин` : `${hours} ч`;
 }
 
-/** Русское склонение после числа: 1 метка, 2 метки, 5 меток, 21 метка. */
+/** Russian plural: picks the "one", "few" or "many" form of a noun for a count, e.g. 1, 2–4, 5+, and 21 uses "one". */
 export function plural(count: number, [one, few, many]: [string, string, string]): string {
   const tens = count % 100;
   const units = count % 10;

@@ -6,14 +6,14 @@ import type { MatrixCell, Router, TravelMode } from '../../domain/routing.ts';
 import { defineModule } from '../../modules.ts';
 import type { ErrorInfo, ErrorMapper, Http } from '../../platform/http.ts';
 
-/** Профили серверов FOSSGIS; грузовика у них нет. */
+/** FOSSGIS server profiles; they have no truck profile. */
 const PROFILE: Partial<Record<TravelMode, string>> = { car: 'car', walk: 'foot', bike: 'bike' };
 
-/** Жёсткий предел привязки точки к дороге (DESIGN.md 4.5): без него OSRM ведёт к дороге за 22 км. */
+/** Hard limit on snapping a point to a road: without it OSRM routes to a road 22 km away. */
 const SNAP_RADIUS_M = 1_000;
 
-// Шаг маршрута — looseObject: библиотеке инструкций нужен шаг целиком (maneuver.modifier,
-// name, rotary_name и др.), а обычная схема zod выбросила бы эти поля.
+// A route step is a looseObject: the instructions library needs the whole step (maneuver.modifier,
+// name, rotary_name, etc.), and a plain zod schema would strip those fields.
 const stepSchema = z.looseObject({ distance: z.number(), duration: z.number(), maneuver: z.looseObject({ type: z.string() }) });
 const routeSchema = z.object({
   code: z.string(),
@@ -21,7 +21,7 @@ const routeSchema = z.object({
     z.object({
       distance: z.number(),
       duration: z.number(),
-      geometry: z.object({ coordinates: z.array(z.tuple([z.number(), z.number()])) }), // [долгота, широта]
+      geometry: z.object({ coordinates: z.array(z.tuple([z.number(), z.number()])) }), // [longitude, latitude]
       legs: z.array(z.object({ distance: z.number(), duration: z.number(), steps: z.array(stepSchema) })),
     }),
   ),
@@ -33,12 +33,12 @@ const tableSchema = z.object({
 });
 const failureSchema = z.object({ code: z.string(), message: z.string().optional() });
 
-/** Как назвать точку в ошибке: номер в маршруте или «откуда/куда» в матрице. */
+/** How to name a point in an error: its number in the route, or "from/to" in the matrix. */
 type PointLabel = (index: number) => string;
 
 function failure({ code, message }: z.infer<typeof failureSchema>, label: PointLabel): ErrorInfo {
   if (code === 'NoSegment') {
-    // OSRM пишет «Could not find a matching segment for coordinate K», K — с нуля.
+    // OSRM writes "Could not find a matching segment for coordinate K", where K counts from zero.
     const index = Number(/coordinate (\d+)/.exec(message ?? '')?.[1]);
     const which = Number.isInteger(index) ? label(index) : 'одна из точек';
     return { code: 'no_route', message: `${which} дальше 1 км от дорог.`, hint: 'Уточните координаты точки ближе к дороге.' };
@@ -56,7 +56,7 @@ const onErrorWith =
     return parsed.success ? failure(parsed.data, label) : undefined;
   };
 
-/** OSRM может ответить HTTP 200 с кодом ошибки в теле. */
+/** OSRM may reply with HTTP 200 and an error code in the body. */
 function ensureOk(body: { code: string }, label: PointLabel): void {
   if (body.code !== 'Ok') {
     const info = failure(body, label);
@@ -64,7 +64,7 @@ function ensureOk(body: { code: string }, label: PointLabel): void {
   }
 }
 
-const coordinates = (points: Point[]) => points.map(({ lat, lon }) => `${lon},${lat}`).join(';'); // OSRM: долгота, широта
+const coordinates = (points: Point[]) => points.map(({ lat, lon }) => `${lon},${lat}`).join(';'); // OSRM: longitude, latitude
 const radiuses = (count: number) => Array(count).fill(SNAP_RADIUS_M).join(';');
 
 export function createOsrm(http: Http, urlTemplate: string): Router {
@@ -103,7 +103,7 @@ export function createOsrm(http: Http, urlTemplate: string): Router {
     },
 
     async matrix({ origins, destinations, mode }) {
-      // Все точки идут одним списком: сначала откуда, затем куда; sources и destinations — индексы в нём.
+      // All points go in one list: origins first, then destinations; sources and destinations are indexes into it.
       const url = endpoint(mode, 'table', [...origins, ...destinations]);
       url.search = new URLSearchParams({
         sources: origins.map((_, i) => i).join(';'),
@@ -130,7 +130,7 @@ export const osrmModule = defineModule({
   attribution: '© участники OpenStreetMap; маршруты — OSRM (FOSSGIS)',
   provides: ['router'],
   init: ({ setting, http }) => ({
-    // Правило FOSSGIS: не чаще запроса в секунду.
+    // FOSSGIS rule: no more than one request per second.
     router: createOsrm(http({ minIntervalMs: 1_000 }), setting('OSRM_URL') ?? 'https://routing.openstreetmap.de/routed-{profile}'),
   }),
 });

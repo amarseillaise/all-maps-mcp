@@ -3,8 +3,8 @@ import type { TravelMode } from '../domain/routing.ts';
 import type { ModuleInfo } from '../modules.ts';
 
 /**
- * Схема mode для route и distance_matrix: только режимы выбранного модуля
- * (DESIGN.md, раздел 3, правило 5), по умолчанию car.
+ * Schema of `mode` for route and distance_matrix: only the modes of the selected module,
+ * car by default.
  */
 export function travelModeSchema(module: ModuleInfo, modes: readonly TravelMode[]) {
   if (!modes.includes('car')) throw new Error(`Модуль ${module.id} не объявил обязательный режим car`);

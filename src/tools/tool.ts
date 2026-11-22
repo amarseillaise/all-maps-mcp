@@ -4,12 +4,12 @@ import { MapsError } from '../domain/errors.ts';
 import type { BoundCapabilities, Capabilities, CapabilityId, ModuleInfo } from '../modules.ts';
 
 /**
- * Схема объекта zod, совместимая с SDK. Конкретная z.object(...) ей удовлетворяет; ограничение нужно,
- * чтобы схему инструмента можно было передать в server.registerTool.
+ * A zod object schema compatible with the SDK. A concrete z.object(...) satisfies it; the constraint is needed
+ * so that a tool's schema can be passed to server.registerTool.
  */
 type Schema = z.ZodObject & StandardSchemaWithJSON;
 
-/** Инструмент в каталоге: какая возможность ему нужна и как его зарегистрировать. */
+/** A tool in the catalog: which capability it needs and how to register it. */
 export type ToolDef = {
   name: string;
   requires: CapabilityId;
@@ -18,26 +18,26 @@ export type ToolDef = {
 
 export type ToolConfig<In extends Schema, Out extends Schema> = {
   title: string;
-  /** Единственная документация, которую видит агент: что делает, когда звать, пример. */
+  /** The only documentation the agent sees: what it does, when to call it, an example. */
   description: string;
   input: In;
-  /** Без source и attribution — их добавляет register. */
+  /** Without source and attribution: register adds them. */
   output: Out;
 };
 
-/** Обработчик: типы аргументов — из input, типы данных — из output. image — PNG, уходит агенту отдельным блоком. */
+/** Handler: argument types come from input, data types from output. image is a PNG, sent to the agent as a separate block. */
 export type ToolRun<In extends Schema, Out extends Schema> = (args: z.output<In>) => Promise<{ data: z.input<Out>; text: string; image?: Uint8Array }>;
 
 export type ToolBuilder = {
-  /** Модуль, который обслуживает инструмент. */
+  /** The module that serves the tool. */
   module: ModuleInfo;
   register<In extends Schema, Out extends Schema>(config: ToolConfig<In, Out>, run: ToolRun<In, Out>): void;
 };
 
 /**
- * Объявляет инструмент, которому нужна возможность `requires`. build получает порт модуля
- * и регистрирует инструмент через tool.register: так имя, аннотации, source и attribution
- * задаются в одном месте, а данные ответа сверяются с выходной схемой ещё при компиляции.
+ * Declares a tool that needs the `requires` capability. build receives the module's port
+ * and registers the tool through tool.register: this way the name, annotations, source and attribution
+ * are set in one place, and response data is checked against the output schema already at compile time.
  */
 export function defineTool<C extends CapabilityId>(
   name: string,
@@ -66,8 +66,8 @@ function registerTool<In extends Schema, Out extends Schema>(
   config: ToolConfig<In, Out>,
   run: ToolRun<In, Out>,
 ): void {
-  // Схемы расширены до типа SDK: его колбэк описан условным типом, который TypeScript не раскрывает
-  // для обобщённого In. Типы аргументов и данных для run всё равно берутся из zod.
+  // Schemas are widened to the SDK type: its callback is described by a conditional type that TypeScript does not resolve
+  // for a generic In. Argument and data types for run still come from zod.
   const inputSchema: StandardSchemaWithJSON = config.input;
   const outputSchema: StandardSchemaWithJSON = config.output.extend(sourceFields);
   server.registerTool(
@@ -84,7 +84,7 @@ function registerTool<In extends Schema, Out extends Schema>(
           structuredContent: { ...data, source: module.id, attribution: module.attribution },
         };
       } catch (error) {
-        // MapsError — ошибка, которую агент прочитает и исправит. Прочее — баг, его оформит SDK.
+        // MapsError is an error the agent can read and fix. Anything else is a bug, which the SDK will format.
         if (!(error instanceof MapsError)) throw error;
         return { content: [{ type: 'text', text: error.toText() }], isError: true };
       }
@@ -92,7 +92,7 @@ function registerTool<In extends Schema, Out extends Schema>(
   );
 }
 
-/** Все инструменты только читают данные; часть ходит во внешние сервисы. */
+/** All tools only read data; some call external services. */
 const READ_ONLY = { readOnlyHint: true, openWorldHint: true } as const;
 
 const sourceFields = {

@@ -8,14 +8,14 @@ function coordinate(value: number): string {
   return String(Number(value.toFixed(6)));
 }
 
-/** Для ll и pt: сначала долгота. */
+/** For ll and pt: longitude comes first. */
 function pointCoordinates(point: Point): string {
   return `${coordinate(point.lon)},${coordinate(point.lat)}`;
 }
 
 function makeUrl(parameters: [string, string][]): string {
   const query = new URLSearchParams(parameters).toString();
-  // Разделители координат и точек оставляем читаемыми; остальные значения кодирует URLSearchParams.
+  // Keep the coordinate and point separators readable; URLSearchParams encodes the other values.
   return `${BASE_URL}?${query.replaceAll('%2C', ',').replaceAll('%7E', '~')}`;
 }
 
@@ -37,7 +37,7 @@ export const yandexLinks: Links = {
   },
   route({ points, mode }) {
     const modes = { car: 'auto', transit: 'mt', walk: 'pd', bike: 'bc' } as const;
-    // В rtext, в отличие от ll и pt, сначала широта (документация Яндекса).
+    // In rtext, unlike ll and pt, latitude comes first (Yandex docs).
     const routePoints = points.map(({ lat, lon }) => `${coordinate(lat)},${coordinate(lon)}`).join('~');
     return makeUrl([
       ['rtext', routePoints],

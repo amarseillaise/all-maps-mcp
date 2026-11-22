@@ -23,12 +23,12 @@ describe('yandex_static', () => {
       height: 300,
       theme: 'light',
     });
-    expect([...image.slice(0, 4)]).toEqual([137, 80, 78, 71]); // сигнатура PNG
+    expect([...image.slice(0, 4)]).toEqual([137, 80, 78, 71]); // PNG signature
     const params = fetch.urls[0]?.searchParams;
     expect(params?.get('pt')).toBe('37.6208,55.7539,pm2rdm1~37.6377,55.8263,pm2blm2');
     expect(params?.get('pl')).toBe('c:1E6FD9E0,w:5,37.6208,55.7539,37.6377,55.8263');
     expect(params?.get('size')).toBe('450,300');
-    expect(params?.has('ll')).toBe(false); // без view область подбирает Яндекс
+    expect(params?.has('ll')).toBe(false); // without view, Yandex picks the area
     expect(quota.taken).toBe(1);
   });
 

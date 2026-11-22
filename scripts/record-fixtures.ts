@@ -1,7 +1,7 @@
 /**
- * Записывает ответы живых сервисов в test/fixtures — тесты провайдеров работают по ним без сети.
- * Запускать вручную: `bun run fixtures`. Запросы идут по одному с паузой в секунду:
- * так требуют правила Nominatim и FOSSGIS.
+ * Records live service responses into test/fixtures; provider tests run on them without network.
+ * Run by hand: `bun run fixtures`. Requests go one at a time, with a one-second pause between them:
+ * as the Nominatim and FOSSGIS usage policies require.
  */
 import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
@@ -15,7 +15,7 @@ const NOMINATIM = 'https://nominatim.openstreetmap.org';
 const VALHALLA = 'https://valhalla1.openstreetmap.de';
 const OSRM = 'https://routing.openstreetmap.de';
 
-// Опорные точки в Москве.
+// Reference points in Moscow.
 const RED_SQUARE = { lat: 55.7539, lon: 37.6208 };
 const VDNH = { lat: 55.8263, lon: 37.6377 };
 const GORKY_PARK = { lat: 55.7298, lon: 37.601 };
@@ -23,21 +23,21 @@ const VLADIVOSTOK = { lat: 43.1155, lon: 131.8855 };
 const BARENTS_SEA = { lat: 72.0, lon: 40.0 };
 const RYBINSK_RESERVOIR = { lat: 58.45, lon: 38.35 };
 const SAINT_PETERSBURG = { lat: 59.9386, lon: 30.3141 };
-const GOGLAND = { lat: 60.0464, lon: 26.9719 }; // остров с дорогами, но без моста: автомобилем не доехать // середина водохранилища: до дорог больше километра
+const GOGLAND = { lat: 60.0464, lon: 26.9719 }; // island with roads but no bridge: not reachable by car // middle of a reservoir: the nearest road is over 1 km away
 
-// Привязка точки к дороге: не дальше 1 км (DESIGN.md, 4.5). Valhalla: radius — мягкий, search_cutoff — жёсткий предел.
+// Snap a point to a road: no farther than 1 km. Valhalla: radius is soft, search_cutoff is a hard limit.
 const SNAP_M = 1_000;
 const valhallaPoint = (p: { lat: number; lon: number }) => ({ ...p, radius: 200, search_cutoff: SNAP_M });
 const osrmRadiuses = (count: number) => Array(count).fill(SNAP_M).join(';');
 
 /**
- * key — имя переменной с ключом Яндекса: ключ подставляется в параметр apikey только в момент запроса,
- * в файл запрос сохраняется без него. 'invalid' — заведомо неверный ключ, для записи ответа об ошибке.
- * binary — ответ картинкой: сохраняется рядом файлом .png.
+ * key — name of the variable holding the Yandex key: the key goes into the apikey parameter only at request time,
+ * the saved request does not include it. 'invalid' — a deliberately wrong key, for recording an error response.
+ * binary — a picture response: saved next to it as a .png file.
  */
 type Fixture = { name: string; url: string; body?: unknown; key?: string; invalidKey?: boolean; binary?: boolean };
 
-// Ключи Яндекса нужны только для его записей; для OSM .env не обязателен.
+// Yandex keys are needed only for its recordings; for OSM, .env is optional.
 const envFile = join(import.meta.dir, '..', '.env');
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 const YANDEX_GEOCODER = 'https://geocode-maps.yandex.ru/v1/';
@@ -53,13 +53,13 @@ const nearRedSquare = (radiusDeg: number) =>
   `${RED_SQUARE.lon - radiusDeg * 1.78},${RED_SQUARE.lat + radiusDeg},${RED_SQUARE.lon + radiusDeg * 1.78},${RED_SQUARE.lat - radiusDeg}`;
 
 const FIXTURES: Fixture[] = [
-  // Nominatim: геокодер
+  // Nominatim: geocoder
   { name: 'nominatim/search-address', url: `${NOMINATIM}/search?${q({ q: 'Москва, Тверская 7', format: 'jsonv2', addressdetails: 1, limit: 3, 'accept-language': 'ru' })}` },
   { name: 'nominatim/search-nothing', url: `${NOMINATIM}/search?${q({ q: 'zzzqqq несуществующий адрес 999', format: 'jsonv2', addressdetails: 1, limit: 3, 'accept-language': 'ru' })}` },
   { name: 'nominatim/reverse-house', url: `${NOMINATIM}/reverse?${q({ lat: 55.7585, lon: 37.6117, zoom: 18, format: 'jsonv2', addressdetails: 1, 'accept-language': 'ru' })}` },
   { name: 'nominatim/reverse-locality', url: `${NOMINATIM}/reverse?${q({ lat: 55.7585, lon: 37.6117, zoom: 10, format: 'jsonv2', addressdetails: 1, 'accept-language': 'ru' })}` },
   { name: 'nominatim/reverse-sea', url: `${NOMINATIM}/reverse?${q({ lat: BARENTS_SEA.lat, lon: BARENTS_SEA.lon, zoom: 18, format: 'jsonv2', addressdetails: 1, 'accept-language': 'ru' })}` },
-  // Nominatim: места (около 700 м и 5 км вокруг Красной площади)
+  // Nominatim: places (about 700 m and 5 km around Red Square)
   { name: 'nominatim/places-pharmacy', url: `${NOMINATIM}/search?${q({ q: 'pharmacy', format: 'jsonv2', addressdetails: 1, extratags: 1, limit: 40, bounded: 1, viewbox: nearRedSquare(0.0063), 'accept-language': 'ru' })}` },
   { name: 'nominatim/places-cafe-wide', url: `${NOMINATIM}/search?${q({ q: 'cafe', format: 'jsonv2', addressdetails: 1, extratags: 1, limit: 40, bounded: 1, viewbox: nearRedSquare(0.045), 'accept-language': 'ru' })}` },
   { name: 'nominatim/places-atm', url: `${NOMINATIM}/search?${q({ q: 'atm', format: 'jsonv2', addressdetails: 1, extratags: 1, limit: 40, bounded: 1, viewbox: nearRedSquare(0.03), 'accept-language': 'ru' })}` },
@@ -84,22 +84,22 @@ const FIXTURES: Fixture[] = [
   { name: 'valhalla/error-no-path', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, VDNH], costing: 'bicycle' } },
   { name: 'valhalla/error-far-from-roads', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, RYBINSK_RESERVOIR].map(valhallaPoint), costing: 'auto' } },
 
-  // OSRM (FOSSGIS: отдельный сервер на каждый профиль)
+  // OSRM (FOSSGIS: a separate server for each profile)
   { name: 'osrm/route-car-steps', url: `${OSRM}/routed-car/route/v1/driving/${ll(RED_SQUARE, VDNH)}?${q({ overview: 'full', geometries: 'geojson', steps: 'true', radiuses: osrmRadiuses(2) })}` },
   { name: 'osrm/route-foot-3-points', url: `${OSRM}/routed-foot/route/v1/driving/${ll(RED_SQUARE, GORKY_PARK, VDNH)}?${q({ overview: 'full', geometries: 'geojson', steps: 'false', radiuses: osrmRadiuses(3) })}` },
   { name: 'osrm/table-car', url: `${OSRM}/routed-car/table/v1/driving/${ll(RED_SQUARE, GORKY_PARK, VDNH, GORKY_PARK)}?${q({ sources: '0;1', destinations: '2;3', annotations: 'distance,duration', radiuses: osrmRadiuses(4) })}` },
   { name: 'osrm/error-no-route', url: `${OSRM}/routed-car/route/v1/driving/${ll(SAINT_PETERSBURG, GOGLAND)}?${q({ overview: 'false', radiuses: osrmRadiuses(2) })}` },
-  // Яндекс Геокодер
+  // Yandex Geocoder
   { name: 'yandex/geocode-address', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: 'Москва, Тверская улица, 7', format: 'json', lang: 'ru_RU', results: 3 })}` },
   { name: 'yandex/geocode-strict-area', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: 'улица Баумана 1', format: 'json', lang: 'ru_RU', results: 3, bbox: `${KAZAN.lon - 0.3},${KAZAN.lat - 0.2}~${KAZAN.lon + 0.3},${KAZAN.lat + 0.2}`, rspn: 1 })}` },
   { name: 'yandex/geocode-nothing', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: 'zzzqqq несуществующий адрес 999', format: 'json', lang: 'ru_RU', results: 3 })}` },
   { name: 'yandex/reverse-house', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, kind: 'house', format: 'json', lang: 'ru_RU', results: 1 })}` },
   { name: 'yandex/reverse-metro', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, kind: 'metro', format: 'json', lang: 'ru_RU', results: 2 })}` },
   { name: 'yandex/geocode-invalid-key', invalidKey: true, url: `${YANDEX_GEOCODER}?${q({ geocode: 'Москва', format: 'json' })}` },
-  // Яндекс Геосаджест
+  // Yandex Geosuggest
   { name: 'yandex/suggest-organization', key: 'YANDEX_SUGGEST_API_KEY', url: `${YANDEX_SUGGEST}?${q({ text: 'вкусвилл тверская', lang: 'ru', results: 5, print_address: 1, ll: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, spn: '0.1,0.06' })}` },
   { name: 'yandex/suggest-nothing', key: 'YANDEX_SUGGEST_API_KEY', url: `${YANDEX_SUGGEST}?${q({ text: 'zzzqqqwww', lang: 'ru', results: 5, print_address: 1 })}` },
-  // Яндекс Static API
+  // Yandex Static API
   {
     name: 'yandex/static-markers-path',
     key: 'YANDEX_STATIC_API_KEY',
@@ -137,7 +137,7 @@ for (const fixture of FIXTURES.filter((f) => !only || f.name.startsWith(only))) 
     await Bun.write(file.replace(/\.json$/, '.png'), await response.arrayBuffer());
     body = { file: `${fixture.name.split('/').at(-1)}.png` };
   } else {
-    // Ключ не должен попасть в файл, даже если сервис вернёт его в тексте ошибки.
+    // The key must not end up in the file, even if the service echoes it in its error text.
     const text = secret ? (await response.text()).replaceAll(secret, '***') : await response.text();
     try {
       body = JSON.parse(text);

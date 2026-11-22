@@ -17,8 +17,8 @@ import { suggestTool } from './tools/suggest.ts';
 import type { ToolDef } from './tools/tool.ts';
 
 /**
- * Единственное место, где перечислены модули и инструменты.
- * Убрать модуль из сервера — удалить его строку здесь; остальное продолжит работать.
+ * The only place where modules and tools are listed.
+ * To drop a module from the server, delete its line here; the rest keeps working.
  */
 export const MODULES: readonly MapsModule[] = [
   yandexGeocoderModule,
@@ -30,7 +30,7 @@ export const MODULES: readonly MapsModule[] = [
   osrmModule,
 ];
 
-/** Порядок здесь — порядок инструментов в tools/list: от адреса к маршруту. */
+/** The order here is the order of tools in tools/list: from address to route. */
 export const TOOLS: readonly ToolDef[] = [
   suggestTool,
   geocodeTool,

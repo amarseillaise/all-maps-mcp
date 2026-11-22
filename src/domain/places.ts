@@ -1,6 +1,6 @@
 import type { Point } from './geo.ts';
 
-/** Категории мест. Как каждая ищется в конкретном сервисе, решает его модуль. */
+/** Place categories. Each module decides how its service searches for them. */
 export const PLACE_CATEGORIES = [
   'pharmacy', 'hospital', 'clinic', 'dentist',
   'cafe', 'restaurant', 'fast_food', 'bar',
@@ -17,7 +17,7 @@ export type PlaceCategory = (typeof PLACE_CATEGORIES)[number];
 
 export type Place = {
   name: string | null;
-  /** null — объект не из справочника: бывает при поиске только по названию. */
+  /** null — the object is not from the directory; this happens when searching by name only. */
   category: PlaceCategory | null;
   address: string | null;
   point: Point;
@@ -35,8 +35,8 @@ export type PlaceQuery = {
   limit: number;
 };
 
-/** Порт: поиск мест рядом с точкой. */
+/** Port: search for places near a point. */
 export type PlaceSearch = {
-  /** Места внутри круга, ближние первыми. truncated — сервис упёрся в свой предел выдачи. */
+  /** Places inside the circle, nearest first. truncated — the service hit its own result limit. */
   search(query: PlaceQuery): Promise<{ places: Place[]; truncated: boolean }>;
 };

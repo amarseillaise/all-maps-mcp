@@ -1,21 +1,21 @@
 export type ErrorCode =
-  | 'invalid_input' // параметры не сочетаются
-  | 'auth' // ключ неверный или ещё не активирован
-  | 'quota_exhausted' // суточный бюджет запросов исчерпан
-  | 'provider_unavailable' // сервис не ответил или вернул ошибку
-  | 'no_route' // маршрут между точками не найден
-  | 'too_far'; // маршрут длиннее предела сервиса
+  | 'invalid_input' // parameters do not fit together
+  | 'auth' // the key is wrong or not yet activated
+  | 'quota_exhausted' // the daily request budget is used up
+  | 'provider_unavailable' // the service did not respond or returned an error
+  | 'no_route' // no route found between the points
+  | 'too_far'; // the route is longer than the service's limit
 
 /**
- * Ошибка, которую агент может прочитать и исправить. Всё, что не MapsError, —
- * ошибка в коде сервера, а не в запросе.
+ * An error the agent can read and fix. Anything that is not a MapsError
+ * is a bug in the server code, not in the request.
  */
 export class MapsError extends Error {
   override readonly name = 'MapsError';
   readonly code: ErrorCode;
-  /** Модуль, в котором случилась ошибка, например `valhalla`. */
+  /** The module where the error happened, e.g. `valhalla`. */
   readonly module: string | undefined;
-  /** Что сделать агенту, чтобы запрос прошёл. */
+  /** What the agent should do so that the request succeeds. */
   readonly hint: string | undefined;
 
   constructor(code: ErrorCode, message: string, details: { module?: string; hint?: string } = {}) {
@@ -25,7 +25,7 @@ export class MapsError extends Error {
     this.hint = details.hint;
   }
 
-  /** Например: `[provider_unavailable] valhalla: сервис не ответил за 10 с. Повторите позже.` */
+  /** For example: `[provider_unavailable] valhalla: the service did not respond within 10 s. Try again later.` */
   toText(): string {
     const where = this.module ? `${this.module}: ` : '';
     return [`[${this.code}] ${where}${this.message}`, this.hint].filter(Boolean).join(' ');

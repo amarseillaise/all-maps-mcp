@@ -6,7 +6,7 @@ import { defineModule } from '../src/modules.ts';
 import { defineTool } from '../src/tools/tool.ts';
 import { connect, testApp, textOf } from './helpers.ts';
 
-/** Ссылочный порт, который называет свой модуль, — чтобы видеть, кто ответил. */
+/** A reference port that names its own module, so you can see who answered. */
 function links(id: string, options: { key?: string } = {}) {
   const port = (): Links => ({
     point: () => `https://${id}.test/point`,

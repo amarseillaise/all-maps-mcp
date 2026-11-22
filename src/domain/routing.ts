@@ -5,28 +5,28 @@ export type TravelMode = (typeof TRAVEL_MODES)[number];
 
 export type Step = { instruction: string; distanceM: number; durationS: number };
 
-/** Путь между соседними точками маршрута. steps есть, только если их запросили. */
+/** Path between adjacent route points. steps is present only if requested. */
 export type Leg = { distanceM: number; durationS: number; steps?: Step[] };
 
 export type Route = {
   distanceM: number;
   durationS: number;
   legs: Leg[];
-  /** Полная линия маршрута; агенту отдаётся прореженной и только по запросу. */
+  /** Full route line; the agent gets a thinned version, and only on request. */
   path: Point[];
 };
 
-/** null — между этими точками маршрута нет. */
+/** null — there is no route between these points. */
 export type MatrixCell = { distanceM: number; durationS: number } | null;
 
 export type RouteQuery = { points: Point[]; mode: TravelMode; steps: boolean };
 export type MatrixQuery = { origins: Point[]; destinations: Point[]; mode: TravelMode };
 
-/** Порт: маршрутизатор. Реализуют valhalla и osrm. */
+/** Port: router. Implemented by valhalla and osrm. */
 export type Router = {
-  /** Какие режимы умеет модуль; из списка строится схема route и distance_matrix. */
+  /** Which modes the module supports; the route and distance_matrix schemas are built from this list. */
   modes: readonly TravelMode[];
   route(query: RouteQuery): Promise<Route>;
-  /** matrix[i][j] — от origins[i] до destinations[j]. */
+  /** matrix[i][j] — from origins[i] to destinations[j]. */
   matrix(query: MatrixQuery): Promise<MatrixCell[][]>;
 };

@@ -8,7 +8,7 @@ export const nominatimModule = defineModule({
   provides: ['geocoder', 'places'],
   init: ({ setting, http }) => {
     const baseUrl = (setting('NOMINATIM_URL') ?? 'https://nominatim.openstreetmap.org').replace(/\/$/, '');
-    // Один клиент на оба порта: правило Nominatim — не чаще запроса в секунду на всё приложение.
+    // One client for both ports: the Nominatim rule is no more than one request per second for the whole application.
     const client = http({ minIntervalMs: 1_000 });
     return { geocoder: nominatimGeocoder(baseUrl, client), places: nominatimPlaces(baseUrl, client) };
   },

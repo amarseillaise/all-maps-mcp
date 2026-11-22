@@ -1,78 +1,76 @@
 # maps-mcp
 
-MCP-сервер карт по России для любого агента: Яндекс Карты (бесплатные API) и OpenStreetMap.
+An MCP server for maps of Russia, for any agent: Yandex Maps (free APIs) and OpenStreetMap.
 
-Сервер собран из модулей. Модуль можно выключить — пропадут только его инструменты, а агент узнает об этом из инструмента `maps_status`.
+The server is built from modules. A module can be turned off: only its tools disappear, and the agent learns about it from the `maps_status` tool.
 
-Устройство, решения и план — в [DESIGN.md](DESIGN.md).
+## Features
 
-## Что умеет
+No keys needed:
 
-Без единого ключа:
-
-| Инструмент | Что делает | Модуль |
+| Tool | What it does | Module |
 |---|---|---|
-| `geocode` | адрес → координаты | `nominatim` или `yandex_geocoder` |
-| `reverse_geocode` | координаты → адрес; с Яндексом — ещё ближайшее метро | `nominatim` или `yandex_geocoder` |
-| `search_places` | места рядом по категории или названию: аптеки, кафе, банкоматы и ещё 30 категорий | `nominatim` |
-| `route` | маршрут на машине, пешком, на велосипеде; у Valhalla ещё грузовик | `valhalla` или `osrm` |
-| `distance_matrix` | расстояния и время между наборами точек | `valhalla` или `osrm` |
-| `maps_link` | ссылка на Яндекс Карты: точка, поиск, маршрут — в том числе с пробками и на транспорте | `yandex_links` |
-| `maps_status` | какие модули включены, что недоступно, сколько осталось запросов к Яндексу | — |
+| `geocode` | address → coordinates | `nominatim` or `yandex_geocoder` |
+| `reverse_geocode` | coordinates → address; with Yandex, also the nearest metro station | `nominatim` or `yandex_geocoder` |
+| `search_places` | places nearby by category or name: pharmacies, cafes, ATMs and 30 more categories | `nominatim` |
+| `route` | route by car, on foot, or by bicycle; Valhalla also does trucks | `valhalla` or `osrm` |
+| `distance_matrix` | distances and times between sets of points | `valhalla` or `osrm` |
+| `maps_link` | link to Yandex Maps: a point, a search, a route — including traffic and public transport | `yandex_links` |
+| `maps_status` | which modules are enabled, what is unavailable, how many Yandex requests are left | — |
 
-С бесплатными ключами Яндекса — ещё:
+With free Yandex keys, also:
 
-| Инструмент | Что делает | Модуль |
+| Tool | What it does | Module |
 |---|---|---|
-| `suggest` | подсказки по неточному вводу, организации по названию: «вкусвилл тверская» | `yandex_suggest` |
-| `static_map` | картинка карты с метками и линией маршрута | `yandex_static` |
+| `suggest` | suggestions for inexact input and organizations by name, e.g. «вкусвилл тверская» | `yandex_suggest` |
+| `static_map` | map image with markers and a route line | `yandex_static` |
 
-Пробок и общественного транспорта в `route` нет: для них агент даёт ссылку из `maps_link`.
+`route` has no traffic or public transport: for those, the agent gives a link from `maps_link`.
 
-## Установка
+## Installation
 
-Нужен [bun](https://bun.sh) 1.4 или новее.
+Requires [bun](https://bun.sh) 1.4 or newer.
 
 ```bash
-git clone <адрес> maps-mcp && cd maps-mcp
+git clone <url> maps-mcp && cd maps-mcp
 bun install
 cp .env.example .env
-bun run check          # какие модули и инструменты включены
+bun run check          # which modules and tools are enabled
 ```
 
-## Подключение к агенту
+## Connecting to an agent
 
-Сервер работает через stdio. Команда запуска:
+The server runs over stdio. Start command:
 
 ```bash
-bun --no-env-file /абсолютный/путь/maps-mcp/src/index.ts
+bun --no-env-file /absolute/path/maps-mcp/src/index.ts
 ```
 
-| Клиент | Как подключить |
+| Client | How to connect |
 |---|---|
 | Claude Code | `claude mcp add maps -- bun --no-env-file "$PWD/src/index.ts"` |
 | Codex | `codex mcp add maps -- bun --no-env-file "$PWD/src/index.ts"` |
-| Клиенты с JSON-конфигом (Cursor, Claude Desktop и другие) | `{"mcpServers": {"maps": {"command": "bun", "args": ["--no-env-file", "/абсолютный/путь/maps-mcp/src/index.ts"]}}}` |
+| Clients with a JSON config (Cursor, Claude Desktop, and others) | `{"mcpServers": {"maps": {"command": "bun", "args": ["--no-env-file", "/absolute/path/maps-mcp/src/index.ts"]}}}` |
 
-- **`--no-env-file` обязателен.** Без него bun подхватит `.env` из папки, откуда клиент запустил сервер, и тот перекроет настройки сервера.
-- **Если клиент не находит `bun`**, укажите полный путь из `which bun`. Графические клиенты часто не видят `PATH` оболочки.
+- **`--no-env-file` is required.** Without it, bun picks up the `.env` from the folder the client started the server in, and that file overrides the server's settings.
+- **If the client cannot find `bun`**, use the full path from `which bun`. GUI clients often do not see the shell's `PATH`.
 
-## Настройка
+## Configuration
 
-Настройки лежат в `.env` рядом с `package.json`, описание каждой — в [.env.example](.env.example). Переменные окружения из конфига клиента важнее `.env`.
+Settings live in `.env` next to `package.json`; each one is described in [.env.example](.env.example). Environment variables from the client config take precedence over `.env`.
 
-- `MAPS_MCP_GEOCODER` — `yandex_geocoder` (точнее, нужен ключ) или `nominatim` (без ключа). Без этой настройки геокодера нет.
-- `MAPS_MCP_ROUTER` — `valhalla` (есть грузовик, маршрут до 1500 км) или `osrm` (без предела дальности). Без этой настройки маршрутов нет.
-- `YANDEX_GEOCODER_API_KEY`, `YANDEX_SUGGEST_API_KEY`, `YANDEX_STATIC_API_KEY` — бесплатные ключи из [кабинета разработчика](https://developer.tech.yandex.ru/services), по ключу на продукт. Новый ключ может заработать только через час. Сервер держит суточный бюджет ниже лимитов Яндекса: за регулярное превышение ключ блокируют навсегда.
-- `MAPS_MCP_DISABLE` — выключить модули через запятую, например `osrm`.
-- Опечатка в имени модуля — сервер не стартует и пишет, что не так.
+- `MAPS_MCP_GEOCODER` — `yandex_geocoder` (more precise, needs a key) or `nominatim` (no key). Without this setting there is no geocoder.
+- `MAPS_MCP_ROUTER` — `valhalla` (has trucks, routes up to 1500 km) or `osrm` (no distance limit). Without this setting there are no routes.
+- `YANDEX_GEOCODER_API_KEY`, `YANDEX_SUGGEST_API_KEY`, `YANDEX_STATIC_API_KEY` — free keys from the [developer console](https://developer.tech.yandex.ru/services), one key per product. A new key may only start working after an hour. The server keeps the daily budget below Yandex's limits: regular overuse gets the key blocked permanently.
+- `MAPS_MCP_DISABLE` — modules to disable, comma-separated, e.g. `osrm`.
+- A typo in a module name — the server does not start and says what is wrong.
 
-## Разработка
+## Development
 
 ```bash
-bun test               # тесты
-bun run typecheck      # проверка типов
-bun run check          # отчёт о модулях и инструментах
-bun run smoke          # весь сервер на живых сервисах; bun run smoke osrm yandex_geocoder — с OSRM и геокодером Яндекса
-bun run fixtures       # перезаписать ответы сервисов для тестов
+bun test               # tests
+bun run typecheck      # type checking
+bun run check          # report on modules and tools
+bun run smoke          # whole server against live services; bun run smoke osrm yandex_geocoder — with OSRM and the Yandex geocoder
+bun run fixtures       # re-record the service responses used by the tests
 ```

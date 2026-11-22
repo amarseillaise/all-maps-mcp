@@ -1,8 +1,8 @@
 import type { Point } from '../../domain/geo.ts';
 
 /**
- * Декодирует линию в формате Google Encoded Polyline с точностью 6 знаков — так Valhalla
- * отдаёт форму маршрута. https://developers.google.com/maps/documentation/utilities/polylinealgorithm
+ * Decodes a line in the Google Encoded Polyline format with 6-digit precision, the way Valhalla
+ * returns the route shape. https://developers.google.com/maps/documentation/utilities/polylinealgorithm
  */
 export function decodePolyline6(encoded: string): Point[] {
   const points: Point[] = [];

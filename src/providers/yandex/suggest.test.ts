@@ -19,7 +19,7 @@ describe('yandex_suggest', () => {
       subtitle: 'Супермаркет · Оружейный переулок, 5',
       tags: ['business', 'supermarket'],
       distanceM: 1677,
-      // Не «Оружейный переулок, 5»: такой адрес геокодер находит в трёх городах.
+      // Not "Oruzheyny Lane, 5": the geocoder finds such an address in three cities.
       address: 'Россия, Москва, Оружейный переулок, 5',
     });
     expect(quota.taken).toBe(1);
@@ -30,7 +30,7 @@ describe('yandex_suggest', () => {
     await port.suggest({ text: 'x', limit: 5, types: ['biz', 'street'], area: { center: { lat: 55.7583, lon: 37.6116 }, radiusM: 2_000, strict: true } });
     const params = fetch.urls[0]?.searchParams;
     expect(params?.get('ll')).toBe('37.6116,55.7583');
-    expect(Number(params?.get('spn')?.split(',')[0])).toBeGreaterThan(Number(params?.get('spn')?.split(',')[1])); // по долготе шире
+    expect(Number(params?.get('spn')?.split(',')[0])).toBeGreaterThan(Number(params?.get('spn')?.split(',')[1])); // wider by longitude
     expect(params?.get('strict_bounds')).toBe('1');
     expect(params?.get('types')).toBe('biz,street');
     expect(params?.get('print_address')).toBe('1');

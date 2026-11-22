@@ -3,7 +3,7 @@ import type { Fetch } from '../src/platform/http.ts';
 
 type Recorded = { status: number; contentType?: string; body: unknown };
 
-/** Записанный ответ сервиса (bun run fixtures) как настоящий Response: тот же статус, тип и тело. */
+/** A recorded service response (bun run fixtures) as a real Response: the same status, type and body. */
 export async function fixtureResponse(name: string): Promise<Response> {
   const record = (await Bun.file(join(import.meta.dir, 'fixtures', `${name}.json`)).json()) as Recorded;
   const headers = { 'Content-Type': record.contentType || 'application/json' };
@@ -15,7 +15,7 @@ export async function fixtureResponse(name: string): Promise<Response> {
   return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: record.status, headers });
 }
 
-/** fetch, который отдаёт записанный ответ и запоминает запрошенные адреса. */
+/** fetch that returns the recorded response and remembers the requested URLs. */
 export function fixtureFetch(name: string): Fetch & { urls: URL[] } {
   const urls: URL[] = [];
   const fetch = async (url: URL) => {
@@ -25,7 +25,7 @@ export function fixtureFetch(name: string): Fetch & { urls: URL[] } {
   return Object.assign(fetch, { urls });
 }
 
-/** Счётчик-заглушка: считает списания, без файла. */
+/** Stub counter: counts charges, without a file. */
 export function countingQuota() {
   let taken = 0;
   return {
