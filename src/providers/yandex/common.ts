@@ -36,7 +36,7 @@ export const yandexError: ErrorMapper = (status, body) => {
     return {
       code: 'auth',
       message: `ключ отклонён${message ? `: ${message}` : ''}.`,
-      hint: 'Новый ключ активируется до 15 минут после создания; если прошло больше — проверьте ключ в .env.',
+      hint: 'Новый ключ начинает работать примерно через час после создания; если прошло больше — проверьте ключ в .env.',
     };
   }
   if (status === 400) return { code: 'invalid_input', message: `Яндекс отклонил запрос${message ? `: ${message}` : ''}.` };
