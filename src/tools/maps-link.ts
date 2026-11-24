@@ -11,20 +11,24 @@ const inputSchema = z.object({
   near: pointSchema.optional().describe('Центр поиска, например { lat: 55.7539, lon: 37.6208 }.'),
   points: z.array(pointSchema).min(2).max(10).optional().describe('Точки маршрута по порядку, от 2 до 10.'),
   mode: z.enum(LINK_MODES).optional().describe('Режим маршрута: car, transit, walk или bike.'),
-  traffic: z.boolean().optional().describe('Показать слой пробок; по умолчанию false.'),
+  traffic: z
+    .boolean()
+    .optional()
+    .describe('Показать слой пробок; только для action «point» и «search», по умолчанию false. В ссылке на маршрут Яндекс слой не принимает: пробки на маршруте включают в самих Картах.'),
 });
 
 type Input = z.infer<typeof inputSchema>;
 
+// No traffic for route: Yandex docs say a route link cannot set map layers, they stay as in the user's last session.
 const actionFields = {
-  point: ['point', 'zoom', 'traffic'],
-  search: ['text', 'near', 'zoom', 'traffic'],
-  route: ['points', 'mode'],
+  point: { required: 'point', optional: ['zoom', 'traffic'] },
+  search: { required: 'text', optional: ['near', 'zoom', 'traffic'] },
+  route: { required: 'points', optional: ['mode'] },
 } as const;
 
 function invalid(action: Input['action'], message: string): never {
-  const required = { point: 'point', search: 'text', route: 'points (от 2 до 10)' }[action];
-  throw new MapsError('invalid_input', message, { hint: `Для action="${action}" нужны поля: ${required}; допустимые дополнительные поля: ${actionFields[action].join(', ')}.` });
+  const { required, optional } = actionFields[action];
+  throw new MapsError('invalid_input', message, { hint: `Для action="${action}" нужно поле ${required}; можно добавить: ${optional.join(', ')}.` });
 }
 
 export const mapsLinkTool = defineTool('maps_link', 'links', (tool, port) => {
@@ -38,8 +42,9 @@ export const mapsLinkTool = defineTool('maps_link', 'links', (tool, port) => {
     },
     async (input) => {
       const { action } = input;
+      const allowed: readonly string[] = [actionFields[action].required, ...actionFields[action].optional];
       for (const field of Object.keys(input) as (keyof Input)[]) {
-        if (field !== 'action' && input[field] !== undefined && !(actionFields[action] as readonly string[]).includes(field)) {
+        if (field !== 'action' && input[field] !== undefined && !allowed.includes(field)) {
           invalid(action, `Поле ${field} не используется для этого действия.`);
         }
       }

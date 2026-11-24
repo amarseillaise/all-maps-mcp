@@ -46,16 +46,22 @@ describe('maps_link', () => {
     const missing = await c.callTool({ name: 'maps_link', arguments: { action: 'point' } });
     expect(missing.isError).toBe(true);
     expect(textOf(missing)).toContain('[invalid_input] Не задана точка.');
-    expect(textOf(missing)).toContain('нужны поля: point');
+    expect(textOf(missing)).toContain('нужно поле point; можно добавить: zoom, traffic');
 
     const foreign = await c.callTool({ name: 'maps_link', arguments: { action: 'point', point: a, text: 'лишнее' } });
     expect(foreign.isError).toBe(true);
     expect(textOf(foreign)).toContain('[invalid_input] Поле text не используется');
-    expect(textOf(foreign)).toContain('допустимые дополнительные поля: point, zoom, traffic');
+    expect(textOf(foreign)).toContain('нужно поле point; можно добавить: zoom, traffic');
 
     const badRoute = await c.callTool({ name: 'maps_link', arguments: { action: 'route', points: [a] } });
     expect(badRoute.isError).toBe(true);
     expect(textOf(badRoute)).toContain('points');
+
+    // An agent asked for traffic on a route link: Yandex does not accept layers there.
+    const routeTraffic = await c.callTool({ name: 'maps_link', arguments: { action: 'route', points: [a, a], traffic: true } });
+    expect(routeTraffic.isError).toBe(true);
+    expect(textOf(routeTraffic)).toContain('Поле traffic не используется');
+    expect(textOf(routeTraffic)).toContain('нужно поле points; можно добавить: mode');
 
     const badSearch = await c.callTool({ name: 'maps_link', arguments: { action: 'search', text: 'x', mode: 'car' } });
     expect(badSearch.isError).toBe(true);
