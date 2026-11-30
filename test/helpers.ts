@@ -6,7 +6,8 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import type { MapsModule } from '../src/modules.ts';
 import type { Fetch } from '../src/platform/http.ts';
-import { type App, createApp, type Env } from '../src/server.ts';
+import { type App, createApp, type Env } from '../src/app.ts';
+import { createMcpServer } from '../src/mcp.ts';
 import type { ToolDef } from '../src/tools/tool.ts';
 
 const cleanups: (() => Promise<void>)[] = [];
@@ -23,7 +24,7 @@ export function testApp(options: { modules: MapsModule[]; tools: ToolDef[]; env?
 
 /** A real MCP client connected to the server in the same process: no network and no ports. */
 export async function connect(app: App): Promise<Client> {
-  const handler = createMcpHandler(app.createServer);
+  const handler = createMcpHandler(() => createMcpServer(app));
   const transport = new StreamableHTTPClientTransport(new URL('http://maps.test/mcp'), {
     fetch: (url, init) => handler.fetch(new Request(String(url), init)),
   });

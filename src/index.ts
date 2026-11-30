@@ -5,7 +5,8 @@ import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import pkg from '../package.json' with { type: 'json' };
 import { MODULES, TOOLS } from './catalog.ts';
 import { reportLines } from './report.ts';
-import { type App, createApp } from './server.ts';
+import { type App, createApp } from './app.ts';
+import { createMcpServer } from './mcp.ts';
 
 // .env is looked up next to the server, not in the current folder: a client may start the server from anywhere.
 // Environment variables from the client config take precedence over .env: loadEnvFile does not overwrite them.
@@ -37,4 +38,4 @@ for (const line of reportLines(app.report)) log(line);
 for (const q of app.quotas()) log(`бюджет ${q.module}: осталось ${q.left} из ${q.budget} до ${q.resetsAt}`);
 if (process.argv.includes('--check')) process.exit(0);
 
-serveStdio(app.createServer);
+serveStdio(() => createMcpServer(app));

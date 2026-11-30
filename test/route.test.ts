@@ -87,6 +87,6 @@ describe('route', () => {
 
   test('регистрация падает, если модуль не объявил car', () => {
     const stub = routerModule({ modes: ['walk', 'bike'] });
-    expect(() => testApp({ modules: [stub.module], tools: [routeTool] }).createServer()).toThrow('не объявил обязательный режим car');
+    expect(() => testApp({ modules: [stub.module], tools: [routeTool] })).toThrow('не объявил обязательный режим car');
   });
 });

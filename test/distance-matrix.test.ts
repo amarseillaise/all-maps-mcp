@@ -64,6 +64,6 @@ describe('distance_matrix', () => {
 
   test('регистрация падает, если модуль не объявил car', () => {
     const stub = routerModule({ modes: ['walk', 'bike'] });
-    expect(() => testApp({ modules: [stub.module], tools: [distanceMatrixTool] }).createServer()).toThrow('не объявил обязательный режим car');
+    expect(() => testApp({ modules: [stub.module], tools: [distanceMatrixTool] })).toThrow('не объявил обязательный режим car');
   });
 });

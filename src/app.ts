@@ -1,5 +1,4 @@
 import { join } from 'node:path';
-import { McpServer } from '@modelcontextprotocol/server';
 import {
   type Bound,
   type BoundCapabilities,
@@ -12,8 +11,8 @@ import {
 import { createHttp, type Fetch } from './platform/http.ts';
 import { createQuota, type Quota, type QuotaStatus } from './platform/quota.ts';
 import { buildReport, type ModuleStatus, type Report, type ToolStatus } from './report.ts';
-import { registerStatus } from './tools/status.ts';
-import type { ToolDef } from './tools/tool.ts';
+import { statusResult } from './tools/status.ts';
+import type { BoundTool, ToolDef, ToolResult } from './tools/tool.ts';
 
 export type Env = Readonly<Record<string, string | undefined>>;
 
@@ -33,11 +32,12 @@ export type App = {
   report: Report;
   /** Remaining daily budgets, as of the call rather than the startup. */
   quotas(): QuotaStatus[];
-  /** A new MCP server instance. Modules and their request queues are shared by all instances. */
-  createServer(): McpServer;
+  version: string;
+  /** Available tools bound to their modules, in catalog order. Modules and their request queues are shared by all callers. */
+  tools: readonly BoundTool[];
+  /** The maps_status answer as of the call. */
+  status(): ToolResult;
 };
-
-const INTRO = 'Карты по России: Яндекс Карты и OpenStreetMap. Координаты — объект { lat, lon }.';
 
 /**
  * Starts the modules, binds capabilities to modules, and decides which tools are available.
@@ -56,17 +56,16 @@ export function createApp(options: AppOptions): App {
       : // bindCapabilities sets a reason for each capability it did not bind.
         { name: tool.name, available: false, reason: missing.get(tool.requires) as string };
   });
+  // Binding happens once at startup: a tool that cannot be built is a configuration error, not a failure on first call.
+  const bound = options.tools.filter((tool) => capabilities[tool.requires]).map((tool) => tool.bind(capabilities));
   const report = buildReport([...started.values()].map((m) => m.status), tools);
 
   return {
     report,
     quotas: () => quotas.map((quota) => quota.status()),
-    createServer() {
-      const server = new McpServer({ name: 'maps', version: options.version }, { instructions: `${INTRO} ${report.summary}` });
-      registerStatus(server, report, () => quotas.map((quota) => quota.status()));
-      for (const tool of options.tools) if (capabilities[tool.requires]) tool.register(server, capabilities);
-      return server;
-    },
+    version: options.version,
+    tools: bound,
+    status: () => statusResult(report, quotas.map((quota) => quota.status())),
   };
 }
 
