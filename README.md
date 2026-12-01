@@ -55,6 +55,40 @@ bun --no-env-file /absolute/path/all-maps-mcp/src/index.ts
 - **`--no-env-file` is required.** Without it, bun picks up the `.env` from the folder the client started the server in, and that file overrides the server's settings.
 - **If the client cannot find `bun`**, use the full path from `which bun`. GUI clients often do not see the shell's `PATH`.
 
+## HTTP mode
+
+HTTP mode serves the REST API and MCP from one local process. Set `MAPS_MCP_HTTP_TOKEN` in `.env` to a random secret of at least 32 characters (for example, `openssl rand -hex 32`), then start it:
+
+```bash
+bun run serve
+```
+
+The server listens on `127.0.0.1:8787` by default. Set `MAPS_MCP_HTTP_PORT` to change the port. Every route requires `Authorization: Bearer <token>`.
+
+| Method and path | Result |
+|---|---|
+| `POST /v1/<tool name>` | Tool result as JSON; `static_map` returns a PNG image |
+| `GET /v1/status` | Module and tool availability, plus quota status |
+| `GET /openapi.json` | OpenAPI 3.1 document for available tools |
+| `/mcp` | MCP over Streamable HTTP |
+
+Errors use `{ "error": { "code": "...", "message": "...", "module": "...", "hint": "..." } }`; `module` and `hint` are included when present. Statuses are 400 for invalid input, 401 for a missing or wrong token, 422 for `no_route` and `too_far`, 429 for `quota_exhausted`, 502 for provider and Yandex authentication failures, 503 for unavailable tools, and 500 for internal errors. Unknown paths return 404 and unsupported methods return 405.
+
+For example, `maps_link` builds a link locally and needs no network:
+
+```bash
+curl http://127.0.0.1:8787/v1/maps_link \
+  -H "Authorization: Bearer $MAPS_MCP_HTTP_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"action":"point","point":{"lat":55.7539,"lon":37.6208}}'
+```
+
+Connect Claude Code to its MCP endpoint:
+
+```bash
+claude mcp add --transport http maps http://127.0.0.1:8787/mcp --header "Authorization: Bearer $MAPS_MCP_HTTP_TOKEN"
+```
+
 ## Configuration
 
 Settings live in `.env` next to `package.json`; each one is described in [.env.example](.env.example). Environment variables from the client config take precedence over `.env`.
