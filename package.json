@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
+    "highs": "1.16.0",
     "osrm-text-instructions": "0.15.0",
     "zod": "^4.2.0"
   },
