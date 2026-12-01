@@ -15,8 +15,9 @@ No keys needed:
 | `search_places` | places nearby by category or name: pharmacies, cafes, ATMs and 30 more categories | `nominatim` |
 | `route` | route by car, on foot, or by bicycle; Valhalla also does trucks | `valhalla` or `osrm` |
 | `distance_matrix` | distances and times between sets of points | `valhalla` or `osrm` |
-| `route_optimize` | exact optimal visiting order for up to 30 points and a depot | `valhalla` or `osrm` |
+| `route_optimize` | starts the exact optimal visiting order for up to 30 points and a depot; returns a `task_id` | `valhalla` or `osrm` |
 | `maps_link` | link to Yandex Maps: a point, a search, a route — including traffic and public transport | `yandex_links` |
+| `task_status` | state and result of a calculation started by `route_optimize`; present only when a task tool is available | — |
 | `maps_status` | which modules are enabled, what is unavailable, how many Yandex requests are left | — |
 
 With free Yandex keys, also:
@@ -28,7 +29,7 @@ With free Yandex keys, also:
 
 `route` has no traffic or public transport: for those, the agent gives a link from `maps_link`.
 
-`route_optimize` proves the exact best visit order by travel time, with the depot as both start and finish. The Valhalla module handles the public server's matrix limits; 30 points can take up to about two minutes. If the public matrix misses a route cell, the module rebuilds it through `/route` and logs each such refill.
+`route_optimize` proves the exact best visit order by travel time, with the depot as both start and finish. The Valhalla module handles the public server's matrix limits; 30 points can take up to about two or three minutes, longer than proxies and MCP clients wait, so the tool does not answer with the order. It answers at once with `{ "task_id": "…", "status": "working" }`, and the caller asks `task_status` with that `task_id` every few seconds until the status is `completed` (the order is in `result`) or `failed` (the reason is in `error`). Input mistakes, such as duplicate ids, are rejected at once and start no task. Tasks live in the server's memory: a finished task is kept for one hour, and all of them are lost on restart. The calculation is deterministic, so a lost task is simply started again. If the public matrix misses a route cell, the module rebuilds it through `/route` and logs each such refill.
 
 ## Installation
 
@@ -70,12 +71,29 @@ The server listens on `127.0.0.1:8787` by default. Set `MAPS_MCP_HTTP_PORT` to c
 
 | Method and path | Result |
 |---|---|
-| `POST /v1/<tool name>` | Tool result as JSON; `static_map` returns a PNG image |
+| `POST /v1/<tool name>` | Tool result as JSON; `static_map` returns a PNG image; `route_optimize` answers `202` with a `task_id` |
+| `POST /v1/task_status` | Body `{ "task_id": "…" }`; answers `200` with the task state (see below) |
 | `GET /v1/status` | Module and tool availability, plus quota status |
 | `GET /openapi.json` | OpenAPI 3.1 document for available tools |
 | `/mcp` | MCP over Streamable HTTP |
 
-Errors use `{ "error": { "code": "...", "message": "...", "module": "...", "hint": "..." } }`; `module` and `hint` are included when present. Statuses are 400 for invalid input, 401 for a missing or wrong token, 422 for `no_route` and `too_far`, 429 for `quota_exhausted`, 502 for provider and Yandex authentication failures, 503 for unavailable tools, and 500 for internal errors. Unknown paths return 404 and unsupported methods return 405.
+`route_optimize` runs as a task, so it answers at once with `202`:
+
+```json
+{ "task_id": "0b6f2c1e-8d4a-4f3b-9a57-2d1c6e9b7a10", "status": "working" }
+```
+
+`POST /v1/task_status` answers `200` in every case where the task is known, including a task that failed:
+
+```json
+{ "task_id": "…", "status": "working" }
+{ "task_id": "…", "status": "completed", "result": { "order": ["p2", "p1"], "legs": [], "total": {}, "optimal": true, "source": "valhalla", "attribution": "…" } }
+{ "task_id": "…", "status": "failed", "error": { "code": "no_route", "message": "…", "module": "valhalla", "hint": "…", "point_ids": ["p51"] } }
+```
+
+`result` is exactly what the tool returned before it became a task, and `error` has the shape of the error body below. A `task_id` that never existed, or whose task finished more than an hour ago, gives `404` with `not_found`. `task_status` is served over REST, MCP and OpenAPI only while at least one task tool is available. Tasks are shared by REST and MCP: one started over REST can be read through `/mcp` and back.
+
+Errors use `{ "error": { "code": "...", "message": "...", "module": "...", "hint": "..." } }`; `module` and `hint` are included when present. Statuses are 400 for invalid input, 401 for a missing or wrong token, 422 for `no_route` and `too_far`, 429 for `quota_exhausted`, 502 for provider and Yandex authentication failures, 503 for unavailable tools, 404 for `not_found`, and 500 for internal errors. Unknown paths also return 404 and unsupported methods return 405.
 
 For example, `maps_link` builds a link locally and needs no network:
 

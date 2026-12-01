@@ -1,16 +1,12 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import type { App } from './app.ts';
-import { type ErrorCode, MapsError } from './domain/errors.ts';
+import type * as z from 'zod/v4';
+import { type ErrorCode, internalError, MapsError } from './domain/errors.ts';
 import { createMcpServer } from './mcp.ts';
 import { createOpenApi } from './openapi.ts';
+import { TASK_STATUS_NAME, taskStatusInput } from './tools/task-status.ts';
 import type { BoundTool } from './tools/tool.ts';
-
-type HttpErrorBody = { error: { code: string; message: string; module?: string; hint?: string; point_ids?: readonly string[] } };
-
-function errorBody(error: MapsError): HttpErrorBody {
-  return { error: { code: error.code, message: error.message, ...(error.module ? { module: error.module } : {}), ...(error.hint ? { hint: error.hint } : {}), ...(error.pointIds ? { point_ids: error.pointIds } : {}) } };
-}
 
 /** A table rather than a chain of conditions: a new ErrorCode does not compile until it gets a status. */
 const STATUS: Record<ErrorCode, number> = {
@@ -21,6 +17,7 @@ const STATUS: Record<ErrorCode, number> = {
   provider_unavailable: 502,
   // Our Yandex key is wrong: the server is at fault, not the caller.
   auth: 502,
+  not_found: 404,
 };
 
 function json(body: unknown, status = 200, headers?: Record<string, string>): Response {
@@ -42,30 +39,47 @@ function invalidInput(message: string): Response {
 
 function toolFailure(error: unknown): Response {
   if (error instanceof MapsError) {
-    return json(errorBody(error), STATUS[error.code]);
+    return json({ error: error.toJson() }, STATUS[error.code]);
   }
-  const failure = error instanceof Error ? error : new Error(String(error));
-  console.error(failure.stack ?? failure.message);
-  return json({ error: { code: 'internal', message: 'Внутренняя ошибка сервера' } }, 500);
+  return json({ error: internalError(error) }, 500);
 }
 
-async function callTool(tool: BoundTool, request: Request): Promise<Response> {
+/** The JSON body checked against the tool's input schema, or the 400 answer to send back. Input errors never reach a tool or create a task. */
+async function readInput<S extends z.ZodObject>(schema: S, request: Request): Promise<{ args: z.output<S> } | { response: Response }> {
   let body: unknown = {};
   const raw = await request.text();
   if (raw.trim()) {
     try { body = JSON.parse(raw) as unknown; }
-    catch { return invalidInput('Некорректный JSON.'); }
+    catch { return { response: invalidInput('Некорректный JSON.') }; }
   }
-  const parsed = tool.input.safeParse(body);
+  const parsed = schema.safeParse(body);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((issue) => `${issue.path.join('.') || '(корень)'}: ${issue.message}`);
-    return invalidInput(issues.join('; '));
+    return { response: invalidInput(issues.join('; ')) };
   }
+  return { args: parsed.data };
+}
+
+async function callTool(app: App, tool: BoundTool, request: Request): Promise<Response> {
+  const input = await readInput(tool.input, request);
+  if ('response' in input) return input.response;
   try {
-    const result = await tool.call(parsed.data);
+    // 202: the calculation has only started. It is left to run in the app, so this answer does not wait for it.
+    if (tool.task) return json(app.tasks.start(tool, input.args).data, 202);
+    const result = await tool.call(input.args);
     if (!tool.image) return json(result.data);
     if (!result.image) throw new Error(`Инструмент ${tool.name} объявил картинку, но не вернул её`);
     return new Response(result.image, { status: 200, headers: { 'content-type': 'image/png' } });
+  } catch (error) {
+    return toolFailure(error);
+  }
+}
+
+async function taskStatus(app: App, request: Request): Promise<Response> {
+  const input = await readInput(taskStatusInput, request);
+  if ('response' in input) return input.response;
+  try {
+    return json(app.tasks.status(input.args.task_id).data);
   } catch (error) {
     return toolFailure(error);
   }
@@ -88,7 +102,9 @@ export function createHttpHandler(app: App, options: { token: string }): { fetch
         if (pathname.startsWith('/v1/')) {
           const name = pathname.slice('/v1/'.length);
           const tool = byName.get(name);
-          if (tool) return request.method === 'POST' ? await callTool(tool, request) : json({ error: { code: 'method_not_allowed', message: 'Метод не поддерживается.' } }, 405, { allow: 'POST' });
+          const isTaskStatus = name === TASK_STATUS_NAME && app.taskTools.length > 0;
+          if (isTaskStatus) return request.method === 'POST' ? await taskStatus(app, request) : json({ error: { code: 'method_not_allowed', message: 'Метод не поддерживается.' } }, 405, { allow: 'POST' });
+          if (tool) return request.method === 'POST' ? await callTool(app, tool, request) : json({ error: { code: 'method_not_allowed', message: 'Метод не поддерживается.' } }, 405, { allow: 'POST' });
           const reason = unavailable.get(name);
           if (reason) return json({ error: { code: 'unavailable', message: reason } }, 503);
         }

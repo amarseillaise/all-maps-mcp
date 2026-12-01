@@ -27,6 +27,11 @@ export type BoundTool = {
   output: Schema;
   /** The answer is a PNG: REST sends the image itself instead of the JSON data. */
   image: boolean;
+  /**
+   * The tool runs as a task: a call answers at once with a task_id, and the result (output) is read through task_status.
+   * Transports then advertise the start shape, not output, as the answer of the call.
+   */
+  task: boolean;
   /** Runs the tool on arguments already validated by input. Throws MapsError on errors the caller can fix. */
   call(args: unknown): Promise<ToolResult>;
 };
@@ -42,6 +47,8 @@ export type ToolConfig<In extends Schema, Out extends Schema> = {
   output: Out;
   /** Set when every answer carries a PNG image. */
   image?: true;
+  /** Set when the calculation outlasts what proxies and MCP clients wait for: it starts as a task. */
+  task?: true;
 };
 
 /** Handler: argument types come from input, data types from output. */
@@ -96,12 +103,24 @@ function bindTool<In extends Schema, Out extends Schema>(name: string, module: M
     input: config.input,
     output: config.output.extend(sourceFields),
     image: config.image === true,
+    task: bindTask(name, config),
     async call(args) {
       // The transport has validated args against config.input, so they have its output type.
       const { data, text, image } = await run(args as z.output<In>);
       return { data: { ...data, source: module.id, attribution: module.attribution }, text, image };
     },
   };
+}
+
+/** A task's result is JSON data that task_status carries, so a PNG answer cannot be one. */
+function bindTask(name: string, config: { task?: true; image?: true }): boolean {
+  if (config.task && config.image) throw new Error(`Инструмент ${name} не может быть и задачей, и картинкой`);
+  return config.task === true;
+}
+
+/** The text of an answer with the line every tool adds: where the data came from. */
+export function withAttribution(text: string, module: ModuleInfo): string {
+  return `${text}\n\nИсточник: ${module.attribution}.`;
 }
 
 const sourceFields = {

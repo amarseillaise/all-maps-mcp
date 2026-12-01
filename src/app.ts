@@ -11,6 +11,7 @@ import {
 import { createHttp, type Fetch } from './platform/http.ts';
 import { createQuota, type Quota, type QuotaStatus } from './platform/quota.ts';
 import { buildReport, type ModuleStatus, type Report, type ToolStatus } from './report.ts';
+import { createTaskStore, type TaskStore } from './tasks.ts';
 import { statusResult } from './tools/status.ts';
 import type { BoundTool, ToolDef, ToolResult } from './tools/tool.ts';
 
@@ -27,6 +28,8 @@ export type AppOptions = {
   fetch?: Fetch;
   log?: (line: string) => void;
   debug?: boolean;
+  /** The clock for task expiry; tests move it instead of waiting. */
+  now?: () => number;
 };
 
 export type App = {
@@ -36,6 +39,13 @@ export type App = {
   version: string;
   /** Available tools bound to their modules, in catalog order. Modules and their request queues are shared by all callers. */
   tools: readonly BoundTool[];
+  /**
+   * Tasks of the task tools. They live in the app, not in a transport: an MCP server is built anew for each session,
+   * and a task started over REST must be visible over MCP and back.
+   */
+  tasks: TaskStore;
+  /** The bound tools that start as a task; task_status is served only when there is at least one. */
+  taskTools: readonly BoundTool[];
   /** The maps_status answer as of the call. */
   status(): ToolResult;
 };
@@ -66,6 +76,8 @@ export function createApp(options: AppOptions): App {
     quotas: () => quotas.map((quota) => quota.status()),
     version: options.version,
     tools: bound,
+    tasks: createTaskStore({ now: options.now }),
+    taskTools: bound.filter((tool) => tool.task),
     status: () => statusResult(report, quotas.map((quota) => quota.status())),
   };
 }

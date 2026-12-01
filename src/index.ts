@@ -55,7 +55,7 @@ if (process.argv.includes('--http')) {
   Bun.serve({
     hostname: '127.0.0.1',
     port,
-    // Bun otherwise drops unanswered requests after 10 seconds; route_optimize can take several minutes.
+    // Bun otherwise drops unanswered requests after 10 seconds, and a call queued behind a module's 1 request/second throttle can wait longer.
     idleTimeout: 0,
     fetch: handler.fetch,
   });
