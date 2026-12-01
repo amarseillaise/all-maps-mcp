@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "start": "bun --no-env-file src/index.ts",
+    "serve": "bun --no-env-file src/index.ts --http",
     "check": "bun --no-env-file src/index.ts --check",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
