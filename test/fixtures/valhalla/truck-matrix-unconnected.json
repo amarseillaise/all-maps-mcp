@@ -1,0 +1,52 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/sources_to_targets",
+    "body": {
+      "sources": [
+        {
+          "lat": 58.0485,
+          "lon": 38.8584,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 58.45,
+          "lon": 38.35,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "targets": [
+        {
+          "lat": 58.0485,
+          "lon": 38.8584,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 58.45,
+          "lon": 38.35,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "costing": "truck",
+      "costing_options": {
+        "truck": {
+          "weight": 10
+        }
+      },
+      "units": "kilometers"
+    }
+  },
+  "recordedAt": "2026-12-01T18:26:28.241Z",
+  "status": 400,
+  "contentType": "application/json;charset=utf-8",
+  "body": {
+    "error_code": 170,
+    "error": "Locations are in unconnected regions. Go check/edit the map at osm.org",
+    "status_code": 400,
+    "status": "Bad Request"
+  }
+}

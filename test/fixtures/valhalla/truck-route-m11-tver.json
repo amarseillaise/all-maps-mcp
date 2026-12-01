@@ -1,0 +1,87 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/route",
+    "body": {
+      "locations": [
+        {
+          "lat": 56.2037142,
+          "lon": 36.8238464,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 56.8587,
+          "lon": 35.9176,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "costing": "truck",
+      "costing_options": {
+        "truck": {
+          "weight": 10
+        }
+      },
+      "units": "kilometers",
+      "directions_type": "none"
+    }
+  },
+  "recordedAt": "2026-12-01T18:26:30.456Z",
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "body": {
+    "trip": {
+      "locations": [
+        {
+          "type": "break",
+          "lat": 56.203714,
+          "lon": 36.823846,
+          "side_of_street": "right",
+          "original_index": 0
+        },
+        {
+          "type": "break",
+          "lat": 56.8587,
+          "lon": 35.9176,
+          "original_index": 1
+        }
+      ],
+      "legs": [
+        {
+          "summary": {
+            "has_time_restrictions": false,
+            "has_toll": true,
+            "has_highway": true,
+            "has_ferry": false,
+            "min_lat": 56.203553,
+            "min_lon": 35.914048,
+            "max_lat": 56.858658,
+            "max_lon": 36.82359,
+            "time": 4943.979,
+            "length": 101.099,
+            "cost": 5433.641
+          },
+          "shape": "cqkejBkapfeA_LjYoVtx@c\\xoB_c@lrAcdApoDcbAz_Ek|Eb`TcpEd|SokAt}EwsCbrImJrZojEvsMcpArfDkaBltDonBvbEqqBt~DwiCpfEcWd`@yk@f{@ml@lz@}l@xx@im@rw@ym@hv@iX`[aUbYun@ts@go@lr@so@bq@cp@xo@kp@hn@_q@zl@gq@rk@uq@hj@{q@th@ir@lg@sr@lf@cb@zYoNzJsOrK_c@lZur@rf@yhj@ju_@}xFr}DgyCb_CwF`Eeg@|[_{@|m@wmAdeAgfApiAozDdhFqy@xlAwqFpbKyh@p~@mEtHykGb{KozBvqEutBnkF_g@rrAkaBl|Fwb@vjB_eAnqEwpBvhLut@vnEaSvhAuLfo@ic@rmBcsAhhFsyA`eF_kBhcFgrAfxCeZpo@}JhTadB|hDueB~lCs_C~`DciCvsCm{BvzB{qArcA_`B|hA{dBhiAid@|YsoAzy@wuAf~@gfVl}OuIxFomRjlM_`@rXu_Az|@o`A`aAsbAxlAa}LpaPidEbqF{Vr[adKzjNwaMxaPgFxGcbBhwBwxDnyEuyFpoGibFnqEiwCreCyz@jp@_kKvdHci@pYq^zRgmBv`Aa|BfgAmcMhdG{sB~dAavWpgMw^nQqU~JyS`J_iDnyAw~CxoAiLvDaShLgh@nParD~gA_gAxVwn@nPy^hJwjC`i@ys@hMm}F~q@gyD|\\e{CrMkcDpDciKuEc[GqXUomAWegAUirA[ytFlD_gC`Kaj@nE{_D|`@qnFpcAkpF|`ByhGzeCg{D`nB}yGvlE_\\vVmtElcEikAliAuaDplDwfC`cD{mMpnPyzDfeEyeEbkDciEbnCkhDn`BaG`C}sGd_CglNlcFwZdKs`OryEinEffB}aNjoFymTjwJymBt{@e`@jDiMd@wJ}AgKwBeNcGaJ}FsQqOyJ_JaFmGgF_DgF_AcEr@}C|AgD~BaDvE}DxKkAfHq@lJWjIp@vTpDde@zHxz@jQbyB`G`v@nQzeBj@hTCfTg@hPu@`O_BpMuBhM{GrSmIbT{HfQqb@fc@s^rn@eEjHoCrEiYnf@aZ~bAi\\xc@iUvRyCfCoU_kAs\\mgBkv@kuDen@kzCoS_aAiLsi@ykAutF}TyyA_EiZgCmS}@gIq@{Gg@_H[cHQgHEiHEqiEdB{`Cd@yp@BgK@gDLud@g@{rAkBilB{B{q@qAoe@}@q[eAog@OaKyY`QmVbOwD~Bes@`a@eaApk@cdAfm@qh@n[sbBfaAsp@p_@g}@pg@qZ~QwIjFko@d`@{J`G_DpBytAjy@s]vS_jArr@uYhPkc@`Rgg@bSwf@bQck@zQ_|A|g@ca@|OaQfI}WfO{wAt{@}vAnz@gnDfyBkvAx{@avAjv@qhOpgJwjD~tBozA~~@qdGzsDerApx@wiK~oGcxIvmFq|BxuAwg@f[eoFbeDyaDtoBqbB|cAgV`Oer@`c@onJt|FgfAhp@}k@`^m~@nl@_x@vd@{EpC_EzBcJnFapAdu@_[hOmLzE{LlEgBn@}u@rXgp@lWkW|KeF|BcFrC_FdD{EvDuEjEoE|EkEnFcE`G}DnGuD`HmDpHeD~H}ClIsCxIkCdJaCrJ{BdJcClK_Ldi@u{@f}DgY`pAid@vpBuQvv@uRzx@g~@zoDmW~cAqAlFyRvw@yP`n@ub@r}AyuEfwQyA|F{d@vhBmcBfwGax@r{Ce~AbeGw[boAwHn[od@ffBeF`Se~@rtDgL|d@wW`fAaEpPyDfOiF`To_@`zAawB~jIuLvd@elA~wEumA`|Ewk@b`CkDhNsCnKaUxz@wy@rdDqJ|_@uuCtbLkoBd|Hoc@ppAef@vtAeQp`@uUvf@{{HlmP}@jBgFhLgFnLcFrL_FzL}E~L{EbMuEhMsEnMoErMmExMiE|MeE`NcEfN{cAvjDcpAriE}`@ztAgEvN{FfSam@zrBcBdG}`@ttAoxBnvHsD`MuD|LyDxL{DrL}DpLaEjLeEhLuEdM{E~L}EzLaFtLiF~LmFzLoFrLsFnLuFhLyF`L}F|K_GvKaHfMcHfMsWte@sLlTib@lv@a^xo@gz@xzAecBd{CggAtoBi`AzdBaaA`fBaLhSyt@|rAq}@p`Bs`Db{Fm{@n}AsG|LmGbMmGfMiGlMiGpMeGvMaGxM_G`N}FbN{FhNwFlNuFpNqFvNoFzNmF~NiFbOgFfOeFjOaFpO}ErO{ExOyEzOuE~OsEdPoEfPkEjPkExOsEtRoFdTyg@ldCyAfHmsAj{Gmd@~|Bmi@~mCyhCznMgEdSUfAgn@`~CwH~_@kHr^uF|Xg{FjpYcKxg@g`Ad|EcJvd@qc@r{Bm@xCuXduAi@nC{BdLs}@rrEcIla@o`AnzEmi@hoCy}BhmL}q@xiD{B~KsPxz@m@zC{`At|EiAzFsEdUwhAxvFqd@l~B[~Ace@~cCif@|_CeBzI}CtOceAxkFu@rDu@zDmDnQ_X|sAsYbwAa@nBqlCx{Mms@xoDkq@vjDcAfFqDbRqpCdoNu^xkB_}AjzHkn@d~Cwk@zwCkp@zfDyzCdnOeFlW_g@|hCiO~v@mS~dAsE|UuKtj@{nAxoG_oDnqQgEbT{wBfvKcTbfAsZf|Aga@btBob@~wByIzc@yC`Oq@jDaI|_@gRx_AyGt\\un@lcDcYdvA{XztA_}@xoEsFbYkS`eAiM~n@aGpZuRnbAsD|QqTpiAqIhc@qFfYo\\dfBg^rgByPvz@yk@tyCce@z}BiMrs@}Jld@}X`xAofAzqFwr@~oDuOpu@q^lkBm~@huEoTpiA{S|jA{Hj_@a|@lkE{cAjhF}AbI_O~u@uk@zvC{cAbiFaCvLmAnGwEbV}DdSi|@nmEkj@frCqD|RwAfH{DrRs]|dBgFdWcOv{@}`@rpBwNxs@o@dDwd@n_CqPvy@_Qb{@oC|MeAjFaDzOqAnGyBfKqTjeAeTzhAsKvj@eCtMeEnTyMrr@iIzb@gOjw@oGt\\}SvgA}w@r_EuC|N{D~RaC~LaFdWwAnHw@rEy`@|tB}Lxo@cMlp@wRzdAgE`UcDvQq@pDaTbkAqAdH}FlZk`@hsBmZn~AwTvjA}DbSoDhR{B`Me@fCmT~jAuN|v@yj@n{CcXpxAgWluA}ApIoFvYsDdS{Xj{AeHr_@_Izb@ka@tyB{[~eB}RdfA{Hfb@yCbPs@vDo@hDkArG}B~LyBrLqSlhAgLtn@iGr\\aEtT{ClPiDvQgN~t@cf@fiCgRnbAgi@lsCul@j_D}B|LeFdXuH`a@iAdGmA`Gq@~C[~AsAzFuAvFyAtF{AnF_BlFaBfFsw@ltB{h@xuAeH`RoIvTaBjEkInTiJnVcPpb@es@bkBsOja@yBzFsAnDsEzL_A~BsOna@cEnKk|@d~ByGfQyB|FyD`KaEnKeEvKiLrZiKpXeDvIqsBfpFmBfEmBbEmEnI_BlCq@hAm@~@_AvA_@l@cB`CiBfB}DxFgBpBiBjBiBdBiBbBkB~AmBxAoBtAab@vXeZ~R}EfD_yA|`AcBhAyHdFsOfJyGjEoFlD_d@zYoe@lZcl@d`@kXzQgm@ha@_YfRgAt@iDzCiD`DgDdDeDlDaEtEIJsDpE{DbFwDlFuDtFaPlVaHlKsDtFwKpPw`@fm@_DxEcb@dn@_Yza@am@|_A_FhIu\\lj@in@faAsV`_@i}@vvA_FrHgf@zt@m]vh@cEjGiEpGuMtOoCfEqiA|eBw~BzpDk\\ng@kUx]uUh^yhD~hFiDhFke@|s@unAzlBg_@lk@yu@njAmM|RmC~D}@vAc@x@mCfEcDlKaA|Ci@vBcDnM}GbVsC~JqDhMsRzq@wAbFiDtLgLba@eKv^_DtK{b@d{A}P|l@sBlHoA|ElEjG~CjEvRpXhCrDpSpYhXt_@fBdCx@jA|[ld@tC`ElD~ElBnCx_@ji@lK~Nv@jAfL`PvArBjDzEw`@lqAyCtJ_Mba@qIjYcFfQyEzP}BxJ{B~JuBbKoBfKkBlKgBpKaBtK}AxKwA|KsA~KoBzQ_BlQe@hFY~D]zE}EbaAcA|a@WdPMhrAX~p@H`N@xCBlFJ`VQpNkAbBmAdBcAbIeAvjBK`W}Atr@eGv`B]bJkQbwBK~@Sv@Yn@Y\\[T_@J]@]Ie_@mOeFuBmP~oBiDta@_@lEyYgL_k@sTgDqAm]}MyB{@}d@sQ_C_AqBw@ua@}OmEeBmKeEsMeFgBs@aA_@{L{EeXmKkE_B}L{EoAe@oMeFsCgAyKiE}a@ePuMeFiFsBuj@mTiDsAsXsK"
+        }
+      ],
+      "summary": {
+        "has_time_restrictions": false,
+        "has_toll": true,
+        "has_highway": true,
+        "has_ferry": false,
+        "min_lat": 56.203553,
+        "min_lon": 35.914048,
+        "max_lat": 56.858658,
+        "max_lon": 36.82359,
+        "time": 4943.979,
+        "length": 101.099,
+        "cost": 5433.641
+      },
+      "status_message": "Found route between points",
+      "status": 0,
+      "units": "kilometers",
+      "language": "en-US"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/sources_to_targets",
+    "body": {
+      "sources": [
+        {
+          "lat": 56.8587,
+          "lon": 35.9176,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 56.2037142,
+          "lon": 36.8238464,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "targets": [
+        {
+          "lat": 56.8587,
+          "lon": 35.9176,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 56.2037142,
+          "lon": 36.8238464,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "costing": "truck",
+      "costing_options": {
+        "truck": {
+          "weight": 10
+        }
+      },
+      "units": "kilometers"
+    }
+  },
+  "recordedAt": "2026-12-01T18:26:27.162Z",
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "body": {
+    "sources_to_targets": [
+      [
+        {
+          "from_index": 0,
+          "to_index": 0,
+          "time": 0,
+          "distance": 0,
+          "cost": 1657.346,
+          "begin_heading": 308.5,
+          "end_heading": 308.5,
+          "begin_lat": 56.858796,
+          "begin_lon": 35.91774,
+          "end_lat": 56.858796,
+          "end_lon": 35.91774
+        },
+        {
+          "from_index": 0,
+          "to_index": 1,
+          "time": 6006,
+          "distance": 120.447,
+          "cost": 8362.449,
+          "begin_heading": 308.5,
+          "end_heading": 311.5,
+          "begin_lat": 56.858796,
+          "begin_lon": 35.91774,
+          "end_lat": 56.203553,
+          "end_lon": 36.82359
+        }
+      ],
+      [
+        {
+          "from_index": 1,
+          "to_index": 0,
+          "time": null,
+          "distance": null,
+          "cost": null
+        },
+        {
+          "from_index": 1,
+          "to_index": 1,
+          "time": 0,
+          "distance": 0,
+          "cost": 0,
+          "begin_heading": 311.5,
+          "end_heading": 311.5,
+          "begin_lat": 56.203553,
+          "begin_lon": 36.82359,
+          "end_lat": 56.203553,
+          "end_lon": 36.82359
+        }
+      ]
+    ],
+    "sources": [
+      {
+        "lat": 56.858658,
+        "lon": 35.917624
+      },
+      {
+        "lat": 56.203553,
+        "lon": 36.82359
+      }
+    ],
+    "targets": [
+      {
+        "lat": 56.858658,
+        "lon": 35.917624
+      },
+      {
+        "lat": 56.203553,
+        "lon": 36.82359
+      }
+    ],
+    "units": "kilometers",
+    "algorithm": "costmatrix",
+    "warnings": [
+      {
+        "code": 400,
+        "text": "CostMatrix turned off destination-only on a second pass for connections: 2"
+      }
+    ]
+  }
+}

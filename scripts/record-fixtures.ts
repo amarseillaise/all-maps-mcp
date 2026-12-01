@@ -23,6 +23,12 @@ const VLADIVOSTOK = { lat: 43.1155, lon: 131.8855 };
 const BARENTS_SEA = { lat: 72.0, lon: 40.0 };
 const RYBINSK_RESERVOIR = { lat: 58.45, lon: 38.35 };
 const SAINT_PETERSBURG = { lat: 59.9386, lon: 30.3141 };
+// Truck matrix: the public Valhalla matrix (costmatrix) returns no path between a fuel station on the M-11
+// motorway and Tver, while /route builds one. Rybinsk is a land point next to RYBINSK_RESERVOIR.
+const TVER = { lat: 56.8587, lon: 35.9176 };
+const M11_STATION = { lat: 56.2037142, lon: 36.8238464 };
+const RYBINSK = { lat: 58.0485, lon: 38.8584 };
+const TRUCK_10T = { costing: 'truck', costing_options: { truck: { weight: 10 } }, units: 'kilometers' };
 const GOGLAND = { lat: 60.0464, lon: 26.9719 }; // island with roads but no bridge: not reachable by car // middle of a reservoir: the nearest road is over 1 km away
 
 // Snap a point to a road: no farther than 1 km. Valhalla: radius is soft, search_cutoff is a hard limit.
@@ -82,6 +88,14 @@ const FIXTURES: Fixture[] = [
   },
   { name: 'valhalla/error-too-far', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, VLADIVOSTOK].map(valhallaPoint), costing: 'auto' } },
   { name: 'valhalla/error-no-path', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, VDNH], costing: 'bicycle' } },
+  { name: 'valhalla/truck-locate', url: `${VALHALLA}/locate`, body: { locations: [TVER, M11_STATION, RED_SQUARE].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
+  { name: 'valhalla/truck-locate-water', url: `${VALHALLA}/locate`, body: { locations: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
+  { name: 'valhalla/truck-matrix-tver-m11', url: `${VALHALLA}/sources_to_targets`, body: { sources: [TVER, M11_STATION].map(valhallaPoint), targets: [TVER, M11_STATION].map(valhallaPoint), ...TRUCK_10T } },
+  { name: 'valhalla/truck-matrix-unconnected', url: `${VALHALLA}/sources_to_targets`, body: { sources: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), targets: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), ...TRUCK_10T } },
+  { name: 'valhalla/truck-route-tver-m11', url: `${VALHALLA}/route`, body: { locations: [TVER, M11_STATION].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
+  { name: 'valhalla/truck-route-m11-tver', url: `${VALHALLA}/route`, body: { locations: [M11_STATION, TVER].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
+  { name: 'valhalla/truck-route-redsquare-tver', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, TVER].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
+  { name: 'valhalla/truck-route-tver-redsquare', url: `${VALHALLA}/route`, body: { locations: [TVER, RED_SQUARE].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
   { name: 'valhalla/error-far-from-roads', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, RYBINSK_RESERVOIR].map(valhallaPoint), costing: 'auto' } },
 
   // OSRM (FOSSGIS: a separate server for each profile)
