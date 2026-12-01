@@ -11,6 +11,7 @@ import { geocodeTool } from './tools/geocode.ts';
 import { mapsLinkTool } from './tools/maps-link.ts';
 import { reverseGeocodeTool } from './tools/reverse-geocode.ts';
 import { routeTool } from './tools/route.ts';
+import { routeOptimizeTool } from './tools/route-optimize.ts';
 import { searchPlacesTool } from './tools/search-places.ts';
 import { staticMapTool } from './tools/static-map.ts';
 import { suggestTool } from './tools/suggest.ts';
@@ -38,6 +39,7 @@ export const TOOLS: readonly ToolDef[] = [
   searchPlacesTool,
   routeTool,
   distanceMatrixTool,
+  routeOptimizeTool,
   mapsLinkTool,
   staticMapTool,
 ];
