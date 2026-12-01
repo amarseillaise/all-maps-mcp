@@ -1,21 +1,11 @@
 import * as z from 'zod/v4';
-import type { Point } from '../../domain/geo.ts';
-import type { Router, TravelMode } from '../../domain/routing.ts';
+import type { Router } from '../../domain/routing.ts';
 import { defineModule } from '../../modules.ts';
-import type { ErrorMapper, Http } from '../../platform/http.ts';
+import type { Http } from '../../platform/http.ts';
 import { decodePolyline6 } from './polyline.ts';
+import { COSTING, location, meters, onError, summarySchema } from './valhalla-common.ts';
 import { matrixOf } from './valhalla-matrix.ts';
 
-const COSTING: Record<TravelMode, string> = { car: 'auto', walk: 'pedestrian', bike: 'bicycle', truck: 'truck' };
-
-/**
- * Snapping a point to a road. search_cutoff is a hard limit: without it Valhalla
- * silently routes to a road hundreds of kilometers away. radius is soft: without it, a bicycle
- * route from Red Square cannot be built.
- */
-const location = ({ lat, lon }: Point) => ({ lat, lon, radius: 200, search_cutoff: 1_000 });
-
-const summarySchema = z.object({ length: z.number(), time: z.number() }); // length is in km, since units=kilometers
 const routeSchema = z.object({
   trip: z.object({
     summary: summarySchema,
@@ -29,20 +19,7 @@ const routeSchema = z.object({
   }),
 });
 
-const ERRORS: Record<number, ReturnType<ErrorMapper>> = {
-  442: { code: 'no_route', message: 'маршрут между точками не найден.', hint: 'Проверьте координаты и доступность дорог между точками.' },
-  171: { code: 'no_route', message: 'одна из точек дальше 1 км от дорог.', hint: 'Уточните координаты точки ближе к дороге.' },
-  170: { code: 'no_route', message: 'точки в несвязанных частях дорожной сети.', hint: 'Проверьте точки: между ними может быть остров без моста.' },
-  154: { code: 'too_far', message: 'маршрут длиннее 1500 км — предел Valhalla.', hint: 'Разбейте маршрут на участки короче 1500 км.' },
-};
-const onError: ErrorMapper = (_status, body) => {
-  const parsed = z.object({ error_code: z.number() }).safeParse(body);
-  return parsed.success ? ERRORS[parsed.data.error_code] : undefined;
-};
-
-const meters = (km: number) => Math.round(km * 1_000);
-
-export function createValhalla(http: Http, baseUrl: string, log: (line: string) => void = () => {}): Router {
+export function createValhalla(http: Http, baseUrl: string, log: (line: string) => void): Router {
   // The path has no leading "/", otherwise new URL would drop the path from the address of your own server (https://host/valhalla/).
   const endpoint = (path: string) => new URL(path, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
 

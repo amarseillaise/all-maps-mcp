@@ -1,0 +1,1492 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://valhalla1.openstreetmap.de/locate",
+    "body": {
+      "locations": [
+        {
+          "lat": 55.7539,
+          "lon": 37.6208,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 55.7298,
+          "lon": 37.601,
+          "radius": 200,
+          "search_cutoff": 1000
+        },
+        {
+          "lat": 55.8263,
+          "lon": 37.6377,
+          "radius": 200,
+          "search_cutoff": 1000
+        }
+      ],
+      "costing": "auto",
+      "verbose": false
+    }
+  },
+  "recordedAt": "2026-12-01T18:40:49.200Z",
+  "status": 200,
+  "contentType": "application/json;charset=utf-8",
+  "body": [
+    {
+      "input_lat": 55.7539,
+      "input_lon": 37.6208,
+      "edges": [
+        {
+          "way_id": 142774518,
+          "correlated_lat": 55.753295,
+          "correlated_lon": 37.619784,
+          "side_of_street": "left",
+          "percent_along": 0.5952
+        },
+        {
+          "way_id": 142774518,
+          "correlated_lat": 55.753295,
+          "correlated_lon": 37.619784,
+          "side_of_street": "right",
+          "percent_along": 0.40479
+        },
+        {
+          "way_id": 142774518,
+          "correlated_lat": 55.753215,
+          "correlated_lon": 37.619934,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 142774518,
+          "correlated_lat": 55.753215,
+          "correlated_lon": 37.619934,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 142774530,
+          "correlated_lat": 55.753215,
+          "correlated_lon": 37.619934,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 142774530,
+          "correlated_lat": 55.753215,
+          "correlated_lon": 37.619934,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 534255604,
+          "correlated_lat": 55.753639,
+          "correlated_lon": 37.619142,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 534255604,
+          "correlated_lat": 55.753639,
+          "correlated_lon": 37.619142,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 536581113,
+          "correlated_lat": 55.753616,
+          "correlated_lon": 37.622509,
+          "side_of_street": "right",
+          "percent_along": 0.22594
+        },
+        {
+          "way_id": 1342783205,
+          "correlated_lat": 55.753643,
+          "correlated_lon": 37.622533,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1342783205,
+          "correlated_lat": 55.753643,
+          "correlated_lon": 37.622533,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1342783205,
+          "correlated_lat": 55.753677,
+          "correlated_lon": 37.622591,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1342783205,
+          "correlated_lat": 55.753677,
+          "correlated_lon": 37.622591,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 22911831,
+          "correlated_lat": 55.753518,
+          "correlated_lon": 37.622521,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1342783205,
+          "correlated_lat": 55.753695,
+          "correlated_lon": 37.622636,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1342783205,
+          "correlated_lat": 55.753695,
+          "correlated_lon": 37.622636,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1342783206,
+          "correlated_lat": 55.753825,
+          "correlated_lon": 37.62294,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1342783206,
+          "correlated_lat": 55.753825,
+          "correlated_lon": 37.62294,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 300953545,
+          "correlated_lat": 55.754891,
+          "correlated_lon": 37.622344,
+          "side_of_street": "left",
+          "percent_along": 0.22135
+        },
+        {
+          "way_id": 300953545,
+          "correlated_lat": 55.754891,
+          "correlated_lon": 37.622344,
+          "side_of_street": "right",
+          "percent_along": 0.77864
+        },
+        {
+          "way_id": 210195537,
+          "correlated_lat": 55.752621,
+          "correlated_lon": 37.621534,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 210195537,
+          "correlated_lat": 55.752621,
+          "correlated_lon": 37.621534,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 534255604,
+          "correlated_lat": 55.754012,
+          "correlated_lon": 37.618412,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 534255604,
+          "correlated_lat": 55.754012,
+          "correlated_lon": 37.618412,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 300953545,
+          "correlated_lat": 55.754683,
+          "correlated_lon": 37.622766,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 300953545,
+          "correlated_lat": 55.754683,
+          "correlated_lon": 37.622766,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 49276709,
+          "correlated_lat": 55.753942,
+          "correlated_lon": 37.623218,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 49276709,
+          "correlated_lat": 55.753942,
+          "correlated_lon": 37.623218,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1391444092,
+          "correlated_lat": 55.753583,
+          "correlated_lon": 37.623203,
+          "side_of_street": "right",
+          "percent_along": 0.35731
+        },
+        {
+          "way_id": 1391444092,
+          "correlated_lat": 55.753583,
+          "correlated_lon": 37.623203,
+          "side_of_street": "left",
+          "percent_along": 0.64268
+        },
+        {
+          "way_id": 700675334,
+          "correlated_lat": 55.754094,
+          "correlated_lon": 37.618246,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 700675334,
+          "correlated_lat": 55.754094,
+          "correlated_lon": 37.618246,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.75246,
+          "correlated_lon": 37.621271,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.75246,
+          "correlated_lon": 37.621271,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.752433,
+          "correlated_lon": 37.621234,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.752433,
+          "correlated_lon": 37.621234,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1391444092,
+          "correlated_lat": 55.753738,
+          "correlated_lon": 37.623551,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1391444092,
+          "correlated_lat": 55.753738,
+          "correlated_lon": 37.623551,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1352917933,
+          "correlated_lat": 55.754298,
+          "correlated_lon": 37.623511,
+          "side_of_street": "right",
+          "percent_along": 0.33478
+        },
+        {
+          "way_id": 1352917934,
+          "correlated_lat": 55.754322,
+          "correlated_lon": 37.623508,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 49276709,
+          "correlated_lat": 55.754102,
+          "correlated_lon": 37.623595,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 49276709,
+          "correlated_lat": 55.754102,
+          "correlated_lon": 37.623595,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1349276159,
+          "correlated_lat": 55.754265,
+          "correlated_lon": 37.623577,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 231856205,
+          "correlated_lat": 55.754606,
+          "correlated_lon": 37.623392,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 231856205,
+          "correlated_lat": 55.754606,
+          "correlated_lon": 37.623392,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.752285,
+          "correlated_lon": 37.621214,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.752285,
+          "correlated_lon": 37.621214,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1352917934,
+          "correlated_lat": 55.754291,
+          "correlated_lon": 37.623613,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1349276159,
+          "correlated_lat": 55.754229,
+          "correlated_lon": 37.623648,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1352917934,
+          "correlated_lat": 55.754249,
+          "correlated_lon": 37.623697,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1352917932,
+          "correlated_lat": 55.754212,
+          "correlated_lon": 37.623719,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1352917932,
+          "correlated_lat": 55.754212,
+          "correlated_lon": 37.623719,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 84632842,
+          "correlated_lat": 55.754124,
+          "correlated_lon": 37.623748,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 84632842,
+          "correlated_lat": 55.754124,
+          "correlated_lon": 37.623748,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 274456907,
+          "correlated_lat": 55.755447,
+          "correlated_lon": 37.61963,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 274456907,
+          "correlated_lat": 55.755447,
+          "correlated_lon": 37.61963,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 84632842,
+          "correlated_lat": 55.754098,
+          "correlated_lon": 37.623782,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 84632842,
+          "correlated_lat": 55.754098,
+          "correlated_lon": 37.623782,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1391444043,
+          "correlated_lat": 55.754085,
+          "correlated_lon": 37.623795,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1391444043,
+          "correlated_lat": 55.754085,
+          "correlated_lon": 37.623795,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 87290665,
+          "correlated_lat": 55.754177,
+          "correlated_lon": 37.623788,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 87290665,
+          "correlated_lat": 55.754177,
+          "correlated_lon": 37.623788,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 142774529,
+          "correlated_lat": 55.753919,
+          "correlated_lon": 37.617767,
+          "side_of_street": "right",
+          "percent_along": 0.92464
+        },
+        {
+          "way_id": 142774529,
+          "correlated_lat": 55.753919,
+          "correlated_lon": 37.617767,
+          "side_of_street": "left",
+          "percent_along": 0.07535
+        },
+        {
+          "way_id": 142774529,
+          "correlated_lat": 55.753976,
+          "correlated_lon": 37.617769,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 142774529,
+          "correlated_lat": 55.753976,
+          "correlated_lon": 37.617769,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1229935911,
+          "correlated_lat": 55.754593,
+          "correlated_lon": 37.623602,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1229935911,
+          "correlated_lat": 55.754593,
+          "correlated_lon": 37.623602,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 22744512,
+          "correlated_lat": 55.755629,
+          "correlated_lon": 37.620847,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 22744512,
+          "correlated_lat": 55.755629,
+          "correlated_lon": 37.620847,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1391444092,
+          "correlated_lat": 55.753219,
+          "correlated_lon": 37.623635,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1391444092,
+          "correlated_lat": 55.753219,
+          "correlated_lon": 37.623635,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 231856208,
+          "correlated_lat": 55.754406,
+          "correlated_lon": 37.623751,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 231856202,
+          "correlated_lat": 55.754406,
+          "correlated_lon": 37.623751,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 641198099,
+          "correlated_lat": 55.754602,
+          "correlated_lon": 37.617964,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 641198099,
+          "correlated_lat": 55.754602,
+          "correlated_lon": 37.617964,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.752161,
+          "correlated_lon": 37.621101,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 44715716,
+          "correlated_lat": 55.752161,
+          "correlated_lon": 37.621101,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1391444042,
+          "correlated_lat": 55.753957,
+          "correlated_lon": 37.623921,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1391444042,
+          "correlated_lat": 55.753957,
+          "correlated_lon": 37.623921,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 641198100,
+          "correlated_lat": 55.754564,
+          "correlated_lon": 37.617897,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 641198100,
+          "correlated_lat": 55.754564,
+          "correlated_lon": 37.617897,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 231856211,
+          "correlated_lat": 55.754323,
+          "correlated_lon": 37.623874,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 210195534,
+          "correlated_lat": 55.754531,
+          "correlated_lon": 37.61784,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 210195534,
+          "correlated_lat": 55.754531,
+          "correlated_lon": 37.61784,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 231856211,
+          "correlated_lat": 55.75429,
+          "correlated_lon": 37.623916,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 231856218,
+          "correlated_lat": 55.754337,
+          "correlated_lon": 37.623901,
+          "side_of_street": "neither",
+          "percent_along": 1
+        }
+      ],
+      "nodes": [
+        {
+          "lon": 37.623901,
+          "lat": 55.754337
+        },
+        {
+          "lon": 37.623921,
+          "lat": 55.753957
+        },
+        {
+          "lon": 37.623751,
+          "lat": 55.754406
+        },
+        {
+          "lon": 37.621101,
+          "lat": 55.752161
+        },
+        {
+          "lon": 37.623635,
+          "lat": 55.753219
+        },
+        {
+          "lon": 37.622766,
+          "lat": 55.754683
+        },
+        {
+          "lon": 37.618412,
+          "lat": 55.754012
+        },
+        {
+          "lon": 37.617897,
+          "lat": 55.754564
+        },
+        {
+          "lon": 37.62294,
+          "lat": 55.753825
+        },
+        {
+          "lon": 37.621534,
+          "lat": 55.752621
+        },
+        {
+          "lon": 37.621271,
+          "lat": 55.75246
+        },
+        {
+          "lon": 37.623613,
+          "lat": 55.754291
+        },
+        {
+          "lon": 37.621214,
+          "lat": 55.752285
+        },
+        {
+          "lon": 37.621234,
+          "lat": 55.752433
+        },
+        {
+          "lon": 37.617964,
+          "lat": 55.754602
+        },
+        {
+          "lon": 37.622533,
+          "lat": 55.753643
+        },
+        {
+          "lon": 37.619142,
+          "lat": 55.753639
+        },
+        {
+          "lon": 37.623392,
+          "lat": 55.754606
+        },
+        {
+          "lon": 37.623551,
+          "lat": 55.753738
+        },
+        {
+          "lon": 37.618246,
+          "lat": 55.754094
+        },
+        {
+          "lon": 37.623508,
+          "lat": 55.754322
+        },
+        {
+          "lon": 37.623595,
+          "lat": 55.754102
+        },
+        {
+          "lon": 37.61963,
+          "lat": 55.755447
+        },
+        {
+          "lon": 37.61784,
+          "lat": 55.754531
+        },
+        {
+          "lon": 37.622591,
+          "lat": 55.753677
+        },
+        {
+          "lon": 37.623697,
+          "lat": 55.754249
+        },
+        {
+          "lon": 37.622636,
+          "lat": 55.753695
+        },
+        {
+          "lon": 37.623719,
+          "lat": 55.754212
+        },
+        {
+          "lon": 37.623218,
+          "lat": 55.753942
+        },
+        {
+          "lon": 37.623748,
+          "lat": 55.754124
+        },
+        {
+          "lon": 37.623782,
+          "lat": 55.754098
+        },
+        {
+          "lon": 37.623795,
+          "lat": 55.754085
+        },
+        {
+          "lon": 37.623788,
+          "lat": 55.754177
+        },
+        {
+          "lon": 37.617769,
+          "lat": 55.753976
+        },
+        {
+          "lon": 37.623602,
+          "lat": 55.754593
+        },
+        {
+          "lon": 37.619934,
+          "lat": 55.753215
+        },
+        {
+          "lon": 37.620847,
+          "lat": 55.755629
+        }
+      ]
+    },
+    {
+      "input_lat": 55.7298,
+      "input_lon": 37.601,
+      "edges": [
+        {
+          "way_id": 1465725363,
+          "correlated_lat": 55.730401,
+          "correlated_lon": 37.597668,
+          "side_of_street": "left",
+          "percent_along": 0.11993
+        },
+        {
+          "way_id": 1465725363,
+          "correlated_lat": 55.730401,
+          "correlated_lon": 37.597668,
+          "side_of_street": "right",
+          "percent_along": 0.88006
+        },
+        {
+          "way_id": 469067757,
+          "correlated_lat": 55.732223,
+          "correlated_lon": 37.603473,
+          "side_of_street": "left",
+          "percent_along": 0.52373
+        },
+        {
+          "way_id": 469067757,
+          "correlated_lat": 55.732223,
+          "correlated_lon": 37.603473,
+          "side_of_street": "right",
+          "percent_along": 0.47626
+        }
+      ],
+      "nodes": []
+    },
+    {
+      "input_lat": 55.8263,
+      "input_lon": 37.6377,
+      "edges": [
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826503,
+          "correlated_lon": 37.637372,
+          "side_of_street": "right",
+          "percent_along": 0.23135
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826503,
+          "correlated_lon": 37.637372,
+          "side_of_street": "left",
+          "percent_along": 0.76864
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826451,
+          "correlated_lon": 37.637267,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826451,
+          "correlated_lon": 37.637267,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826689,
+          "correlated_lon": 37.637737,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826689,
+          "correlated_lon": 37.637737,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826244,
+          "correlated_lon": 37.636871,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826244,
+          "correlated_lon": 37.636871,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.826798,
+          "correlated_lon": 37.637951,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.826798,
+          "correlated_lon": 37.637951,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826798,
+          "correlated_lon": 37.637951,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.826798,
+          "correlated_lon": 37.637951,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.82613,
+          "correlated_lon": 37.636647,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.82613,
+          "correlated_lon": 37.636647,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.82613,
+          "correlated_lon": 37.636647,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.82613,
+          "correlated_lon": 37.636647,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.826992,
+          "correlated_lon": 37.637637,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.826992,
+          "correlated_lon": 37.637637,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826326,
+          "correlated_lon": 37.636329,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826326,
+          "correlated_lon": 37.636329,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827152,
+          "correlated_lon": 37.637375,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827152,
+          "correlated_lon": 37.637375,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.827063,
+          "correlated_lon": 37.638463,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.827063,
+          "correlated_lon": 37.638463,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 37905334,
+          "correlated_lat": 55.827026,
+          "correlated_lon": 37.638673,
+          "side_of_street": "right",
+          "percent_along": 0.09916
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.825908,
+          "correlated_lon": 37.636204,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 287609536,
+          "correlated_lat": 55.825908,
+          "correlated_lon": 37.636204,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1160927674,
+          "correlated_lat": 55.827103,
+          "correlated_lon": 37.638541,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826487,
+          "correlated_lon": 37.636067,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826487,
+          "correlated_lon": 37.636067,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 94445552,
+          "correlated_lat": 55.825711,
+          "correlated_lon": 37.636252,
+          "side_of_street": "right",
+          "percent_along": 0.48228
+        },
+        {
+          "way_id": 94445552,
+          "correlated_lat": 55.825834,
+          "correlated_lon": 37.63606,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 1160927673,
+          "correlated_lat": 55.825861,
+          "correlated_lon": 37.636016,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 94445552,
+          "correlated_lat": 55.82557,
+          "correlated_lon": 37.636337,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827311,
+          "correlated_lon": 37.637116,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827311,
+          "correlated_lon": 37.637116,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1201417399,
+          "correlated_lat": 55.825927,
+          "correlated_lon": 37.635911,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826646,
+          "correlated_lon": 37.635809,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826646,
+          "correlated_lon": 37.635809,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 760530481,
+          "correlated_lat": 55.827536,
+          "correlated_lon": 37.637821,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.82747,
+          "correlated_lon": 37.63686,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.82747,
+          "correlated_lon": 37.63686,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826804,
+          "correlated_lon": 37.635552,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826804,
+          "correlated_lon": 37.635552,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 94445552,
+          "correlated_lat": 55.825336,
+          "correlated_lon": 37.636116,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 760530483,
+          "correlated_lat": 55.827698,
+          "correlated_lon": 37.637574,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 896097877,
+          "correlated_lat": 55.826405,
+          "correlated_lon": 37.635136,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 896097878,
+          "correlated_lat": 55.826405,
+          "correlated_lon": 37.635136,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 94445552,
+          "correlated_lat": 55.82531,
+          "correlated_lon": 37.635805,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 37905334,
+          "correlated_lat": 55.827485,
+          "correlated_lon": 37.639219,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827627,
+          "correlated_lon": 37.636604,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827627,
+          "correlated_lon": 37.636604,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826962,
+          "correlated_lon": 37.635296,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.826962,
+          "correlated_lon": 37.635296,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 94445552,
+          "correlated_lat": 55.82554,
+          "correlated_lon": 37.635302,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 94445552,
+          "correlated_lat": 55.825569,
+          "correlated_lon": 37.635256,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 760530483,
+          "correlated_lat": 55.827867,
+          "correlated_lon": 37.637299,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 896097881,
+          "correlated_lat": 55.827867,
+          "correlated_lon": 37.637299,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827783,
+          "correlated_lon": 37.636351,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852192,
+          "correlated_lat": 55.827783,
+          "correlated_lon": 37.636351,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 1201417400,
+          "correlated_lat": 55.826256,
+          "correlated_lon": 37.634733,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 760530482,
+          "correlated_lat": 55.827974,
+          "correlated_lon": 37.637498,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.827117,
+          "correlated_lon": 37.635042,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 88027586,
+          "correlated_lat": 55.827117,
+          "correlated_lon": 37.635042,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 760530482,
+          "correlated_lat": 55.828054,
+          "correlated_lon": 37.637098,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 96630615,
+          "correlated_lat": 55.827197,
+          "correlated_lon": 37.640459,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 96630615,
+          "correlated_lat": 55.827197,
+          "correlated_lon": 37.640459,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 96630615,
+          "correlated_lat": 55.827197,
+          "correlated_lon": 37.640459,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 96630615,
+          "correlated_lat": 55.827197,
+          "correlated_lon": 37.640459,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 96630615,
+          "correlated_lat": 55.827233,
+          "correlated_lon": 37.640424,
+          "side_of_street": "right",
+          "percent_along": 0.84967
+        },
+        {
+          "way_id": 96630615,
+          "correlated_lat": 55.827233,
+          "correlated_lon": 37.640424,
+          "side_of_street": "left",
+          "percent_along": 0.15032
+        },
+        {
+          "way_id": 28852183,
+          "correlated_lat": 55.827292,
+          "correlated_lon": 37.640361,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 28852183,
+          "correlated_lat": 55.827292,
+          "correlated_lon": 37.640361,
+          "side_of_street": "neither",
+          "percent_along": 1
+        },
+        {
+          "way_id": 760530478,
+          "correlated_lat": 55.827292,
+          "correlated_lon": 37.640361,
+          "side_of_street": "neither",
+          "percent_along": 0
+        },
+        {
+          "way_id": 760530478,
+          "correlated_lat": 55.827292,
+          "correlated_lon": 37.640361,
+          "side_of_street": "neither",
+          "percent_along": 1
+        }
+      ],
+      "nodes": [
+        {
+          "lon": 37.640361,
+          "lat": 55.827292
+        },
+        {
+          "lon": 37.640459,
+          "lat": 55.827197
+        },
+        {
+          "lon": 37.636337,
+          "lat": 55.82557
+        },
+        {
+          "lon": 37.63686,
+          "lat": 55.82747
+        },
+        {
+          "lon": 37.636067,
+          "lat": 55.826487
+        },
+        {
+          "lon": 37.636116,
+          "lat": 55.825336
+        },
+        {
+          "lon": 37.638541,
+          "lat": 55.827103
+        },
+        {
+          "lon": 37.637821,
+          "lat": 55.827536
+        },
+        {
+          "lon": 37.638463,
+          "lat": 55.827063
+        },
+        {
+          "lon": 37.636204,
+          "lat": 55.825908
+        },
+        {
+          "lon": 37.637116,
+          "lat": 55.827311
+        },
+        {
+          "lon": 37.636329,
+          "lat": 55.826326
+        },
+        {
+          "lon": 37.636647,
+          "lat": 55.82613
+        },
+        {
+          "lon": 37.637951,
+          "lat": 55.826798
+        },
+        {
+          "lon": 37.635042,
+          "lat": 55.827117
+        },
+        {
+          "lon": 37.635296,
+          "lat": 55.826962
+        },
+        {
+          "lon": 37.636871,
+          "lat": 55.826244
+        },
+        {
+          "lon": 37.637637,
+          "lat": 55.826992
+        },
+        {
+          "lon": 37.634733,
+          "lat": 55.826256
+        },
+        {
+          "lon": 37.637737,
+          "lat": 55.826689
+        },
+        {
+          "lon": 37.635809,
+          "lat": 55.826646
+        },
+        {
+          "lon": 37.635805,
+          "lat": 55.82531
+        },
+        {
+          "lon": 37.637267,
+          "lat": 55.826451
+        },
+        {
+          "lon": 37.635552,
+          "lat": 55.826804
+        },
+        {
+          "lon": 37.637574,
+          "lat": 55.827698
+        },
+        {
+          "lon": 37.636604,
+          "lat": 55.827627
+        },
+        {
+          "lon": 37.635302,
+          "lat": 55.82554
+        },
+        {
+          "lon": 37.637375,
+          "lat": 55.827152
+        },
+        {
+          "lon": 37.635256,
+          "lat": 55.825569
+        },
+        {
+          "lon": 37.637299,
+          "lat": 55.827867
+        },
+        {
+          "lon": 37.636351,
+          "lat": 55.827783
+        }
+      ]
+    }
+  ]
+}

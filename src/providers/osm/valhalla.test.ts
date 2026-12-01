@@ -7,7 +7,7 @@ import matrix from '../../../test/fixtures/valhalla/matrix-car.json';
 import far from '../../../test/fixtures/valhalla/error-far-from-roads.json';
 import noPath from '../../../test/fixtures/valhalla/error-no-path.json';
 import tooFar from '../../../test/fixtures/valhalla/error-too-far.json';
-import truckLocate from '../../../test/fixtures/valhalla/truck-locate.json';
+import locateCar from '../../../test/fixtures/valhalla/locate-car.json';
 
 const start = { lat: 55.7539, lon: 37.6208 };
 const finish = { lat: 55.8263, lon: 37.6377 };
@@ -15,10 +15,11 @@ function fixtureHttp(fixture: { status: number; body: unknown }) {
   let request: { url: URL; init: RequestInit } | undefined;
   const fetch: Fetch = async (url, init) => {
     request = { url, init };
-    const body = url.pathname.endsWith('/locate') ? truckLocate.body : fixture.body;
+    // The matrix asks /locate first; locate-car is recorded for the points of matrix-car.
+    const body = url.pathname.endsWith('/locate') ? locateCar.body : fixture.body;
     return new Response(JSON.stringify(body), { status: fixture.status });
   };
-  return { router: createValhalla(createHttp({ module: 'valhalla', userAgent: 'test', fetch }), 'https://valhalla.test'), request: () => request };
+  return { router: createValhalla(createHttp({ module: 'valhalla', userAgent: 'test', fetch }), 'https://valhalla.test', () => {}), request: () => request };
 }
 
 describe('valhalla', () => {
@@ -51,16 +52,21 @@ describe('valhalla', () => {
       seen = url;
       return new Response(JSON.stringify(routeCar.body), { status: 200 });
     };
-    const router = createValhalla(createHttp({ module: 'valhalla', userAgent: 'test', fetch }), 'https://maps.example/valhalla');
+    const router = createValhalla(createHttp({ module: 'valhalla', userAgent: 'test', fetch }), 'https://maps.example/valhalla', () => {});
     await router.route({ points: [start, finish], mode: 'car', steps: false });
     expect(seen?.href).toBe('https://maps.example/valhalla/route');
   });
 
   it('строит матрицу и знает режимы', async () => {
     const test = fixtureHttp(matrix);
-    const result = await test.router.matrix({ origins: [start], destinations: [finish], mode: 'car' });
+    // The request recorded in matrix-car: Red Square and Gorky Park to VDNH and Gorky Park.
+    const gorkyPark = { lat: 55.7298, lon: 37.601 };
+    const result = await test.router.matrix({ origins: [start, gorkyPark], destinations: [finish, gorkyPark], mode: 'car' });
     expect(result[0]?.[0]).toEqual({ distanceM: 11770, durationS: 2201 });
-    expect(JSON.parse(String(test.request()?.init.body))).toMatchObject({ sources: [{ search_cutoff: 1000 }], targets: [{ radius: 200 }], units: 'kilometers' });
+    expect(result[1]?.[1]).toEqual({ distanceM: 0, durationS: 0 });
+    const body = JSON.parse(String(test.request()?.init.body));
+    expect(body.sources[0]).toMatchObject({ search_cutoff: 1000, radius: 200 });
+    expect(body).toMatchObject({ costing: 'auto', units: 'kilometers' });
     expect(test.router.modes).toEqual(['car', 'walk', 'bike', 'truck']);
     expect(valhallaModule.provides).toEqual(['router']);
   });

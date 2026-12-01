@@ -1,83 +1,142 @@
 import * as z from 'zod/v4';
-import { distanceMeters, type Point } from '../../domain/geo.ts';
 import { MapsError } from '../../domain/errors.ts';
-import type { MatrixCell, MatrixQuery, TravelMode } from '../../domain/routing.ts';
-import type { Http, ErrorMapper } from '../../platform/http.ts';
+import { distanceMeters, type Point } from '../../domain/geo.ts';
+import type { MatrixCell, MatrixQuery } from '../../domain/routing.ts';
+import type { Http } from '../../platform/http.ts';
+import { COSTING, location, meters, onError, summarySchema } from './valhalla-common.ts';
 
-// Public Valhalla accepts at most 100 source-target pairs in one matrix call.
+/** 10 × 10 = 100 cells: the most the public server accepts in one matrix request (error 150 above that). */
 export const BLOCK = 10;
-// Keep 10 km below the server's 150 km straight-line cutoff for formula and snapping differences.
-export const MAX_PAIR_KM = 140;
-const COSTING: Record<TravelMode, string> = { car: 'auto', walk: 'pedestrian', bike: 'bicycle', truck: 'truck' };
-const location = ({ lat, lon }: Point) => ({ lat, lon, radius: 200, search_cutoff: 1_000 });
-const matrixSchema = z.object({ sources_to_targets: z.array(z.array(z.object({ distance: z.number().nullable(), time: z.number().nullable() }))) });
-const locateSchema = z.array(z.object({ edges: z.array(z.unknown()).optional() }).passthrough());
-const routeSchema = z.object({ trip: z.object({ summary: z.object({ length: z.number(), time: z.number() }) }) });
-const errorMapper: ErrorMapper = (_status, body) => {
-  const parsed = z.object({ error_code: z.number() }).safeParse(body);
-  if (!parsed.success) return undefined;
-  if (parsed.data.error_code === 442) return { code: 'no_route', message: 'маршрут между точками не найден.', hint: 'Проверьте координаты и доступность дорог между точками.' };
-  if (parsed.data.error_code === 170) return { code: 'no_route', message: 'точки в несвязанных частях дорожной сети.', hint: 'Проверьте точки: между ними может быть остров без моста.' };
-  if (parsed.data.error_code === 154) return { code: 'too_far', message: 'маршрут длиннее 1500 км — предел Valhalla.', hint: 'Разбейте маршрут на участки короче 1500 км.' };
-  if (parsed.data.error_code === 171) return { code: 'no_route', message: 'одна из точек дальше 1 км от дорог.', hint: 'Уточните координаты точки ближе к дороге.' };
-  return undefined;
-};
-const km = (a: Point, b: Point) => distanceMeters(a, b) / 1_000;
-const same = (a: Point, b: Point) => a.lat === b.lat && a.lon === b.lon;
 
-export function planMatrix(origins: Point[], destinations: Point[]): { blocks: { sources: number[]; targets: number[] }[]; pairs: [number, number][] } {
-  const blocks: { sources: number[]; targets: number[] }[] = [];
+/**
+ * The public server rejects a whole matrix request if any pair in it is farther than 150 km in a straight line
+ * (error 154). Such pairs go to /route; 10 km of margin for different distance formulas and snapping.
+ */
+export const MAX_PAIR_KM = 140;
+
+const matrixSchema = z.object({
+  sources_to_targets: z.array(z.array(z.object({ distance: z.number().nullable(), time: z.number().nullable() }))),
+});
+// One entry per requested location, in the same order; no edges means no road within search_cutoff.
+const locateSchema = z.array(z.object({ edges: z.array(z.unknown()).nullable().optional() }));
+const routeSchema = z.object({ trip: z.object({ summary: summarySchema }) });
+
+type Block = { sources: number[]; targets: number[] };
+type Endpoint = (path: string) => URL;
+type Costing = { costing: string; costing_options?: { truck: { weight: number } } };
+
+const same = (a: Point, b: Point) => a.lat === b.lat && a.lon === b.lon;
+const tooFar = (a: Point, b: Point) => distanceMeters(a, b) > MAX_PAIR_KM * 1_000;
+const range = (from: number, count: number) => Array.from({ length: count }, (_, k) => from + k);
+
+/**
+ * Splits a matrix into requests the public server accepts: blocks of up to 10 × 10, and single /route requests
+ * for pairs too far apart for a matrix. A block that has such a pair is split into rows without it; a row skips
+ * a target with the same coordinates as its source, since that cell is 0 anyway.
+ */
+export function planMatrix(origins: Point[], destinations: Point[]): { blocks: Block[]; pairs: [number, number][] } {
+  const blocks: Block[] = [];
   const pairs: [number, number][] = [];
-  for (let oi = 0; oi < origins.length; oi += BLOCK) for (let di = 0; di < destinations.length; di += BLOCK) {
-    const sources = Array.from({ length: Math.min(BLOCK, origins.length - oi) }, (_, k) => oi + k);
-    const targets = Array.from({ length: Math.min(BLOCK, destinations.length - di) }, (_, k) => di + k);
-    if (sources.every((i) => targets.every((j) => km(origins[i]!, destinations[j]!) <= MAX_PAIR_KM))) blocks.push({ sources, targets });
-    else for (const i of sources) {
-      const near = targets.filter((j) => km(origins[i]!, destinations[j]!) <= MAX_PAIR_KM);
-      if (near.length) blocks.push({ sources: [i], targets: near });
-      for (const j of targets) if (!same(origins[i]!, destinations[j]!) && km(origins[i]!, destinations[j]!) > MAX_PAIR_KM) pairs.push([i, j]);
+  const far = (i: number, j: number) => tooFar(origins[i]!, destinations[j]!);
+
+  for (let o = 0; o < origins.length; o += BLOCK) {
+    for (let d = 0; d < destinations.length; d += BLOCK) {
+      const sources = range(o, Math.min(BLOCK, origins.length - o));
+      const targets = range(d, Math.min(BLOCK, destinations.length - d));
+      if (!sources.some((i) => targets.some((j) => far(i, j)))) {
+        blocks.push({ sources, targets });
+        continue;
+      }
+      for (const i of sources) {
+        const near = targets.filter((j) => !far(i, j) && !same(origins[i]!, destinations[j]!));
+        if (near.length > 0) blocks.push({ sources: [i], targets: near });
+        for (const j of targets) if (far(i, j)) pairs.push([i, j]);
+      }
     }
   }
   return { blocks, pairs };
 }
 
-export async function matrixOf(http: Http, endpoint: (path: string) => URL, query: MatrixQuery, log: (line: string) => void): Promise<MatrixCell[][]> {
+/**
+ * A matrix of any size from the public Valhalla. Requests go one after another: /locate, blocks, far pairs, refills;
+ * the module's http keeps one request per second for the whole process.
+ */
+export async function matrixOf(http: Http, endpoint: Endpoint, query: MatrixQuery, log: (line: string) => void): Promise<MatrixCell[][]> {
   const { origins, destinations, mode, truck } = query;
-  const points = [...origins, ...destinations].filter((point, index, all) => all.findIndex((other) => same(point, other)) === index);
-  const costingOptions = mode === 'truck' && truck?.weightT !== undefined ? { truck: { weight: truck.weightT } } : undefined;
-  const extra = costingOptions ? { costing_options: costingOptions } : {};
-  const located = await http.json(endpoint('locate'), { schema: locateSchema, body: { locations: points.map(location), costing: COSTING[mode], ...extra, verbose: false }, onError: errorMapper });
-  const unconnected = points.filter((_, i) => !located[i]?.edges?.length);
-  if (unconnected.length) throw new MapsError('no_route', 'точка дальше 1 км от дорог.', { module: 'valhalla', hint: 'Уточните координаты точки ближе к дороге.', points: unconnected });
+  const costing: Costing = {
+    costing: COSTING[mode],
+    ...(mode === 'truck' && truck?.weightT !== undefined ? { costing_options: { truck: { weight: truck.weightT } } } : {}),
+  };
+  await requireRoads(http, endpoint, [...origins, ...destinations], costing);
 
-  const result: MatrixCell[][] = origins.map(() => destinations.map(() => null));
+  const cells: MatrixCell[][] = origins.map((from) => destinations.map((to) => (same(from, to) ? { distanceM: 0, durationS: 0 } : null)));
   const plan = planMatrix(origins, destinations);
   for (const block of plan.blocks) {
-    const data = await http.json(endpoint('sources_to_targets'), { schema: matrixSchema, body: { sources: block.sources.map((i) => location(origins[i]!)), targets: block.targets.map((j) => location(destinations[j]!)), costing: COSTING[mode], ...extra, units: 'kilometers' }, onError: errorMapper });
-    data.sources_to_targets.forEach((row, si) => row.forEach((cell, ti) => {
-      const i = block.sources[si]; const j = block.targets[ti];
-      if (i !== undefined && j !== undefined && cell.distance !== null && cell.time !== null) result[i]![j] = { distanceM: Math.round(cell.distance * 1_000), durationS: Math.round(cell.time) };
-    }));
+    const body = {
+      sources: block.sources.map((i) => location(origins[i]!)),
+      targets: block.targets.map((j) => location(destinations[j]!)),
+      ...costing,
+      units: 'kilometers',
+    };
+    const data = await http.json(endpoint('sources_to_targets'), { schema: matrixSchema, body, onError });
+    const rows = data.sources_to_targets;
+    if (rows.length !== block.sources.length || rows.some((row) => row.length !== block.targets.length)) {
+      throw new MapsError('provider_unavailable', 'размер ответа матрицы не совпал с запросом.', { module: 'valhalla' });
+    }
+    rows.forEach((row, s) =>
+      row.forEach((cell, t) => {
+        const [i, j] = [block.sources[s]!, block.targets[t]!];
+        if (cell.distance !== null && cell.time !== null && cells[i]![j] === null) {
+          cells[i]![j] = { distanceM: meters(cell.distance), durationS: Math.round(cell.time) };
+        }
+      }),
+    );
   }
-  for (const [i, j] of plan.pairs) result[i]![j] = await routeCell(http, endpoint, origins[i]!, destinations[j]!, mode, extra);
-  for (let i = 0; i < origins.length; i++) for (let j = 0; j < destinations.length; j++) {
-    if (same(origins[i]!, destinations[j]!)) result[i]![j] = { distanceM: 0, durationS: 0 };
-    else if (result[i]![j] === null && plan.blocks.some((b) => b.sources.includes(i) && b.targets.includes(j))) {
-      const cell = await routeCell(http, endpoint, origins[i]!, destinations[j]!, mode, extra);
-      result[i]![j] = cell;
-      log(`матрица не нашла путь ${fmt(origins[i]!)} → ${fmt(destinations[j]!)}; /route: ${cell ? `${cell.durationS} с, ${(cell.distanceM / 1_000).toFixed(1).replace('.', ',')} км` : 'пути нет'} (известный дефект матрицы публичной Valhalla)`);
+
+  const route = (i: number, j: number) => routeCell(http, endpoint, origins[i]!, destinations[j]!, costing);
+  for (const [i, j] of plan.pairs) cells[i]![j] = await route(i, j);
+
+  // The one approved exception to "no fallbacks": the public server's matrix algorithm (costmatrix) misses some
+  // pairs that /route builds with the same engine and costing, and on pairs it does answer the two agree to
+  // a second. A missed cell is asked again from /route, and every such refill is logged, always.
+  for (const block of plan.blocks) {
+    for (const i of block.sources) {
+      for (const j of block.targets) {
+        if (cells[i]![j] !== null) continue;
+        const cell = await route(i, j);
+        cells[i]![j] = cell;
+        const found = cell ? `${cell.durationS} с, ${(cell.distanceM / 1_000).toFixed(1).replace('.', ',')} км` : 'пути нет';
+        log(`матрица не нашла путь ${coords(origins[i]!)} → ${coords(destinations[j]!)}; /route: ${found} (известный дефект матрицы публичной Valhalla)`);
+      }
     }
   }
-  return result;
+  return cells;
 }
 
-async function routeCell(http: Http, endpoint: (path: string) => URL, from: Point, to: Point, mode: TravelMode, extra: object): Promise<MatrixCell> {
+/** /locate names every point without a road within 1 km; a matrix with such a point only fails as a whole (error 170). */
+async function requireRoads(http: Http, endpoint: Endpoint, points: Point[], costing: Costing): Promise<void> {
+  const distinct = points.filter((point, k) => points.findIndex((other) => same(point, other)) === k);
+  const body = { locations: distinct.map(location), ...costing, verbose: false };
+  const located = await http.json(endpoint('locate'), { schema: locateSchema, body, onError });
+  if (located.length !== distinct.length) {
+    throw new MapsError('provider_unavailable', 'размер ответа /locate не совпал с запросом.', { module: 'valhalla' });
+  }
+  const offRoad = distinct.filter((_, k) => !located[k]?.edges?.length);
+  if (offRoad.length > 0) {
+    throw new MapsError('no_route', 'точка дальше 1 км от дорог.', { module: 'valhalla', hint: 'Уточните координаты точки ближе к дороге.', points: offRoad });
+  }
+}
+
+/** One pair through /route. no_route (no path, unconnected regions) leaves the cell empty; other errors propagate. */
+async function routeCell(http: Http, endpoint: Endpoint, from: Point, to: Point, costing: Costing): Promise<MatrixCell> {
+  const body = { locations: [location(from), location(to)], ...costing, units: 'kilometers', directions_type: 'none' };
   try {
-    const { trip } = await http.json(endpoint('route'), { schema: routeSchema, body: { locations: [location(from), location(to)], costing: COSTING[mode], ...extra, units: 'kilometers', directions_type: 'none' }, onError: errorMapper });
-    return { distanceM: Math.round(trip.summary.length * 1_000), durationS: Math.round(trip.summary.time) };
+    const { trip } = await http.json(endpoint('route'), { schema: routeSchema, body, onError });
+    return { distanceM: meters(trip.summary.length), durationS: Math.round(trip.summary.time) };
   } catch (error) {
-    if (error instanceof MapsError && error.code === 'no_route' && error.message === 'маршрут между точками не найден.') return null;
+    if (error instanceof MapsError && error.code === 'no_route') return null;
     throw error;
   }
 }
-const fmt = ({ lat, lon }: Point) => `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+
+const coords = ({ lat, lon }: Point) => `${lat.toFixed(6)},${lon.toFixed(6)}`;

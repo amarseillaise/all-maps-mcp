@@ -86,9 +86,12 @@ const FIXTURES: Fixture[] = [
     url: `${VALHALLA}/sources_to_targets`,
     body: { sources: [RED_SQUARE, GORKY_PARK].map(valhallaPoint), targets: [VDNH, GORKY_PARK].map(valhallaPoint), costing: 'auto', units: 'kilometers' },
   },
+  // The matrix asks /locate first: the same three points as matrix-car, in the order the module sends them.
+  { name: 'valhalla/locate-car', url: `${VALHALLA}/locate`, body: { locations: [RED_SQUARE, GORKY_PARK, VDNH].map(valhallaPoint), costing: 'auto', verbose: false } },
   { name: 'valhalla/error-too-far', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, VLADIVOSTOK].map(valhallaPoint), costing: 'auto' } },
   { name: 'valhalla/error-no-path', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, VDNH], costing: 'bicycle' } },
-  { name: 'valhalla/truck-locate', url: `${VALHALLA}/locate`, body: { locations: [TVER, M11_STATION, RED_SQUARE].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
+  { name: 'valhalla/truck-locate-tver-m11', url: `${VALHALLA}/locate`, body: { locations: [TVER, M11_STATION].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
+  { name: 'valhalla/truck-locate-redsquare-tver', url: `${VALHALLA}/locate`, body: { locations: [RED_SQUARE, TVER].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
   { name: 'valhalla/truck-locate-water', url: `${VALHALLA}/locate`, body: { locations: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
   { name: 'valhalla/truck-matrix-tver-m11', url: `${VALHALLA}/sources_to_targets`, body: { sources: [TVER, M11_STATION].map(valhallaPoint), targets: [TVER, M11_STATION].map(valhallaPoint), ...TRUCK_10T } },
   { name: 'valhalla/truck-matrix-unconnected', url: `${VALHALLA}/sources_to_targets`, body: { sources: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), targets: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), ...TRUCK_10T } },
