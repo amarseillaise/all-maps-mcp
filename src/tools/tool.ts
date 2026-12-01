@@ -25,6 +25,8 @@ export type BoundTool = {
   input: Schema;
   /** Response data, including source and attribution. */
   output: Schema;
+  /** The answer is a PNG: REST sends the image itself instead of the JSON data. */
+  image: boolean;
   /** Runs the tool on arguments already validated by input. Throws MapsError on errors the caller can fix. */
   call(args: unknown): Promise<ToolResult>;
 };
@@ -38,6 +40,8 @@ export type ToolConfig<In extends Schema, Out extends Schema> = {
   input: In;
   /** Without source and attribution: they are added when the tool is bound. */
   output: Out;
+  /** Set when every answer carries a PNG image. */
+  image?: true;
 };
 
 /** Handler: argument types come from input, data types from output. */
@@ -91,6 +95,7 @@ function bindTool<In extends Schema, Out extends Schema>(name: string, module: M
     description: config.description,
     input: config.input,
     output: config.output.extend(sourceFields),
+    image: config.image === true,
     async call(args) {
       // The transport has validated args against config.input, so they have its output type.
       const { data, text, image } = await run(args as z.output<In>);

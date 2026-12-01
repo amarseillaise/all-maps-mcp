@@ -35,10 +35,9 @@ export function createOpenApi(app: App): Record<string, unknown> {
         responses: {
           '200': {
             description: 'Успешный ответ',
-            content: {
-              'application/json': { schema: z.toJSONSchema(tool.output, { io: 'output' }) },
-              'image/png': { schema: { type: 'string', format: 'binary' } },
-            },
+            content: tool.image
+              ? { 'image/png': { schema: { type: 'string', format: 'binary' } } }
+              : { 'application/json': { schema: z.toJSONSchema(tool.output, { io: 'output' }) } },
           },
           default: { description: 'Ошибка', content: { 'application/json': { schema: errorSchema } } },
         },

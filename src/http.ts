@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import type { App } from './app.ts';
-import { MapsError } from './domain/errors.ts';
+import { type ErrorCode, MapsError } from './domain/errors.ts';
 import { createMcpServer } from './mcp.ts';
 import { createOpenApi } from './openapi.ts';
 import type { BoundTool } from './tools/tool.ts';
@@ -11,6 +11,17 @@ type HttpErrorBody = { error: { code: string; message: string; module?: string; 
 function errorBody(error: MapsError): HttpErrorBody {
   return { error: { code: error.code, message: error.message, ...(error.module ? { module: error.module } : {}), ...(error.hint ? { hint: error.hint } : {}) } };
 }
+
+/** A table rather than a chain of conditions: a new ErrorCode does not compile until it gets a status. */
+const STATUS: Record<ErrorCode, number> = {
+  invalid_input: 400,
+  quota_exhausted: 429,
+  no_route: 422,
+  too_far: 422,
+  provider_unavailable: 502,
+  // Our Yandex key is wrong: the server is at fault, not the caller.
+  auth: 502,
+};
 
 function json(body: unknown, status = 200, headers?: Record<string, string>): Response {
   return Response.json(body, { status, headers });
@@ -31,8 +42,7 @@ function invalidInput(message: string): Response {
 
 function toolFailure(error: unknown): Response {
   if (error instanceof MapsError) {
-    const status = error.code === 'invalid_input' ? 400 : error.code === 'quota_exhausted' ? 429 : error.code === 'no_route' || error.code === 'too_far' ? 422 : 502;
-    return json(errorBody(error), status);
+    return json(errorBody(error), STATUS[error.code]);
   }
   const failure = error instanceof Error ? error : new Error(String(error));
   console.error(failure.stack ?? failure.message);
@@ -53,7 +63,9 @@ async function callTool(tool: BoundTool, request: Request): Promise<Response> {
   }
   try {
     const result = await tool.call(parsed.data);
-    return result.image ? new Response(result.image, { status: 200, headers: { 'content-type': 'image/png' } }) : json(result.data);
+    if (!tool.image) return json(result.data);
+    if (!result.image) throw new Error(`Инструмент ${tool.name} объявил картинку, но не вернул её`);
+    return new Response(result.image, { status: 200, headers: { 'content-type': 'image/png' } });
   } catch (error) {
     return toolFailure(error);
   }

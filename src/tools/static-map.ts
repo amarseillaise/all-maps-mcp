@@ -24,6 +24,7 @@ export const staticMapTool = defineTool('static_map', 'staticMap', (tool, static
         theme: z.enum(['light', 'dark']).default('light').describe('Тема карты'),
       }),
       output: z.object({ width: z.number(), height: z.number(), markers: z.number(), path_points: z.number() }),
+      image: true,
     },
     async ({ markers, path, center, zoom, width, height, theme }) => {
       if ((center === undefined) !== (zoom === undefined)) {

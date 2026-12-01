@@ -13,7 +13,10 @@ const token = '0123456789abcdef0123456789abcdef';
 const auth = { authorization: `Bearer ${token}` };
 const point = { lat: 55.75, lon: 37.62 };
 type OpenApiSchema = { properties?: Record<string, { enum?: string[] }> };
-type OpenApiOperation = { requestBody?: { content?: Record<string, { schema?: OpenApiSchema }> } };
+type OpenApiOperation = {
+  requestBody?: { content?: Record<string, { schema?: OpenApiSchema }> };
+  responses?: Record<string, { content?: Record<string, unknown> }>;
+};
 type OpenApiDocument = { openapi: string; paths: Record<string, { post?: OpenApiOperation }> };
 
 function linksModule() {
@@ -126,6 +129,14 @@ describe('HTTP adapter', () => {
     expect(doc.openapi).toBe('3.1.0');
     expect(Object.keys(doc.paths).sort()).toEqual(['/v1/maps_link', '/v1/route', '/v1/status']);
     expect(doc.paths['/v1/route']?.post?.requestBody?.content?.['application/json']?.schema?.properties?.mode?.enum).toEqual(['car', 'walk']);
+    expect(Object.keys(doc.paths['/v1/route']?.post?.responses?.['200']?.content ?? {})).toEqual(['application/json']);
+    await handler.close();
+  });
+
+  test('OpenAPI promises a PNG only for the tool that returns one', async () => {
+    const handler = createHttpHandler(testApp({ modules: [staticModule()], tools: [staticMapTool] }), { token });
+    const doc = await (await handler.fetch(new Request('http://maps.test/openapi.json', { headers: auth }))).json() as OpenApiDocument;
+    expect(Object.keys(doc.paths['/v1/static_map']?.post?.responses?.['200']?.content ?? {})).toEqual(['image/png']);
     await handler.close();
   });
 
