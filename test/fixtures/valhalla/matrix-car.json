@@ -7,13 +7,11 @@
         {
           "lat": 55.7539,
           "lon": 37.6208,
-          "radius": 200,
           "search_cutoff": 1000
         },
         {
           "lat": 55.7298,
           "lon": 37.601,
-          "radius": 200,
           "search_cutoff": 1000
         }
       ],
@@ -21,13 +19,11 @@
         {
           "lat": 55.8263,
           "lon": 37.6377,
-          "radius": 200,
           "search_cutoff": 1000
         },
         {
           "lat": 55.7298,
           "lon": 37.601,
-          "radius": 200,
           "search_cutoff": 1000
         }
       ],
@@ -35,17 +31,18 @@
       "units": "kilometers"
     }
   },
-  "recordedAt": "2026-11-17T22:12:57.907Z",
+  "recordedAt": "2026-12-01T22:19:19.856Z",
   "status": 200,
+  "contentType": "application/json;charset=utf-8",
   "body": {
     "sources_to_targets": [
       [
         {
           "from_index": 0,
           "to_index": 0,
-          "time": 2201,
-          "distance": 11.77,
-          "cost": 4209.161,
+          "time": 2202,
+          "distance": 11.772,
+          "cost": 4209.926,
           "begin_heading": 133.4,
           "end_heading": 227.9,
           "begin_lat": 55.753295,
@@ -71,9 +68,9 @@
         {
           "from_index": 1,
           "to_index": 0,
-          "time": 2420,
-          "distance": 15.024,
-          "cost": 47645.628,
+          "time": 2421,
+          "distance": 15.026,
+          "cost": 47646.394,
           "begin_heading": 119.8,
           "end_heading": 227.9,
           "begin_lat": 55.732223,

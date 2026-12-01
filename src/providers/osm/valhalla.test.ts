@@ -62,10 +62,11 @@ describe('valhalla', () => {
     // The request recorded in matrix-car: Red Square and Gorky Park to VDNH and Gorky Park.
     const gorkyPark = { lat: 55.7298, lon: 37.601 };
     const result = await test.router.matrix({ origins: [start, gorkyPark], destinations: [finish, gorkyPark], mode: 'car' });
-    expect(result[0]?.[0]).toEqual({ distanceM: 11770, durationS: 2201 });
+    expect(result[0]?.[0]).toEqual({ distanceM: 11772, durationS: 2202 });
     expect(result[1]?.[1]).toEqual({ distanceM: 0, durationS: 0 });
     const body = JSON.parse(String(test.request()?.init.body));
-    expect(body.sources[0]).toMatchObject({ search_cutoff: 1000, radius: 200 });
+    // Matrix work snaps without radius, unlike route(): see matrixLocation.
+    expect(body.sources[0]).toEqual({ lat: start.lat, lon: start.lon, search_cutoff: 1000 });
     expect(body).toMatchObject({ costing: 'auto', units: 'kilometers' });
     expect(test.router.modes).toEqual(['car', 'walk', 'bike', 'truck']);
     expect(valhallaModule.provides).toEqual(['router']);

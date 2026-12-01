@@ -34,6 +34,8 @@ const GOGLAND = { lat: 60.0464, lon: 26.9719 }; // island with roads but no brid
 // Snap a point to a road: no farther than 1 km. Valhalla: radius is soft, search_cutoff is a hard limit.
 const SNAP_M = 1_000;
 const valhallaPoint = (p: { lat: number; lon: number }) => ({ ...p, radius: 200, search_cutoff: SNAP_M });
+// Matrix requests snap without radius: see matrixLocation in src/providers/osm/valhalla-common.ts.
+const valhallaMatrixPoint = (p: { lat: number; lon: number }) => ({ ...p, search_cutoff: SNAP_M });
 const osrmRadiuses = (count: number) => Array(count).fill(SNAP_M).join(';');
 
 /**
@@ -84,21 +86,21 @@ const FIXTURES: Fixture[] = [
   {
     name: 'valhalla/matrix-car',
     url: `${VALHALLA}/sources_to_targets`,
-    body: { sources: [RED_SQUARE, GORKY_PARK].map(valhallaPoint), targets: [VDNH, GORKY_PARK].map(valhallaPoint), costing: 'auto', units: 'kilometers' },
+    body: { sources: [RED_SQUARE, GORKY_PARK].map(valhallaMatrixPoint), targets: [VDNH, GORKY_PARK].map(valhallaMatrixPoint), costing: 'auto', units: 'kilometers' },
   },
   // The matrix asks /locate first: the same three points as matrix-car, in the order the module sends them.
-  { name: 'valhalla/locate-car', url: `${VALHALLA}/locate`, body: { locations: [RED_SQUARE, GORKY_PARK, VDNH].map(valhallaPoint), costing: 'auto', verbose: false } },
+  { name: 'valhalla/locate-car', url: `${VALHALLA}/locate`, body: { locations: [RED_SQUARE, GORKY_PARK, VDNH].map(valhallaMatrixPoint), costing: 'auto', verbose: false } },
   { name: 'valhalla/error-too-far', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, VLADIVOSTOK].map(valhallaPoint), costing: 'auto' } },
   { name: 'valhalla/error-no-path', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, VDNH], costing: 'bicycle' } },
-  { name: 'valhalla/truck-locate-tver-m11', url: `${VALHALLA}/locate`, body: { locations: [TVER, M11_STATION].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
-  { name: 'valhalla/truck-locate-redsquare-tver', url: `${VALHALLA}/locate`, body: { locations: [RED_SQUARE, TVER].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
-  { name: 'valhalla/truck-locate-water', url: `${VALHALLA}/locate`, body: { locations: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), ...TRUCK_10T, verbose: false } },
-  { name: 'valhalla/truck-matrix-tver-m11', url: `${VALHALLA}/sources_to_targets`, body: { sources: [TVER, M11_STATION].map(valhallaPoint), targets: [TVER, M11_STATION].map(valhallaPoint), ...TRUCK_10T } },
-  { name: 'valhalla/truck-matrix-unconnected', url: `${VALHALLA}/sources_to_targets`, body: { sources: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), targets: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaPoint), ...TRUCK_10T } },
-  { name: 'valhalla/truck-route-tver-m11', url: `${VALHALLA}/route`, body: { locations: [TVER, M11_STATION].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
-  { name: 'valhalla/truck-route-m11-tver', url: `${VALHALLA}/route`, body: { locations: [M11_STATION, TVER].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
-  { name: 'valhalla/truck-route-redsquare-tver', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, TVER].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
-  { name: 'valhalla/truck-route-tver-redsquare', url: `${VALHALLA}/route`, body: { locations: [TVER, RED_SQUARE].map(valhallaPoint), ...TRUCK_10T, directions_type: 'none' } },
+  { name: 'valhalla/truck-locate-tver-m11', url: `${VALHALLA}/locate`, body: { locations: [TVER, M11_STATION].map(valhallaMatrixPoint), ...TRUCK_10T, verbose: false } },
+  { name: 'valhalla/truck-locate-redsquare-tver', url: `${VALHALLA}/locate`, body: { locations: [RED_SQUARE, TVER].map(valhallaMatrixPoint), ...TRUCK_10T, verbose: false } },
+  { name: 'valhalla/truck-locate-water', url: `${VALHALLA}/locate`, body: { locations: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaMatrixPoint), ...TRUCK_10T, verbose: false } },
+  { name: 'valhalla/truck-matrix-tver-m11', url: `${VALHALLA}/sources_to_targets`, body: { sources: [TVER, M11_STATION].map(valhallaMatrixPoint), targets: [TVER, M11_STATION].map(valhallaMatrixPoint), ...TRUCK_10T } },
+  { name: 'valhalla/truck-matrix-unconnected', url: `${VALHALLA}/sources_to_targets`, body: { sources: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaMatrixPoint), targets: [RYBINSK, RYBINSK_RESERVOIR].map(valhallaMatrixPoint), ...TRUCK_10T } },
+  { name: 'valhalla/truck-route-tver-m11', url: `${VALHALLA}/route`, body: { locations: [TVER, M11_STATION].map(valhallaMatrixPoint), ...TRUCK_10T, directions_type: 'none' } },
+  { name: 'valhalla/truck-route-m11-tver', url: `${VALHALLA}/route`, body: { locations: [M11_STATION, TVER].map(valhallaMatrixPoint), ...TRUCK_10T, directions_type: 'none' } },
+  { name: 'valhalla/truck-route-redsquare-tver', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, TVER].map(valhallaMatrixPoint), ...TRUCK_10T, directions_type: 'none' } },
+  { name: 'valhalla/truck-route-tver-redsquare', url: `${VALHALLA}/route`, body: { locations: [TVER, RED_SQUARE].map(valhallaMatrixPoint), ...TRUCK_10T, directions_type: 'none' } },
   { name: 'valhalla/error-far-from-roads', url: `${VALHALLA}/route`, body: { locations: [RED_SQUARE, RYBINSK_RESERVOIR].map(valhallaPoint), costing: 'auto' } },
 
   // OSRM (FOSSGIS: a separate server for each profile)

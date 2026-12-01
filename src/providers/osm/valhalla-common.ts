@@ -14,6 +14,14 @@ export const COSTING: Record<TravelMode, string> = { car: 'auto', walk: 'pedestr
  */
 export const location = ({ lat, lon }: Point) => ({ lat, lon, radius: 200, search_cutoff: 1_000 });
 
+/**
+ * Snapping for everything that fills a matrix (/locate, matrix blocks and the /route cells): the hard 1 km limit,
+ * but no radius. With radius 200 the public matrix snapped a fuel station on a divided highway to the opposite
+ * carriageway: 11 s between two stations 100 m apart on opposite sides, while /route gives 1060 s, and the optimal
+ * tour was built on such cells. Without radius, matrix and /route agree to a second (checked 2026-12-01).
+ */
+export const matrixLocation = ({ lat, lon }: Point) => ({ lat, lon, search_cutoff: 1_000 });
+
 /** length is in km, since every request sets units=kilometers. */
 export const summarySchema = z.object({ length: z.number(), time: z.number() });
 

@@ -3,7 +3,7 @@ import { MapsError } from '../../domain/errors.ts';
 import { distanceMeters, type Point } from '../../domain/geo.ts';
 import type { MatrixCell, MatrixQuery } from '../../domain/routing.ts';
 import type { Http } from '../../platform/http.ts';
-import { COSTING, location, meters, onError, summarySchema } from './valhalla-common.ts';
+import { COSTING, matrixLocation, meters, onError, summarySchema } from './valhalla-common.ts';
 
 /** 10 × 10 = 100 cells: the most the public server accepts in one matrix request (error 150 above that). */
 export const BLOCK = 10;
@@ -73,8 +73,8 @@ export async function matrixOf(http: Http, endpoint: Endpoint, query: MatrixQuer
   const plan = planMatrix(origins, destinations);
   for (const block of plan.blocks) {
     const body = {
-      sources: block.sources.map((i) => location(origins[i]!)),
-      targets: block.targets.map((j) => location(destinations[j]!)),
+      sources: block.sources.map((i) => matrixLocation(origins[i]!)),
+      targets: block.targets.map((j) => matrixLocation(destinations[j]!)),
       ...costing,
       units: 'kilometers',
     };
@@ -116,7 +116,7 @@ export async function matrixOf(http: Http, endpoint: Endpoint, query: MatrixQuer
 /** /locate names every point without a road within 1 km; a matrix with such a point only fails as a whole (error 170). */
 async function requireRoads(http: Http, endpoint: Endpoint, points: Point[], costing: Costing): Promise<void> {
   const distinct = points.filter((point, k) => points.findIndex((other) => same(point, other)) === k);
-  const body = { locations: distinct.map(location), ...costing, verbose: false };
+  const body = { locations: distinct.map(matrixLocation), ...costing, verbose: false };
   const located = await http.json(endpoint('locate'), { schema: locateSchema, body, onError });
   if (located.length !== distinct.length) {
     throw new MapsError('provider_unavailable', 'размер ответа /locate не совпал с запросом.', { module: 'valhalla' });
@@ -129,7 +129,7 @@ async function requireRoads(http: Http, endpoint: Endpoint, points: Point[], cos
 
 /** One pair through /route. no_route (no path, unconnected regions) leaves the cell empty; other errors propagate. */
 async function routeCell(http: Http, endpoint: Endpoint, from: Point, to: Point, costing: Costing): Promise<MatrixCell> {
-  const body = { locations: [location(from), location(to)], ...costing, units: 'kilometers', directions_type: 'none' };
+  const body = { locations: [matrixLocation(from), matrixLocation(to)], ...costing, units: 'kilometers', directions_type: 'none' };
   try {
     const { trip } = await http.json(endpoint('route'), { schema: routeSchema, body, onError });
     return { distanceM: meters(trip.summary.length), durationS: Math.round(trip.summary.time) };

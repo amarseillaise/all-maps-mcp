@@ -7,13 +7,11 @@
         {
           "lat": 56.8587,
           "lon": 35.9176,
-          "radius": 200,
           "search_cutoff": 1000
         },
         {
           "lat": 56.2037142,
           "lon": 36.8238464,
-          "radius": 200,
           "search_cutoff": 1000
         }
       ],
@@ -21,13 +19,11 @@
         {
           "lat": 56.8587,
           "lon": 35.9176,
-          "radius": 200,
           "search_cutoff": 1000
         },
         {
           "lat": 56.2037142,
           "lon": 36.8238464,
-          "radius": 200,
           "search_cutoff": 1000
         }
       ],
@@ -40,7 +36,7 @@
       "units": "kilometers"
     }
   },
-  "recordedAt": "2026-12-01T18:26:27.162Z",
+  "recordedAt": "2026-12-01T22:19:23.319Z",
   "status": 200,
   "contentType": "application/json;charset=utf-8",
   "body": {
@@ -51,26 +47,20 @@
           "to_index": 0,
           "time": 0,
           "distance": 0,
-          "cost": 1657.346,
-          "begin_heading": 308.5,
-          "end_heading": 308.5,
-          "begin_lat": 56.858796,
-          "begin_lon": 35.91774,
-          "end_lat": 56.858796,
-          "end_lon": 35.91774
+          "cost": 26194.835,
+          "begin_heading": 195.1,
+          "end_heading": 15,
+          "begin_lat": 56.858248,
+          "begin_lon": 35.917423,
+          "end_lat": 56.858658,
+          "end_lon": 35.917624
         },
         {
           "from_index": 0,
           "to_index": 1,
-          "time": 6006,
-          "distance": 120.447,
-          "cost": 8362.449,
-          "begin_heading": 308.5,
-          "end_heading": 311.5,
-          "begin_lat": 56.858796,
-          "begin_lon": 35.91774,
-          "end_lat": 56.203553,
-          "end_lon": 36.82359
+          "time": null,
+          "distance": null,
+          "cost": null
         }
       ],
       [
@@ -121,7 +111,7 @@
     "warnings": [
       {
         "code": 400,
-        "text": "CostMatrix turned off destination-only on a second pass for connections: 2"
+        "text": "CostMatrix turned off destination-only on a second pass for connections: 1,2"
       }
     ]
   }

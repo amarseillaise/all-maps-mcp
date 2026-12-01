@@ -62,7 +62,7 @@ describe('planMatrix', () => {
 });
 
 describe('Valhalla matrix executor', () => {
-  test('a cell the matrix misses is rebuilt from /route and logged once', async () => {
+  test('cells the matrix misses are rebuilt from /route, one log line each', async () => {
     const [locate, matrix, forward, reverse] = await Promise.all(
       ['truck-locate-tver-m11', 'truck-matrix-tver-m11', 'truck-route-tver-m11', 'truck-route-m11-tver'].map(fixture),
     );
@@ -71,15 +71,22 @@ describe('Valhalla matrix executor', () => {
     );
     const cells = await valhalla.router.matrix({ origins: [TVER, M11], destinations: [TVER, M11], mode: 'truck', truck: { weightT: 10 } });
 
-    expect(cells[0]?.[1]).toEqual({ distanceM: 120447, durationS: 6006 });
+    // The recorded matrix misses both directions of this pair.
+    expect(cells[0]?.[1]).toEqual({ distanceM: 120445, durationS: 6006 });
     expect(cells[1]?.[0]).toEqual({ distanceM: 101099, durationS: 4944 });
-    expect(valhalla.calls.map((call) => call.path)).toEqual(['locate', 'sources_to_targets', 'route']);
-    expect(firstLocation(valhalla.calls[2]!.body)).toMatchObject(M11);
+    expect(valhalla.calls.map((call) => call.path)).toEqual(['locate', 'sources_to_targets', 'route', 'route']);
+    expect(firstLocation(valhalla.calls[2]!.body)).toMatchObject(TVER);
     expect(valhalla.logs).toEqual([
+      'матрица не нашла путь 56.858700,35.917600 → 56.203714,36.823846; /route: 6006 с, 120,4 км (известный дефект матрицы публичной Valhalla)',
       'матрица не нашла путь 56.203714,36.823846 → 56.858700,35.917600; /route: 4944 с, 101,1 км (известный дефект матрицы публичной Valhalla)',
     ]);
     for (const call of valhalla.calls) expect(call.body).toMatchObject({ costing: 'truck', costing_options: { truck: { weight: 10 } } });
-    expect(firstLocation(valhalla.calls[0]!.body)).toMatchObject({ radius: 200, search_cutoff: 1000 });
+    // No snapping radius in matrix work: with it the matrix jumped to the opposite carriageway of a highway.
+    for (const call of valhalla.calls) {
+      const locations = (call.body.locations ?? call.body.sources) as Record<string, unknown>[];
+      expect(locations[0]).toMatchObject({ search_cutoff: 1000 });
+      expect(locations[0]).not.toHaveProperty('radius');
+    }
   });
 
   test('a pair farther than the matrix limit goes to /route both ways, without a matrix request and without a log', async () => {

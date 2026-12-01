@@ -7,13 +7,11 @@
         {
           "lat": 58.0485,
           "lon": 38.8584,
-          "radius": 200,
           "search_cutoff": 1000
         },
         {
           "lat": 58.45,
           "lon": 38.35,
-          "radius": 200,
           "search_cutoff": 1000
         }
       ],
@@ -21,13 +19,11 @@
         {
           "lat": 58.0485,
           "lon": 38.8584,
-          "radius": 200,
           "search_cutoff": 1000
         },
         {
           "lat": 58.45,
           "lon": 38.35,
-          "radius": 200,
           "search_cutoff": 1000
         }
       ],
@@ -40,7 +36,7 @@
       "units": "kilometers"
     }
   },
-  "recordedAt": "2026-12-01T18:26:28.241Z",
+  "recordedAt": "2026-12-01T22:19:24.386Z",
   "status": 400,
   "contentType": "application/json;charset=utf-8",
   "body": {
