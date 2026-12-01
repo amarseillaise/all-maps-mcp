@@ -4,10 +4,11 @@ import { MapsError } from '../src/domain/errors.ts';
 import type { Router } from '../src/domain/routing.ts';
 import { defineModule } from '../src/modules.ts';
 import { createHttpHandler } from '../src/http.ts';
+import { routeOptimizeTool } from '../src/tools/route-optimize.ts';
 import { mapsLinkTool } from '../src/tools/maps-link.ts';
 import { routeTool } from '../src/tools/route.ts';
 import { staticMapTool } from '../src/tools/static-map.ts';
-import { testApp } from './helpers.ts';
+import { connect, testApp } from './helpers.ts';
 
 const token = '0123456789abcdef0123456789abcdef';
 const auth = { authorization: `Bearer ${token}` };
@@ -137,6 +138,46 @@ describe('HTTP adapter', () => {
     const handler = createHttpHandler(testApp({ modules: [staticModule()], tools: [staticMapTool] }), { token });
     const doc = await (await handler.fetch(new Request('http://maps.test/openapi.json', { headers: auth }))).json() as OpenApiDocument;
     expect(Object.keys(doc.paths['/v1/static_map']?.post?.responses?.['200']?.content ?? {})).toEqual(['image/png']);
+    await handler.close();
+  });
+
+  test('OpenAPI starts route_optimize with 202 and describes the result in task_status', async () => {
+    const handler = createHttpHandler(testApp({ modules: [routerModule()], tools: [routeOptimizeTool] }), { token });
+    const doc = await (await handler.fetch(new Request('http://maps.test/openapi.json', { headers: auth }))).json() as {
+      paths: Record<string, { post?: OpenApiOperation & { requestBody?: { content?: Record<string, { schema?: { properties?: Record<string, unknown> } }> } } }>;
+    };
+    expect(Object.keys(doc.paths).sort()).toEqual(['/v1/route_optimize', '/v1/status', '/v1/task_status']);
+
+    const start = doc.paths['/v1/route_optimize']?.post?.responses;
+    expect(Object.keys(start ?? {})).toEqual(['202', 'default']);
+    const started = (start?.['202']?.content?.['application/json'] as { schema: { properties: Record<string, unknown> } }).schema;
+    expect(Object.keys(started.properties).sort()).toEqual(['status', 'task_id']);
+
+    const status = doc.paths['/v1/task_status']?.post;
+    expect(Object.keys(status?.requestBody?.content?.['application/json']?.schema?.properties ?? {})).toEqual(['task_id']);
+    expect(Object.keys(status?.responses ?? {})).toEqual(['200', '404', 'default']);
+    const answer = (status?.responses?.['200']?.content?.['application/json'] as { schema: { properties: Record<string, { properties?: Record<string, unknown> }> } }).schema;
+    expect(Object.keys(answer.properties).sort()).toEqual(['error', 'result', 'status', 'task_id']);
+    expect(Object.keys(answer.properties.result?.properties ?? {})).toEqual(expect.arrayContaining(['order', 'legs', 'total', 'optimal', 'source', 'attribution']));
+    await handler.close();
+  });
+
+  test('without a task tool there is no task_status: not in OpenAPI, not over REST, not over MCP', async () => {
+    const app = testApp({ modules: [linksModule()], tools: [mapsLinkTool] });
+    expect((await (await connect(app)).listTools()).tools.map((tool) => tool.name)).toEqual(['maps_status', 'maps_link']);
+    const handler = createHttpHandler(app, { token });
+    const doc = await (await handler.fetch(new Request('http://maps.test/openapi.json', { headers: auth }))).json() as OpenApiDocument;
+    expect(Object.keys(doc.paths)).not.toContain('/v1/task_status');
+    const rest = await handler.fetch(new Request('http://maps.test/v1/task_status', { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: '{"task_id":"x"}' }));
+    expect(rest.status).toBe(404);
+    await handler.close();
+  });
+
+  test('task_status accepts only POST', async () => {
+    const handler = createHttpHandler(testApp({ modules: [routerModule()], tools: [routeOptimizeTool] }), { token });
+    const response = await handler.fetch(new Request('http://maps.test/v1/task_status', { headers: auth }));
+    expect(response.status).toBe(405);
+    expect(response.headers.get('allow')).toBe('POST');
     await handler.close();
   });
 

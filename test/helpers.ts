@@ -15,7 +15,7 @@ afterEach(async () => {
   for (const cleanup of cleanups.splice(0)) await cleanup();
 });
 
-export function testApp(options: { modules: MapsModule[]; tools: ToolDef[]; env?: Env; fetch?: Fetch; stateDir?: string }): App {
+export function testApp(options: { modules: MapsModule[]; tools: ToolDef[]; env?: Env; fetch?: Fetch; stateDir?: string; now?: () => number }): App {
   // Own temp folder for each server: the tests do not touch ~/.maps-mcp and do not share counters.
   const stateDir = mkdtempSync(join(tmpdir(), 'maps-test-'));
   cleanups.push(async () => rmSync(stateDir, { recursive: true, force: true }));

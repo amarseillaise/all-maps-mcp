@@ -31,26 +31,32 @@ export const routeOptimizeTool = defineTool('route_optimize', 'router', (tool, r
       title: 'Оптимальный порядок объезда',
       description:
         'Точный оптимальный порядок объезда по времени в пути без пробок: депо — начало и конец, от 1 до 30 точек. ' +
-        'Возвращает порядок, все отрезки и итог. На публичном сервере большой запрос идёт до ~2 минут. ' +
+        'Только запускает расчёт и сразу возвращает task_id: на публичном сервере он идёт до ~2–3 минут, дольше, чем ждут прокси и клиенты. ' +
+        'Результат — порядок, все отрезки и итог — приходит из task_status: вызовите его с этим task_id через несколько секунд и повторяйте, пока статус working. ' +
+        'Ошибки во входных данных (повтор id, id «depot», truck без mode «truck») возвращаются сразу, расчёт при этом не создаётся. ' +
         'Пример: depot { lat: 55.7539, lon: 37.6208 }, points [{ id: "a", lat: 55.8263, lon: 37.6377 }, { id: "b", lat: 55.7298, lon: 37.601 }]' +
         (withTruck ? ', mode «truck», truck { weight_t: 10 }.' : '.'),
-      input: z.object({
-        depot: pointSchema.describe('Начало и конец маршрута'),
-        points: z
-          .array(pointSchema.extend({ id: z.string().min(1).max(64).describe('id точки у клиента, например «p1»') }))
-          .min(1)
-          .max(30)
-          .describe('Точки объезда, от 1 до 30; id уникальны'),
-        mode: travelModeSchema(tool.module, router.modes),
-        ...(withTruck ? { truck: truckSchema.optional() } : {}),
-      }),
+      // The rules a field schema cannot express are checked here, with the rest of the input: every transport rejects
+      // them while validating input, before any task exists.
+      input: z
+        .object({
+          depot: pointSchema.describe('Начало и конец маршрута'),
+          points: z
+            .array(pointSchema.extend({ id: z.string().min(1).max(64).describe('id точки у клиента, например «p1»') }))
+            .min(1)
+            .max(30)
+            .describe('Точки объезда, от 1 до 30; id уникальны'),
+          mode: travelModeSchema(tool.module, router.modes),
+          ...(withTruck ? { truck: truckSchema.optional() } : {}),
+        })
+        .superRefine(checkInput),
       output,
+      task: true,
     },
     async (args) => {
       const { depot, points, mode } = args;
       // truck is in the schema only for a router with the truck mode, so TypeScript does not see it in args.
       const { truck } = args as typeof args & { truck?: z.output<typeof truckSchema> };
-      checkInput(points.map(({ id }) => id), mode, truck !== undefined);
 
       const nodes: Point[] = [depot, ...points];
       const ids = [DEPOT, ...points.map(({ id }) => id)];
@@ -79,17 +85,20 @@ export const routeOptimizeTool = defineTool('route_optimize', 'router', (tool, r
   );
 });
 
-/** Input rules the schema cannot express. */
-function checkInput(ids: string[], mode: string, hasTruck: boolean): void {
-  const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
-  if (duplicates.length > 0) {
-    throw new MapsError('invalid_input', `Повторяются id точек: ${duplicates.join(', ')}.`, { hint: 'Задайте каждой точке уникальный id.' });
-  }
-  if (ids.includes(DEPOT)) {
-    throw new MapsError('invalid_input', `id «${DEPOT}» зарезервирован для депо.`, { hint: 'Выберите для точки другой id.' });
-  }
-  if (hasTruck && mode !== 'truck') {
-    throw new MapsError('invalid_input', 'Параметры truck можно передать только с режимом truck.', { hint: 'Укажите mode «truck» или уберите truck.' });
+/** Input rules the field schemas cannot express. The hint is in the message: an issue has no other place for it. */
+function checkInput(input: { points: { id: string }[]; mode: string; truck?: unknown }, ctx: z.RefinementCtx<typeof input>): void {
+  const seen = new Set<string>();
+  input.points.forEach(({ id }, i) => {
+    const path = ['points', i, 'id'];
+    if (id === DEPOT) {
+      ctx.addIssue({ code: 'custom', path, message: `id «${DEPOT}» зарезервирован для депо. Выберите для точки другой id.` });
+    } else if (seen.has(id)) {
+      ctx.addIssue({ code: 'custom', path, message: `Повторяется id «${id}». Задайте каждой точке уникальный id.` });
+    }
+    seen.add(id);
+  });
+  if (input.truck !== undefined && input.mode !== 'truck') {
+    ctx.addIssue({ code: 'custom', path: ['truck'], message: 'Параметры truck можно передать только с режимом truck. Укажите mode «truck» или уберите truck.' });
   }
 }
 
