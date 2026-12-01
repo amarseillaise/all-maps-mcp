@@ -15,6 +15,7 @@ No keys needed:
 | `search_places` | places nearby by category or name: pharmacies, cafes, ATMs and 30 more categories | `nominatim` |
 | `route` | route by car, on foot, or by bicycle; Valhalla also does trucks | `valhalla` or `osrm` |
 | `distance_matrix` | distances and times between sets of points | `valhalla` or `osrm` |
+| `route_optimize` | exact optimal visiting order for up to 30 points and a depot | `valhalla` or `osrm` |
 | `maps_link` | link to Yandex Maps: a point, a search, a route — including traffic and public transport | `yandex_links` |
 | `maps_status` | which modules are enabled, what is unavailable, how many Yandex requests are left | — |
 
@@ -26,6 +27,8 @@ With free Yandex keys, also:
 | `static_map` | map image with markers and a route line | `yandex_static` |
 
 `route` has no traffic or public transport: for those, the agent gives a link from `maps_link`.
+
+`route_optimize` proves the exact best visit order by travel time, with the depot as both start and finish. The Valhalla module handles the public server's matrix limits; 30 points can take up to about two minutes. If the public matrix misses a route cell, the module rebuilds it through `/route` and logs each such refill.
 
 ## Installation
 

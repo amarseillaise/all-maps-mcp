@@ -29,6 +29,8 @@ export type ModuleContext = {
    * Needed for services that block the key for exceeding the limit.
    */
   quota(dailyBudget: number): Quota;
+  /** Always-on operational log, used for exceptional provider workarounds. */
+  log(line: string): void;
 };
 
 /** The module failed to start and says why: "YANDEX_GEOCODER_API_KEY is not set". */

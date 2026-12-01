@@ -14,6 +14,7 @@ const errorSchema = {
         message: { type: 'string' },
         module: { type: 'string' },
         hint: { type: 'string' },
+        point_ids: { type: 'array', items: { type: 'string' } },
       },
     },
   },

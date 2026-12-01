@@ -42,6 +42,6 @@ describe('ссылки Яндекс Карт', () => {
     const unused = () => {
       throw new Error('не должен вызываться');
     };
-    expect(yandexLinksModule.init({ setting: () => undefined, http: unused, quota: unused })).toEqual({ links: yandexLinks });
+    expect(yandexLinksModule.init({ setting: () => undefined, http: unused, quota: unused, log: () => {} })).toEqual({ links: yandexLinks });
   });
 });

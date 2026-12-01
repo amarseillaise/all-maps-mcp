@@ -7,6 +7,7 @@ import matrix from '../../../test/fixtures/valhalla/matrix-car.json';
 import far from '../../../test/fixtures/valhalla/error-far-from-roads.json';
 import noPath from '../../../test/fixtures/valhalla/error-no-path.json';
 import tooFar from '../../../test/fixtures/valhalla/error-too-far.json';
+import truckLocate from '../../../test/fixtures/valhalla/truck-locate.json';
 
 const start = { lat: 55.7539, lon: 37.6208 };
 const finish = { lat: 55.8263, lon: 37.6377 };
@@ -14,7 +15,8 @@ function fixtureHttp(fixture: { status: number; body: unknown }) {
   let request: { url: URL; init: RequestInit } | undefined;
   const fetch: Fetch = async (url, init) => {
     request = { url, init };
-    return new Response(JSON.stringify(fixture.body), { status: fixture.status });
+    const body = url.pathname.endsWith('/locate') ? truckLocate.body : fixture.body;
+    return new Response(JSON.stringify(body), { status: fixture.status });
   };
   return { router: createValhalla(createHttp({ module: 'valhalla', userAgent: 'test', fetch }), 'https://valhalla.test'), request: () => request };
 }

@@ -6,10 +6,10 @@ import { createMcpServer } from './mcp.ts';
 import { createOpenApi } from './openapi.ts';
 import type { BoundTool } from './tools/tool.ts';
 
-type HttpErrorBody = { error: { code: string; message: string; module?: string; hint?: string } };
+type HttpErrorBody = { error: { code: string; message: string; module?: string; hint?: string; point_ids?: readonly string[] } };
 
 function errorBody(error: MapsError): HttpErrorBody {
-  return { error: { code: error.code, message: error.message, ...(error.module ? { module: error.module } : {}), ...(error.hint ? { hint: error.hint } : {}) } };
+  return { error: { code: error.code, message: error.message, ...(error.module ? { module: error.module } : {}), ...(error.hint ? { hint: error.hint } : {}), ...(error.pointIds ? { point_ids: error.pointIds } : {}) } };
 }
 
 /** A table rather than a chain of conditions: a new ErrorCode does not compile until it gets a status. */
