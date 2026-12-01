@@ -1,3 +1,5 @@
+import type { Point } from './geo.ts';
+
 export type ErrorCode =
   | 'invalid_input' // parameters do not fit together
   | 'auth' // the key is wrong or not yet activated
@@ -17,17 +19,22 @@ export class MapsError extends Error {
   readonly module: string | undefined;
   /** What the agent should do so that the request succeeds. */
   readonly hint: string | undefined;
+  readonly points: readonly Point[] | undefined;
+  readonly pointIds: readonly string[] | undefined;
 
-  constructor(code: ErrorCode, message: string, details: { module?: string; hint?: string } = {}) {
+  constructor(code: ErrorCode, message: string, details: { module?: string; hint?: string; points?: readonly Point[]; pointIds?: readonly string[] } = {}) {
     super(message);
     this.code = code;
     this.module = details.module;
     this.hint = details.hint;
+    this.points = details.points;
+    this.pointIds = details.pointIds;
   }
 
   /** For example: `[provider_unavailable] valhalla: the service did not respond within 10 s. Try again later.` */
   toText(): string {
     const where = this.module ? `${this.module}: ` : '';
-    return [`[${this.code}] ${where}${this.message}`, this.hint].filter(Boolean).join(' ');
+    const points = this.pointIds ? `Точки: ${this.pointIds.join(', ')}.` : this.points ? `Точки: ${this.points.map(({ lat, lon }) => `${lat.toFixed(6)}, ${lon.toFixed(6)}`).join('; ')}.` : undefined;
+    return [`[${this.code}] ${where}${this.message}`, points, this.hint].filter(Boolean).join(' ');
   }
 }

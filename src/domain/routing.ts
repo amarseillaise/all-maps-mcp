@@ -18,15 +18,16 @@ export type Route = {
 
 /** null — there is no route between these points. */
 export type MatrixCell = { distanceM: number; durationS: number } | null;
+export type TruckOptions = { weightT?: number };
 
 export type RouteQuery = { points: Point[]; mode: TravelMode; steps: boolean };
-export type MatrixQuery = { origins: Point[]; destinations: Point[]; mode: TravelMode };
+export type MatrixQuery = { origins: Point[]; destinations: Point[]; mode: TravelMode; truck?: TruckOptions };
 
 /** Port: router. Implemented by valhalla and osrm. */
 export type Router = {
   /** Which modes the module supports; the route and distance_matrix schemas are built from this list. */
   modes: readonly TravelMode[];
   route(query: RouteQuery): Promise<Route>;
-  /** matrix[i][j] — from origins[i] to destinations[j]. */
+  /** matrix[i][j] — from origins[i] to destinations[j]; any size, server limits are handled by the module. */
   matrix(query: MatrixQuery): Promise<MatrixCell[][]>;
 };

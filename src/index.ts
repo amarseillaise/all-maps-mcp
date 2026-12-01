@@ -28,7 +28,8 @@ try {
     // Nominatim and FOSSGIS usage policies require a User-Agent that identifies the application.
     userAgent: `maps-mcp/${pkg.version} (${contact || 'personal MCP server'})`,
     stateDir: process.env.MAPS_MCP_STATE_DIR?.trim() || join(homedir(), '.maps-mcp'),
-    log: process.env.MAPS_MCP_DEBUG ? log : undefined,
+    log,
+    debug: Boolean(process.env.MAPS_MCP_DEBUG),
   });
 } catch (error) {
   log(`ошибка настройки: ${(error as Error).message}`);

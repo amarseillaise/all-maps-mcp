@@ -24,6 +24,7 @@ function setup(overrides: { url?: string; response?: unknown } = {}) {
   };
   const context: ModuleContext = {
     setting: (name) => name === 'NOMINATIM_URL' ? overrides.url : undefined,
+    log: () => {},
     // No minIntervalMs: the one-second pause between requests is a rule of the live service; the tests do not need it.
     http: () => createHttp({ module: 'nominatim', userAgent: 'test', fetch }),
     quota: () => {

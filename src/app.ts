@@ -26,6 +26,7 @@ export type AppOptions = {
   stateDir: string;
   fetch?: Fetch;
   log?: (line: string) => void;
+  debug?: boolean;
 };
 
 export type App = {
@@ -85,7 +86,8 @@ function startModules(options: AppOptions, setting: ModuleContext['setting'], qu
     }
     const context: ModuleContext = {
       setting,
-      http: (http) => createHttp({ module: module.id, userAgent: options.userAgent, fetch: options.fetch, log: options.log, ...http }),
+      http: (http) => createHttp({ module: module.id, userAgent: options.userAgent, fetch: options.fetch, log: options.debug ? options.log : undefined, ...http }),
+      log: (line) => options.log?.(`${module.id}: ${line}`),
       quota: (budget) => {
         const quota = createQuota({ file: join(options.stateDir, 'quota.json'), module: module.id, budget });
         quotas.push(quota);

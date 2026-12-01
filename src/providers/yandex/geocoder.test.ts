@@ -61,10 +61,10 @@ describe('yandex_geocoder', () => {
     const unused = () => {
       throw new Error('не должен вызываться');
     };
-    expect(yandexGeocoderModule.init({ setting: () => undefined, http: unused, quota: unused })).toEqual({ disabled: 'не задан YANDEX_GEOCODER_API_KEY' });
+    expect(yandexGeocoderModule.init({ setting: () => undefined, http: unused, quota: unused, log: () => {} })).toEqual({ disabled: 'не задан YANDEX_GEOCODER_API_KEY' });
     const budgets: number[] = [];
     const settings: Record<string, string> = { YANDEX_GEOCODER_API_KEY: 'k', MAPS_MCP_BUDGET_GEOCODER: '500' };
-    yandexGeocoderModule.init({ setting: (name) => settings[name], http: () => createHttp({ module: 'm', userAgent: 't' }), quota: (b) => (budgets.push(b), countingQuota()) });
+    yandexGeocoderModule.init({ setting: (name) => settings[name], http: () => createHttp({ module: 'm', userAgent: 't' }), quota: (b) => (budgets.push(b), countingQuota()), log: () => {} });
     expect(budgets).toEqual([500]);
   });
 });
