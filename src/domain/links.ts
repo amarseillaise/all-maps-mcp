@@ -5,7 +5,7 @@ export type LinkMode = (typeof LINK_MODES)[number];
 
 /** Port: map links for the browser. Needs no network and no keys. */
 export type Links = {
-  /** The most points one route link takes, depot and every stop included; a longer route is cut with routeParts. */
+  /** The most points one route link takes, start and end included; a longer route is cut with routeParts. */
   maxRoutePoints: number;
   point(query: { point: Point; zoom: number; traffic: boolean }): string;
   search(query: { text: string; near?: Point; zoom?: number; traffic: boolean }): string;
