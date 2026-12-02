@@ -10,7 +10,7 @@ const linksModule = defineModule({
   id: 'links-test',
   attribution: 'Тестовые ссылки',
   provides: ['links'],
-  init: () => ({ links: { point: () => '', search: () => '', route: () => '' } }),
+  init: () => ({ links: { maxRoutePoints: 20, point: () => '', search: () => '', route: () => '' } }),
 });
 
 /** A task tool whose run the test finishes by hand, in the order and the way it needs. */
