@@ -33,6 +33,13 @@ describe('ссылки Яндекс Карт', () => {
     }
   });
 
+  test('маршрут из больше чем maxRoutePoints точек — ошибка вызывающего', () => {
+    expect(yandexLinks.maxRoutePoints).toBe(20);
+    const many = Array.from({ length: 21 }, () => a);
+    expect(() => yandexLinks.route({ points: many, mode: 'car' })).toThrow('не больше 20');
+    expect(yandexLinks.route({ points: many.slice(0, 20), mode: 'car' })).toContain('rtext=');
+  });
+
   test('пробки включают trf на точке и в поиске', () => {
     expect(new URL(yandexLinks.point({ point: a, zoom: 16, traffic: true })).searchParams.get('l')).toBe('map,trf');
     expect(new URL(yandexLinks.search({ text: 'метро', traffic: true })).searchParams.get('l')).toBe('map,trf');

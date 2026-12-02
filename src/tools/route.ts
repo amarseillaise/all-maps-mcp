@@ -26,7 +26,7 @@ export const routeTool = defineTool('route', 'router', (tool, router) => {
     {
       title: 'Построить маршрут',
       description:
-        'Маршрут между точками: расстояние, время, по запросу — пошаговые инструкции на русском. Принимает только координаты — сначала geocode. Пробок и общественного транспорта здесь нет: для них — maps_link. Пример: points [{ lat: 55.7539, lon: 37.6208 }, { lat: 55.8263, lon: 37.6377 }], mode «walk».',
+        'Маршрут между точками: расстояние, время, по запросу — пошаговые инструкции на русском. Принимает только координаты — сначала geocode. Пробок и общественного транспорта здесь нет: для них — route_links. Пример: points [{ lat: 55.7539, lon: 37.6208 }, { lat: 55.8263, lon: 37.6377 }], mode «walk».',
       input: z.object({
         points: z.array(pointSchema).min(2).max(10).describe('Старт, промежуточные точки и финиш — от 2 до 10'),
         mode: travelModeSchema(tool.module, router.modes),

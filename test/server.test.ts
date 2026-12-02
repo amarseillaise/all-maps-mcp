@@ -9,6 +9,7 @@ import { connect, testApp, textOf } from './helpers.ts';
 /** A reference port that names its own module, so you can see who answered. */
 function links(id: string, options: { key?: string } = {}) {
   const port = (): Links => ({
+    maxRoutePoints: 20,
     point: () => `https://${id}.test/point`,
     search: () => {
       throw new MapsError('provider_unavailable', 'сервис не ответил.', { module: id, hint: 'Повторите позже.' });
@@ -136,7 +137,7 @@ describe('ответ инструмента', () => {
           quota.take();
           return 'https://counted.test/point';
         };
-        return { links: { point, search: point, route: point } };
+        return { links: { maxRoutePoints: 20, point, search: point, route: point } };
       },
     });
     const client = await connect(testApp({ modules: [counted], tools: [linkTool] }));

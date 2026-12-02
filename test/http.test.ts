@@ -22,7 +22,7 @@ type OpenApiDocument = { openapi: string; paths: Record<string, { post?: OpenApi
 
 function linksModule() {
   return defineModule({ id: 'links-test', attribution: 'Тестовые ссылки', provides: ['links'], init: () => ({ links: {
-    point: () => 'https://yandex.ru/maps/?pt=1', search: () => 'https://yandex.ru/maps/?text=test', route: () => 'https://yandex.ru/maps/?rtext=1',
+    maxRoutePoints: 20, point: () => 'https://yandex.ru/maps/?pt=1', search: () => 'https://yandex.ru/maps/?text=test', route: () => 'https://yandex.ru/maps/?rtext=1',
   } }) });
 }
 

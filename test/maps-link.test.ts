@@ -33,12 +33,10 @@ describe('maps_link', () => {
     expect(url.searchParams.get('l')).toBe('map,trf');
   });
 
-  test('route использует режим транспорта по умолчанию и поддерживает transit', async () => {
-    const c = await client();
-    const car = await c.callTool({ name: 'maps_link', arguments: { action: 'route', points: [a, b] } });
-    const transit = await c.callTool({ name: 'maps_link', arguments: { action: 'route', points: [a, b], mode: 'transit' } });
-    expect(new URL((car.structuredContent as { url: string }).url).searchParams.get('rtt')).toBe('auto');
-    expect(new URL((transit.structuredContent as { url: string }).url).searchParams.get('rtt')).toBe('mt');
+  test('action route больше не поддерживается: это input error', async () => {
+    const result = await (await client()).callTool({ name: 'maps_link', arguments: { action: 'route', points: [a, b] } });
+    expect(result.isError).toBe(true);
+    expect(textOf(result)).toContain('action');
   });
 
   test('ошибки отсутствующих полей и параметров чужого действия — invalid_input с подсказкой', async () => {
@@ -53,18 +51,8 @@ describe('maps_link', () => {
     expect(textOf(foreign)).toContain('[invalid_input] Поле text не используется');
     expect(textOf(foreign)).toContain('нужно поле point; можно добавить: zoom, traffic');
 
-    const badRoute = await c.callTool({ name: 'maps_link', arguments: { action: 'route', points: [a] } });
-    expect(badRoute.isError).toBe(true);
-    expect(textOf(badRoute)).toContain('points');
-
-    // An agent asked for traffic on a route link: Yandex does not accept layers there.
-    const routeTraffic = await c.callTool({ name: 'maps_link', arguments: { action: 'route', points: [a, a], traffic: true } });
-    expect(routeTraffic.isError).toBe(true);
-    expect(textOf(routeTraffic)).toContain('Поле traffic не используется');
-    expect(textOf(routeTraffic)).toContain('нужно поле points; можно добавить: mode');
-
-    const badSearch = await c.callTool({ name: 'maps_link', arguments: { action: 'search', text: 'x', mode: 'car' } });
+    const badSearch = await c.callTool({ name: 'maps_link', arguments: { action: 'search', text: 'x', point: a } });
     expect(badSearch.isError).toBe(true);
-    expect(textOf(badSearch)).toContain('Поле mode не используется');
+    expect(textOf(badSearch)).toContain('Поле point не используется');
   });
 });

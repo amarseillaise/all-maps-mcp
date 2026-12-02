@@ -16,7 +16,8 @@ No keys needed:
 | `route` | route by car, on foot, or by bicycle; Valhalla also does trucks | `valhalla` or `osrm` |
 | `distance_matrix` | distances and times between sets of points | `valhalla` or `osrm` |
 | `route_optimize` | starts the exact optimal visiting order for up to 30 points and a depot; returns a `task_id` | `valhalla` or `osrm` |
-| `maps_link` | link to Yandex Maps: a point, a search, a route — including traffic and public transport | `yandex_links` |
+| `maps_link` | link to Yandex Maps: a point or a search, optionally with the traffic layer | `yandex_links` |
+| `route_links` | links to a route of up to 32 points in Yandex Maps, cut into parts of at most 20 points each | `yandex_links` |
 | `task_status` | state and result of a calculation started by `route_optimize`; present only when a task tool is available | — |
 | `maps_status` | which modules are enabled, what is unavailable, how many Yandex requests are left | — |
 
@@ -27,7 +28,9 @@ With free Yandex keys, also:
 | `suggest` | suggestions for inexact input and organizations by name, e.g. «вкусвилл тверская» | `yandex_suggest` |
 | `static_map` | map image with markers and a route line | `yandex_static` |
 
-`route` has no traffic or public transport: for those, the agent gives a link from `maps_link`.
+`route` has no traffic or public transport: for those, the agent gives links from `route_links`.
+
+`route_links` returns `{ "links": [{ "url", "from_index", "to_index" }], "max_points_per_link": 20 }`. The Yandex Maps app accepts at most 20 points per link, depot and every stop included, so a longer route is cut into consecutive parts that the driver opens one after another; each part starts at the last point of the previous one (32 points give parts 0–19 and 19–31). The limit belongs to the link module, not to the tool. A link cannot set truck mode (`rtt` has no such value): the driver switches it on in the app by hand.
 
 `route_optimize` proves the exact best visit order by travel time, with the depot as both start and finish. The Valhalla module handles the public server's matrix limits; 30 points can take up to about two or three minutes, longer than proxies and MCP clients wait, so the tool does not answer with the order. It answers at once with `{ "task_id": "…", "status": "working" }`, and the caller asks `task_status` with that `task_id` every few seconds until the status is `completed` (the order is in `result`) or `failed` (the reason is in `error`). Input mistakes, such as duplicate ids, are rejected at once and start no task. Tasks live in the server's memory: a finished task is kept for one hour, and all of them are lost on restart. The calculation is deterministic, so a lost task is simply started again. If the public matrix misses a route cell, the module rebuilds it through `/route` and logs each such refill.
 
