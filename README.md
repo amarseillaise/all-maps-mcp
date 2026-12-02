@@ -67,7 +67,7 @@ HTTP mode serves the REST API and MCP from one local process. Set `MAPS_MCP_HTTP
 bun run serve
 ```
 
-The server listens on `127.0.0.1:8787` by default. Set `MAPS_MCP_HTTP_PORT` to change the port. Every route requires `Authorization: Bearer <token>`.
+The server listens on `127.0.0.1:8787` by default. Set `MAPS_MCP_HTTP_PORT` to change the port and `MAPS_MCP_HTTP_HOST` to listen on another address. Every route requires `Authorization: Bearer <token>`.
 
 | Method and path | Result |
 |---|---|
@@ -108,6 +108,32 @@ Connect Claude Code to its MCP endpoint:
 
 ```bash
 claude mcp add --transport http maps http://127.0.0.1:8787/mcp --header "Authorization: Bearer $MAPS_MCP_HTTP_TOKEN"
+```
+
+## Docker
+
+The image runs HTTP mode. Keys and the token are passed from `.env` at run time; the image itself holds no secrets.
+
+```bash
+docker build -t all-maps-mcp .
+docker run -d --name all-maps --restart unless-stopped \
+  --env-file .env -p 127.0.0.1:8787:8787 -v all-maps-data:/data all-maps-mcp
+```
+
+- `-p 127.0.0.1:8787:8787` publishes the port on the host's loopback only. Agents on the host connect to `http://127.0.0.1:8787/mcp` as shown above.
+- **Keep the `/data` volume.** It holds the daily request counters of the Yandex modules. Without it the counters reset whenever the container is recreated, and the budget no longer protects the keys from being blocked.
+- Do not set `MAPS_MCP_HTTP_HOST` or `MAPS_MCP_STATE_DIR` in the `.env` you pass: `--env-file` overrides the image's values (`0.0.0.0` and `/data`).
+- A service in the same Compose project reaches the server as `http://all-maps:8787` without publishing a port:
+
+```yaml
+services:
+  all-maps:
+    build: ../all-maps-mcp
+    env_file: ../all-maps-mcp/.env
+    volumes: [all-maps-data:/data]
+    restart: unless-stopped
+volumes:
+  all-maps-data:
 ```
 
 ## Configuration

@@ -51,15 +51,21 @@ if (process.argv.includes('--http')) {
     log('MAPS_MCP_HTTP_PORT должен быть целым числом от 1 до 65535.');
     process.exit(1);
   }
+  // Loopback by default: the token is the only protection, so other hosts are let in only on purpose.
+  // The Docker image sets 0.0.0.0, since inside a container loopback is unreachable even from the host.
+  const hostname = process.env.MAPS_MCP_HTTP_HOST?.trim() || '127.0.0.1';
   const handler = createHttpHandler(app, { token });
   Bun.serve({
-    hostname: '127.0.0.1',
+    hostname,
     port,
     // Bun otherwise drops unanswered requests after 10 seconds, and a call queued behind a module's 1 request/second throttle can wait longer.
     idleTimeout: 0,
     fetch: handler.fetch,
   });
-  log(`HTTP: http://127.0.0.1:${port} — REST /v1, MCP /mcp, OpenAPI /openapi.json`);
+  // As PID 1 in a container the process ignores SIGTERM unless it handles it, and docker stop would wait 10 s to kill it.
+  // Unfinished tasks are lost either way: they live in memory and are started again by the caller.
+  process.on('SIGTERM', () => process.exit(0));
+  log(`HTTP: http://${hostname}:${port} — REST /v1, MCP /mcp, OpenAPI /openapi.json`);
 } else {
   serveStdio(() => createMcpServer(app));
 }
