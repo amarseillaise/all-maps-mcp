@@ -155,3 +155,7 @@ bun run check          # report on modules and tools
 bun run smoke          # whole server against live services; bun run smoke osrm yandex_geocoder — with OSRM and the Yandex geocoder
 bun run fixtures       # re-record the service responses used by the tests
 ```
+
+## License
+
+[MIT](LICENSE). Map data has its own terms: OpenStreetMap data is © OpenStreetMap contributors under the ODbL, and Yandex services are used under Yandex's terms. Every answer carries the attribution of its source.

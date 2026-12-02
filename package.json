@@ -2,6 +2,7 @@
   "name": "maps-mcp",
   "version": "0.1.0",
   "description": "MCP-сервер карт по России: Яндекс Карты и OpenStreetMap",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "scripts": {
