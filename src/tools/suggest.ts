@@ -10,6 +10,7 @@ const output = z.object({
     tags: z.array(z.string()),
     distance_m: z.number().nullable(),
     address: z.string().nullable(),
+    uri: z.string().nullable(),
   })),
 });
 
@@ -18,7 +19,7 @@ export const suggestTool = defineTool('suggest', 'suggest', (tool, suggester) =>
     {
       title: 'Подсказать адрес или организацию',
       description:
-        'Ищет подсказки по неточному или неполному вводу, в том числе организацию по названию. Координат в подсказках нет: передайте address в geocode. Пример: text «вкусвилл на ленина», near { lat: 55.75, lon: 37.62 }.',
+        'Ищет подсказки по неточному или неполному вводу, в том числе организацию по названию. Координат в подсказках нет: передайте uri в geocode, если он принимает uri, иначе address. Пример: text «вкусвилл на ленина», near { lat: 55.75, lon: 37.62 }.',
       input: z.object({
         text: z.string().min(1).describe('Неполный или неточный запрос, например «вкусвилл на ленина»'),
         ...areaInputShape,
@@ -35,11 +36,12 @@ export const suggestTool = defineTool('suggest', 'suggest', (tool, suggester) =>
         tags: item.tags,
         distance_m: item.distanceM,
         address: item.address,
+        uri: item.uri,
       }));
       const lines = results.length
         ? results.map((item, index) => `${index + 1}. ${[item.title, item.subtitle].filter(Boolean).join(' — ')}${item.address ? ` (${item.address})` : ''}`)
         : ['Ничего не найдено. Уточните запрос или задайте область поиска.'];
-      lines.push('Координат в подсказках нет; передайте address в geocode, чтобы получить координаты.');
+      lines.push('Координат в подсказках нет; передайте uri в geocode, если он принимает uri, иначе address.');
       return { data: { results }, text: lines.join('\n') };
     },
   );

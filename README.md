@@ -25,7 +25,7 @@ With free Yandex keys, also:
 
 | Tool | What it does | Module |
 |---|---|---|
-| `suggest` | suggestions for inexact input and organizations by name, e.g. «вкусвилл тверская» | `yandex_suggest` |
+| `suggest` | suggestions for inexact input and organizations by name, e.g. «вкусвилл тверская»; each has a `uri` that the Yandex geocoder turns into coordinates | `yandex_suggest` |
 | `static_map` | map image with markers and a route line | `yandex_static` |
 
 `route` has no traffic or public transport: for those, the agent gives links from `route_links`.

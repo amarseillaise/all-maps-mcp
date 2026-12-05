@@ -13,6 +13,8 @@ export type Suggestion = {
   distanceM: number | null;
   /** Full address, e.g. "Russia, Moscow, Oruzheyny Lane, 5". The agent passes it to geocode to get coordinates. */
   address: string | null;
+  /** Object id, e.g. "ymapsbm1://org?oid=56941838087": a geocoder with lookup turns it into coordinates. */
+  uri: string | null;
 };
 
 export type SuggestQuery = { text: string; area?: SearchArea; types?: SuggestType[]; limit: number };

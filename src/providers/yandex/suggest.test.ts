@@ -11,8 +11,8 @@ function suggester(fixture: string) {
 }
 
 describe('yandex_suggest', () => {
-  test('организации: заголовок, подзаголовок, теги, расстояние и полный адрес из компонентов', async () => {
-    const { port, quota } = suggester('yandex/suggest-organization');
+  test('организации: заголовок, подзаголовок, теги, расстояние, полный адрес из компонентов и uri', async () => {
+    const { port, fetch, quota } = suggester('yandex/suggest-organization');
     const [first] = await port.suggest({ text: 'вкусвилл тверская', limit: 5 });
     expect(first).toEqual({
       title: 'ВкусВилл',
@@ -21,7 +21,9 @@ describe('yandex_suggest', () => {
       distanceM: 1677,
       // Not "Oruzheyny Lane, 5": the geocoder finds such an address in three cities.
       address: 'Россия, Москва, Оружейный переулок, 5',
+      uri: 'ymapsbm1://org?oid=56941838087',
     });
+    expect(fetch.urls[0]?.searchParams.get('attrs')).toBe('uri');
     expect(quota.taken).toBe(1);
   });
 

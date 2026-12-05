@@ -19,6 +19,7 @@ const responseSchema = z.object({
         distance: z.object({ value: z.number() }).optional(),
         // Components are required: the full address is built from them (formatted_address has no city).
         address: z.object({ component: z.array(z.object({ name: z.string() })) }).optional(),
+        uri: z.string().optional(),
       }),
     )
     .optional(),
@@ -28,7 +29,8 @@ export function createYandexSuggest({ key, http, quota }: { key: string; http: H
   return {
     async suggest({ text, area, types, limit }) {
       const url = new URL(BASE_URL);
-      const params: Record<string, string> = { apikey: key, text, lang: 'ru', results: String(limit), print_address: '1' };
+      // attrs=uri: the geocoder finds the suggested object by it, an organization without a house too.
+      const params: Record<string, string> = { apikey: key, text, lang: 'ru', results: String(limit), print_address: '1', attrs: 'uri' };
       if (area) {
         const { sw, ne } = boundsAround(area.center, area.radiusM);
         params.ll = `${area.center.lon},${area.center.lat}`; // Yandex: longitude, latitude
@@ -48,6 +50,7 @@ export function createYandexSuggest({ key, http, quota }: { key: string; http: H
         // "Russia, Moscow, Oruzheyny Lane, 5", not "Oruzheyny Lane, 5": the geocoder
         // finds the short address in three cities at once (checked against the live service); the full one matches exactly one house.
         address: item.address ? item.address.component.map((part) => part.name).join(', ') : null,
+        uri: item.uri ?? null,
       }));
     },
   };
