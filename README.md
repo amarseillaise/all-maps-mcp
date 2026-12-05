@@ -10,7 +10,7 @@ No keys needed:
 
 | Tool | What it does | Module |
 |---|---|---|
-| `geocode` | address → coordinates | `nominatim` or `yandex_geocoder` |
+| `geocode` | address → coordinates; with Yandex, also a `suggest` result by its `uri` | `nominatim` or `yandex_geocoder` |
 | `reverse_geocode` | coordinates → address; with Yandex, also the nearest metro station | `nominatim` or `yandex_geocoder` |
 | `search_places` | places nearby by category or name: pharmacies, cafes, ATMs and 30 more categories | `nominatim` |
 | `route` | route by car, on foot, or by bicycle; Valhalla also does trucks | `valhalla` or `osrm` |

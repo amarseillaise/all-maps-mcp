@@ -32,4 +32,9 @@ export type Geocoder = {
   kinds: readonly LocationKind[];
   geocode(query: GeocodeQuery): Promise<Location[]>;
   reverse(query: ReverseQuery): Promise<Location[]>;
+  /**
+   * Yandex only: the object behind a suggestion uri ("ymapsbm1://org?oid=…"); other geocoders do not know such uri.
+   * When present, geocode accepts uri instead of query.
+   */
+  lookup?(uri: string): Promise<Location[]>;
 };

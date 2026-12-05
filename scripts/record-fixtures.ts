@@ -114,6 +114,8 @@ const FIXTURES: Fixture[] = [
   { name: 'yandex/geocode-nothing', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: 'zzzqqq несуществующий адрес 999', format: 'json', lang: 'ru_RU', results: 3 })}` },
   { name: 'yandex/reverse-house', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, kind: 'house', format: 'json', lang: 'ru_RU', results: 1 })}` },
   { name: 'yandex/reverse-metro', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ geocode: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, kind: 'metro', format: 'json', lang: 'ru_RU', results: 2 })}` },
+  // uri of the first suggestion in yandex/suggest-organization: VkusVill, Oruzheyny Lane, 5.
+  { name: 'yandex/geocode-uri', key: 'YANDEX_GEOCODER_API_KEY', url: `${YANDEX_GEOCODER}?${q({ uri: 'ymapsbm1://org?oid=56941838087', format: 'json', lang: 'ru_RU' })}` },
   { name: 'yandex/geocode-invalid-key', invalidKey: true, url: `${YANDEX_GEOCODER}?${q({ geocode: 'Москва', format: 'json' })}` },
   // Yandex Geosuggest
   { name: 'yandex/suggest-organization', key: 'YANDEX_SUGGEST_API_KEY', url: `${YANDEX_SUGGEST}?${q({ text: 'вкусвилл тверская', lang: 'ru', results: 5, print_address: 1, attrs: 'uri', ll: `${TVERSKAYA_7.lon},${TVERSKAYA_7.lat}`, spn: '0.1,0.06' })}` },

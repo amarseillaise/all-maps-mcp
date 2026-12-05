@@ -1,0 +1,107 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://geocode-maps.yandex.ru/v1/?uri=ymapsbm1%3A%2F%2Forg%3Foid%3D56941838087&format=json&lang=ru_RU"
+  },
+  "recordedAt": "2026-12-05T15:10:41.604Z",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "response": {
+      "GeoObjectCollection": {
+        "metaDataProperty": {
+          "GeocoderResponseMetaData": {
+            "found": "1"
+          }
+        },
+        "featureMember": [
+          {
+            "GeoObject": {
+              "metaDataProperty": {
+                "GeocoderMetaData": {
+                  "precision": "other",
+                  "text": "Россия, Центральный федеральный округ, Москва, Москва, ВкусВилл",
+                  "kind": "house",
+                  "Address": {
+                    "country_code": "RU",
+                    "formatted": "Россия, Центральный федеральный округ, Москва, Москва, ВкусВилл",
+                    "postal_code": "125047",
+                    "additional_info": "этаж 1",
+                    "Components": [
+                      {
+                        "kind": "country",
+                        "name": "Россия"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Центральный федеральный округ"
+                      },
+                      {
+                        "kind": "province",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "locality",
+                        "name": "Москва"
+                      },
+                      {
+                        "kind": "house",
+                        "name": "ВкусВилл"
+                      }
+                    ]
+                  },
+                  "AddressDetails": {
+                    "Country": {
+                      "AddressLine": "Россия, Центральный федеральный округ, Москва, Москва, ВкусВилл",
+                      "CountryNameCode": "RU",
+                      "CountryName": "Россия",
+                      "AdministrativeArea": {
+                        "AdministrativeAreaName": "Москва",
+                        "Locality": {
+                          "LocalityName": "Москва",
+                          "Premise": {
+                            "PremiseNumber": "ВкусВилл",
+                            "PostalCode": {
+                              "PostalCodeNumber": "125047"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "ReferencesMetaData": {
+                  "references": [
+                    {
+                      "id": "4160948036",
+                      "scope": "nyak"
+                    },
+                    {
+                      "id": "ba850d57-b826-4275-b8ac-3a186ddffcfe",
+                      "scope": "yandex-eda"
+                    },
+                    {
+                      "id": "d28f69e7-130a-412a-afe2-02637b7d62bb",
+                      "scope": "yandex-eda"
+                    }
+                  ]
+                }
+              },
+              "name": "ВкусВилл",
+              "description": "Москва, Центральный федеральный округ, Россия",
+              "boundedBy": {
+                "Envelope": {
+                  "lowerCorner": "37.593893 55.768952",
+                  "upperCorner": "37.602103 55.77358"
+                }
+              },
+              "Point": {
+                "pos": "37.597998 55.771266"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

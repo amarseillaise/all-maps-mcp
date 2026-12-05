@@ -64,4 +64,34 @@ describe('geocode и reverse_geocode', () => {
     expect((reverseTool?.inputSchema.properties?.kind as { enum?: string[] } | undefined)?.enum).toEqual(['house', 'street']);
     expect((reverseTool?.inputSchema.properties?.kind as { enum?: string[] } | undefined)?.enum).not.toContain('metro');
   });
+
+  test('uri подсказки — только у геокодера с lookup; ровно один из query и uri, область с uri не нужна', async () => {
+    let lookupUri: unknown;
+    const module = defineModule({
+      id: 'yandex_geocoder', attribution: '© Яндекс', provides: ['geocoder'],
+      init: () => ({ geocoder: {
+        kinds: ['house'],
+        geocode: async () => [location],
+        reverse: async () => [location],
+        lookup: async (uri) => { lookupUri = uri; return [location]; },
+      } }),
+    });
+    const client = await connect(testApp({ modules: [module], tools: [geocodeTool] }));
+    const found = await client.callTool({ name: 'geocode', arguments: { uri: 'ymapsbm1://org?oid=1' } });
+    expect(lookupUri).toBe('ymapsbm1://org?oid=1');
+    expect(found.structuredContent).toMatchObject({ results: [{ name: 'Красная площадь' }], source: 'yandex_geocoder' });
+    for (const args of [{}, { query: 'Москва', uri: 'ymapsbm1://org?oid=1' }]) {
+      const result = await client.callTool({ name: 'geocode', arguments: args });
+      expect(textOf(result)).toContain('[invalid_input] Нужен ровно один из параметров: query или uri.');
+    }
+    const withArea = await client.callTool({ name: 'geocode', arguments: { uri: 'ymapsbm1://org?oid=1', near: { lat: 55.75, lon: 37.62 } } });
+    expect(textOf(withArea)).toContain('[invalid_input] uri задаёт объект целиком');
+
+    const withLookup = (await client.listTools()).tools.find((item) => item.name === 'geocode');
+    expect(withLookup?.inputSchema.properties).toHaveProperty('uri');
+    const plain = await connect(testApp({ modules: [geocoder().module], tools: [geocodeTool] }));
+    const withoutLookup = (await plain.listTools()).tools.find((item) => item.name === 'geocode');
+    expect(withoutLookup?.inputSchema.properties).not.toHaveProperty('uri');
+    expect(withoutLookup?.inputSchema.required).toContain('query');
+  });
 });

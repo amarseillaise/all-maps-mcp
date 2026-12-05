@@ -52,6 +52,15 @@ describe('yandex_geocoder', () => {
     expect(port.kinds).toContain('metro');
   });
 
+  test('uri подсказки: сама организация, хотя в её адресе нет дома; запрос списан из бюджета', async () => {
+    const { port, fetch, quota } = geocoder('yandex/geocode-uri');
+    const [org] = (await port.lookup?.('ymapsbm1://org?oid=56941838087')) ?? [];
+    expect(org).toMatchObject({ name: 'ВкусВилл', kind: 'house', precision: 'other', point: { lat: 55.771266, lon: 37.597998 } });
+    expect(fetch.urls[0]?.searchParams.get('uri')).toBe('ymapsbm1://org?oid=56941838087');
+    expect(fetch.urls[0]?.searchParams.get('geocode')).toBeNull();
+    expect(quota.taken).toBe(1);
+  });
+
   test('неверный или неактивный ключ — auth с подсказкой про активацию', async () => {
     const { port } = geocoder('yandex/geocode-invalid-key');
     await expect(port.geocode({ query: 'Москва', limit: 1 })).rejects.toMatchObject({ code: 'auth', module: 'yandex_geocoder' });

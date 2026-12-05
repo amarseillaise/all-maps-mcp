@@ -76,6 +76,10 @@ export function createYandexGeocoder({ key, http, quota }: { key: string; http: 
 
     reverse: ({ point, kind, limit }) =>
       request({ geocode: `${point.lon},${point.lat}`, results: String(limit), ...(kind && { kind }) }), // sco=longlat by default
+
+    // A suggested organization often has no house in its address (a fuel station on a highway is
+    // "…, Tolsko-Maydansky village council"): its address finds only the village, its uri finds the station itself.
+    lookup: (uri) => request({ uri }),
   };
 }
 
